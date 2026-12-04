@@ -398,13 +398,56 @@ class AdmissibleSolvabilityTests(unittest.TestCase):
         # Ego at 7.5 m/s tailgating with only 1.5 m gap when a stationary hazard appears:
         # actual state needs > 8 m/s² (unavoidable), but at admissible headway (7.5 m) it needs
         # 56.25 / (2 * (7.5 - 1.5)) = 4.6875 <= 8.0 (solvable).
-        adm = admissible_solvability(7.5, 1.5, opponent_speed_mps=0.0)
+        # The headway duty only exists when the hazard is already in the ego's own lane.
+        adm = admissible_solvability(7.5, 1.5, opponent_speed_mps=0.0,
+                                     opponent_in_ego_lane=True)
         self.assertFalse(reference_solvable(7.5, 1.5, opponent_speed_mps=0.0)[0])
         self.assertTrue(adm["admissible_solvable"])
         self.assertTrue(adm["tailgating"])
         self.assertTrue(adm["self_induced_unavoidable"])
         defect = classify_defect(18.0, self_induced_unavoidable=True)
         self.assertEqual(defect["class"], "self_induced_unavoidable")
+
+    def test_adjacent_lane_opponent_is_not_tailgating(self):
+        # Side-by-side cut-in: the opponent sits a full lane away at the trigger instant.
+        # 7 profiles were previously attributed to "tailgating" purely because the projected
+        # clearance was small, though no same-lane headway duty existed.
+        adm = admissible_solvability(7.355, 1.414, opponent_speed_mps=3.13,
+                                     opponent_in_ego_lane=False)
+        self.assertFalse(adm["tailgating"])
+        self.assertFalse(adm["self_induced_unavoidable"])
+        self.assertFalse(adm["speeding"])
+        # Unknown lane membership must also refuse the attribution: proof is required.
+        unknown = admissible_solvability(7.355, 1.414, opponent_speed_mps=3.13,
+                                         opponent_in_ego_lane=None)
+        self.assertFalse(unknown["tailgating"])
+        self.assertFalse(unknown["self_induced_unavoidable"])
+
+    def test_admissible_branch_uses_the_projected_closing_speed(self):
+        # Same physical situation, two yardsticks: a scalar speed subtraction (7.5 m/s) versus
+        # a projected closing speed (3.0 m/s). The counterfactual must follow the projected one,
+        # otherwise actual and counterfactual demands are not comparable.
+        scalar = admissible_solvability(7.5, 6.0, opponent_speed_mps=0.0,
+                                        closing_override=None, opponent_in_ego_lane=True)
+        projected = admissible_solvability(7.5, 6.0, opponent_speed_mps=0.0,
+                                           closing_override=3.0, opponent_in_ego_lane=True)
+        self.assertEqual(scalar["closing_source_admissible"], "speed_magnitude")
+        self.assertEqual(projected["closing_source_admissible"], "projected_trajectory")
+        self.assertLess(projected["admissible_required_decel_mps2"],
+                        scalar["admissible_required_decel_mps2"])
+
+    def test_road_speed_limit_overrides_the_hardcoded_admissible_limit(self):
+        # Speeding must be judged against the road limit carried by the case, not a constant.
+        # 7.8 m/s exceeds a 7.5 m/s limit by more than the 0.2 m/s tolerance,
+        # yet sits comfortably under a 13.9 m/s limit. Both limits passed explicitly so the
+        # assertion does not depend on the map-derived default.
+        at_75 = admissible_solvability(7.8, 20.0, opponent_speed_mps=0.0,
+                                       opponent_in_ego_lane=True, speed_limit_mps=7.5)
+        wider_road = admissible_solvability(7.8, 20.0, opponent_speed_mps=0.0,
+                                            opponent_in_ego_lane=True, speed_limit_mps=13.9)
+        self.assertTrue(at_75["speeding"])
+        self.assertFalse(wider_road["speeding"])
+        self.assertEqual(wider_road["admissible_speed_limit_mps"], 13.9)
 
     def test_evaluate_result_marks_tailgating_collision_as_valuable(self):
         trace = []

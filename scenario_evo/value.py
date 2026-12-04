@@ -28,10 +28,25 @@ PHYSICAL_LIMITS = {
     # 走廊宽度是常量近似，不是真实车道几何——这一条必须写进报告的 limitations。
     "lat_speed_mps": 2.0,
     "lateral_clearance_m": 2.0,
-    # 合规参考状态（用于识别主车自致不可避）：默认城市路段限速与最小安全跟车时距。
-    "admissible_speed_limit_mps": 7.5,
+    # 合规参考状态（用于识别主车自致不可避）。
+    # 限速默认值来自地图实测，不是拍脑袋：Town10HD_Opt 的 OpenDRIVE 里 23 条道路挂牌限速
+    # 只有 40 mph 与 50 mph 两档（解析脚本见 docs/rounds/ROUND_02.md），
+    # 40 mph = 17.8816 m/s 是其中最低值，故取它作为该地图的保守限速。
+    # 换地图必须重新推导；单场景可通过 case["road_speed_limit_mps"] 覆盖。
+    "admissible_speed_limit_mps": 17.8816,
     "admissible_min_headway_s": 1.0,
+    # 对手车辆的纵向制动**物理包络**（不是主车可解性假设）。两者是不同的量，不可混用：
+    # decel_mps2 = 8.0 是「合格驾驶员在紧急情况下能提供多少制动」这一假设；
+    # 本条是「一辆真实车辆最多能产生多大减速度」的物理上限。
+    # 干沥青 µ≈1.0 → a=µg≈9.8 m/s²，取 10.0 m/s²。实测 183 个含制动的运行里，
+    # 全力制动(brake=1.0)集中在 8.2–8.5 m/s²，故 10.0 留下合法重刹余量，
+    # 同时仍能拒绝"一帧瞬停"（实测 48.5 m/s² 属行人接触冲击，非制动动作）。
+    "opponent_decel_mps2": 10.0,
 }
+
+# 自车车道半宽门控：对手横向偏移在此阈值内才视为「已在自车车道内」。
+# Town10HD 城市车道宽约 3.5 m，故取半宽 1.75 m。
+LANE_WIDTH_M = 3.5
 
 CRITERION_VERSION = "scenario-value-v2.0"
 
@@ -195,8 +210,10 @@ def physically_consistent(opponent_lat_accel_mps2=None, opponent_decel_mps2=None
     limit = limits or PHYSICAL_LIMITS
     if opponent_lat_accel_mps2 is not None and abs(opponent_lat_accel_mps2) > limit["lat_accel_mps2"] + 1e-9:
         return False, f"对手横向加速度 {opponent_lat_accel_mps2:.2f} 超出 {limit['lat_accel_mps2']}"
-    if opponent_decel_mps2 is not None and abs(opponent_decel_mps2) > limit["decel_mps2"] + 1e-9:
-        return False, f"对手减速度 {opponent_decel_mps2:.2f} 超出 {limit['decel_mps2']}"
+    # 与 motion_consistency 使用同一包络常量，避免两处对"对手制动上限"给出不同答案。
+    decel_limit = float(limit.get("opponent_decel_mps2", limit["decel_mps2"]))
+    if opponent_decel_mps2 is not None and abs(opponent_decel_mps2) > decel_limit + 1e-9:
+        return False, f"对手减速度 {opponent_decel_mps2:.2f} 超出 {decel_limit}"
     return True, None
 
 
@@ -380,7 +397,9 @@ def evaluate_result(result, case=None):
         if len(before) >= 3:
             trace = before
     dt = float((case or {}).get("dt", 0.05)) if case else 0.05
-    motion = motion_consistency(trace, dt)
+    npc_bp = ((case or {}).get("npc_blueprint") or "").lower()
+    actor_kind = "walker" if "walker" in npc_bp else "vehicle"
+    motion = motion_consistency(trace, dt, actor_kind=actor_kind)
     consistent = motion.get("consistent")
     opponent_speed = (actor_snapshot.get("speed_mps") if hazard_actor
                       else onset.get("npc_speed_mps"))
@@ -404,9 +423,25 @@ def evaluate_result(result, case=None):
 
     # Admissible-state check: did the ego drive itself into an unavoidable state via speeding or
     # tailgating before the opponent's manoeuvre even began?
+    # Lane gate: a 1.0 s following headway is owed only to a vehicle already in the ego's lane.
+    # For cut_in the opponent sits a full lane away (|lateral| ~ 3.5 m) at the trigger instant,
+    # so the projected clearance is a side-by-side distance, not a following distance.
+    lateral_m = actor_snapshot.get("lateral_m")
+    if not isinstance(lateral_m, (int, float)):
+        lateral_m = onset.get("npc_lateral_m")
+    if isinstance(lateral_m, (int, float)):
+        opponent_in_ego_lane = abs(float(lateral_m)) < 0.5 * LANE_WIDTH_M
+    else:
+        opponent_in_ego_lane = False   # 未知 -> 不满足举证条件，不做自致归因
+    road_limit = (case or {}).get("road_speed_limit_mps")
     admissible = admissible_solvability(
         float(ego_speed), float(gap), opponent_speed,
-        actual_solvable=report["reference_solvable"])
+        actual_solvable=report["reference_solvable"],
+        closing_override=projected,
+        opponent_in_ego_lane=opponent_in_ego_lane,
+        speed_limit_mps=road_limit)
+    report["opponent_lateral_m"] = (None if not isinstance(lateral_m, (int, float))
+                                    else round(float(lateral_m), 3))
     report["admissible_state"] = admissible
     if (bool(failed) and not report["reference_solvable"]
             and admissible["self_induced_unavoidable"] and consistent is not False):
@@ -562,7 +597,45 @@ def _lateral_accel_from_ground_truth(trace):
     return max(peaks)
 
 
-def motion_consistency(trace, dt=0.05, limits=None):
+def _longitudinal_decel_from_ground_truth(trace):
+    """Peak braking deceleration (positive m/s²) of the opponent, from simulator ground truth.
+
+    横向一致性单独存在时，一个"一帧内瞬时停住"的前车仍能通过检查：20 m/s² 的瞬停不是
+    制动动作，而是一种超物理的脚本瞬移。与横向序列采用相同的 spawn 跳过与按 actor 中值滤波。
+    """
+    streams = {}
+    for row in trace[2:]:
+        accel = row.get("npc_accel_world")
+        yaw = row.get("npc_yaw_deg")
+        if isinstance(accel, dict) and isinstance(yaw, (int, float)):
+            ax, ay = accel.get("x"), accel.get("y")
+            if isinstance(ax, (int, float)) and isinstance(ay, (int, float)):
+                theta = math.radians(yaw)
+                streams.setdefault("npc", []).append(
+                    max(0.0, -(ax * math.cos(theta) + ay * math.sin(theta))))
+        actors_map = row.get("actors")
+        if isinstance(actors_map, dict):
+            for aid, st in actors_map.items():
+                if not isinstance(st, dict):
+                    continue
+                m_acc, m_yaw = st.get("accel_world"), st.get("yaw_deg")
+                if isinstance(m_acc, dict) and isinstance(m_yaw, (int, float)):
+                    ax, ay = m_acc.get("x"), m_acc.get("y")
+                    if isinstance(ax, (int, float)) and isinstance(ay, (int, float)):
+                        theta = math.radians(m_yaw)
+                        streams.setdefault(aid, []).append(
+                            max(0.0, -(ax * math.cos(theta) + ay * math.sin(theta))))
+    peaks = []
+    for series in streams.values():
+        smoothed = _median3(series)
+        if smoothed:
+            peaks.append(max(smoothed))
+    if not peaks:
+        return None
+    return max(peaks)
+
+
+def motion_consistency(trace, dt=0.05, limits=None, actor_kind="vehicle"):
     """Check the opponent's motion against a vehicle envelope, using the recorded trace.
 
     Returns a dict with the measured peaks and a verdict. When the trace carries no lateral
@@ -573,16 +646,29 @@ def motion_consistency(trace, dt=0.05, limits=None):
     ground_truth = _lateral_accel_from_ground_truth(trace)
     if ground_truth is not None:
         lat_limit = OPPONENT_LAT_ACCEL_LIMIT_MPS2
-        consistent = ground_truth <= lat_limit + 1e-9
+        # 制动包络只对车辆成立。行人在被撞击时的加速度是接触冲击，不是制动动作，
+        # 用车辆制动包络去衡量它会把每一次行人碰撞都判成"超物理"。
+        check_decel = actor_kind == "vehicle"
+        decel_limit = float(limit.get("opponent_decel_mps2", limit["decel_mps2"]))
+        long_decel = (_longitudinal_decel_from_ground_truth(trace) if check_decel else None)
+        lateral_ok = ground_truth <= lat_limit + 1e-9
+        decel_ok = long_decel is None or long_decel <= decel_limit + 1e-9
+        problems = []
+        if not lateral_ok:
+            problems.append(f"横向加速度 {ground_truth:.2f} m/s² 超出 {lat_limit}")
+        if not decel_ok:
+            problems.append(f"纵向减速度 {long_decel:.2f} m/s² 超出 {decel_limit}")
         return {"schema": "motion-consistency-v1", "available": True,
-                "consistent": consistent,
-                "why": ("横向运动在车辆包络内" if consistent else
-                        f"横向加速度 {ground_truth:.2f} m/s² 超出 {lat_limit}"),
+                "consistent": lateral_ok and decel_ok,
+                "why": "; ".join(problems) if problems else "对手运动在车辆包络内",
                 "frames": len(trace),
                 "source": "simulator_acceleration",
                 "max_lateral_accel_mps2": round(ground_truth, 3),
+                "max_longitudinal_decel_mps2": (None if long_decel is None
+                                                else round(long_decel, 3)),
                 "max_lateral_speed_mps": None,
                 "lateral_accel_limit_mps2": lat_limit,
+                "decel_limit_mps2": decel_limit,
                 "lateral_speed_limit_mps": OPPONENT_LAT_SPEED_LIMIT_MPS}
     nominal_dt = dt
     lat_limit = OPPONENT_LAT_ACCEL_LIMIT_MPS2
@@ -663,7 +749,10 @@ def motion_consistency(trace, dt=0.05, limits=None):
 
 
 # --- 缺陷分类：唯一定义处，所有报告都必须调用它 --------------------------------
-COMFORTABLE_DECEL_MPS2 = 4.0   # routine comfortable braking, half the emergency limit
+# 常规舒适制动上限，用于把"决策受限"与"执行受限"分开。
+# 取 8.0 m/s² 紧急极限的一半。该分级的文献锚定（RSS 最小合理制动 /
+# ISO 15622 舒适-紧急过渡带）尚未逐条核实原文，标为待补；见 ROUND_02 的 Table 1 待办。
+COMFORTABLE_DECEL_MPS2 = 4.0
 
 
 def classify_defect(required_decel_mps2, limits=None, self_induced_unavoidable=False):
@@ -704,39 +793,48 @@ def classify_defect(required_decel_mps2, limits=None, self_induced_unavoidable=F
 
 
 def admissible_solvability(ego_speed_mps, gap_m, opponent_speed_mps=None, limits=None,
-                           actual_solvable=None):
+                           actual_solvable=None, closing_override=None,
+                           opponent_in_ego_lane=None, speed_limit_mps=None):
     """Dual-state solvability check: distinguish physics-doomed from ego-self-induced failure.
 
-    When `actual_solvable` is False (the ego at its actual speed and headway cannot avoid contact
-    even under optimal braking/steering), we ask a counterfactual question:
-    Had the ego obeyed the admissible speed limit `v_limit` and maintained the minimum safe time
-    headway `T_min` at the moment the opponent's manoeuvre began, would the hazard have been
-    solvable?
+    当 `actual_solvable` 为 False（主车以实际速度与间距无法避开）时，追问一个反事实：
+    若主车遵守路段限速 `v_limit` 且保持最小安全时距 `T_min`，同一危险时刻是否可解？
+    若是 → 场景并非物理注定，是主车把自己送入了不可避状态（`self_induced_unavoidable`）。
 
-    If YES -> the scenario is NOT physics-doomed; the ego drove itself into an unavoidable state
-    (`self_induced_unavoidable` = True), which is a high-value defect rather than an invalid test.
+    两处口径必须与主判定一致，否则反事实与事实不可比：
+
+    1. **接近速度**：必须沿用与 `evaluate_result` 相同的投影接近速度（`closing_override`），
+       不能用速度标量相减——对横穿行人等非同向目标，标量相减会系统性低估需求减速度。
+    2. **跟车时距**：只有对手在危险时刻已处于自车车道内时，才负有同车道跟车时距义务。
+       邻道车辆切入前，自车对邻道车辆**不负有**该义务；把邻道纵向间距当作"跟车过近"，
+       会把并排行驶误判为主车自致不可避（实测 7 例全部如此误判）。
+       `opponent_in_ego_lane=None` 表示未知，按**不成立**处理：宁可漏报，不可误归因。
+    `speed_limit_mps` 缺省取 PHYSICAL_LIMITS 中由地图实测得到的限速。
     """
     limit = limits or PHYSICAL_LIMITS
-    v_limit = float(limit.get("admissible_speed_limit_mps", 7.5))
+    v_limit = float(speed_limit_mps if speed_limit_mps is not None
+                    else limit.get("admissible_speed_limit_mps", 7.5))
     t_min = float(limit.get("admissible_min_headway_s", 1.0))
 
     v_adm = min(float(ego_speed_mps), v_limit)
     g_adm = max(float(gap_m), v_adm * t_min)
 
     adm_solvable, adm_req, decel_limit = reference_solvable(
-        v_adm, g_adm, limit, opponent_speed_mps)
+        v_adm, g_adm, limit, opponent_speed_mps, closing_override=closing_override)
     if actual_solvable is None:
         actual_solvable, _, _ = reference_solvable(
-            ego_speed_mps, gap_m, limit, opponent_speed_mps)
+            ego_speed_mps, gap_m, limit, opponent_speed_mps,
+            closing_override=closing_override)
 
     speeding = float(ego_speed_mps) > v_limit + 0.2
-    tailgating = float(gap_m) < v_adm * t_min - 0.2
+    lane_ok = opponent_in_ego_lane is True
+    tailgating = lane_ok and float(gap_m) < v_adm * t_min - 0.2
     self_induced = (not actual_solvable) and bool(adm_solvable) and (speeding or tailgating)
     causes = []
     if speeding:
         causes.append(f"超速({ego_speed_mps:.2f}>{v_limit:.2f}m/s)")
     if tailgating:
-        causes.append(f"跟车过近(gap={gap_m:.2f}<{v_adm * t_min:.2f}m)")
+        causes.append(f"同车道跟车过近(gap={gap_m:.2f}<{v_adm * t_min:.2f}m)")
     why = (f"实际状态不可解，但合规状态(v≤{v_limit}m/s, T≥{t_min}s)下所需仅 "
            f"{adm_req:.2f} m/s² ≤ {decel_limit}：主车因 {'、'.join(causes)} 自致不可避"
            if self_induced else None)
@@ -745,6 +843,10 @@ def admissible_solvability(ego_speed_mps, gap_m, opponent_speed_mps=None, limits
         "admissible_ego_speed_mps": round(v_adm, 3),
         "admissible_gap_m": round(g_adm, 3),
         "admissible_required_decel_mps2": None if math.isinf(adm_req) else round(adm_req, 3),
+        "admissible_speed_limit_mps": round(v_limit, 3),
+        "closing_source_admissible": ("projected_trajectory" if closing_override is not None
+                                      else "speed_magnitude"),
+        "opponent_in_ego_lane": opponent_in_ego_lane,
         "speeding": speeding,
         "tailgating": tailgating,
         "self_induced_unavoidable": self_induced,

@@ -25,7 +25,10 @@
 
 ## 2. 实验设置（已完成的全部仿真）
 
-- CARLA `1.0-6c726a4a3`，地图 `Carla/Maps/Town10HD_Opt`，无头 + 确定性 solver
+- CARLA `1.0-6c726a4a3`，地图 `Carla/Maps/Town10HD_Opt`，无头 + **固定步长同步模式**
+  （`synchronous_mode=True`、`fixed_delta_seconds=0.05`）。
+  ⚠️ 修订：原文写作"确定性 solver"属过度承诺——固定步长同步不等于逐位可复现，
+  实际重复运行的数值漂移见 ROUND_02 §3.3。
 - 主车策略：CARLA 官方 `BehaviorAgent`，三档 behavior × 两种 perception
 - 帧率 `dt = 0.05 s`（20 Hz），每场景 horizon 12–18 s
 - 总计 **606 次仿真运行**，全程可复现（判据纯数学，0 LLM 参与）

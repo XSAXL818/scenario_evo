@@ -3,12 +3,16 @@
 将原先散落在 scripts/ 下的 defect_report.py 与 coverage_report.py 收拢为框架核心模块，
 并按 E4（评估专家）的评审要求补齐覆盖度分母与多样性统计：
 1. L1 机制本体覆盖率（Mechanism Ontology Coverage）：
-   分母 = ALL_FAMILIES (9 个场景族) × 3 类可解缺陷模式
-          (decision_limited / actuation_limited / self_induced_unavoidable) = 27 个机制槽位；
+   分母 = ALL_FAMILIES (10 个场景族) × 3 类可解缺陷模式
+          (decision_limited / actuation_limited / self_induced_unavoidable) = 30 个机制槽位；
 2. L2 签名状态空间覆盖率与多样性（Signature Diversity & Entropy）：
    去除了冗余强相关的分箱，保留 (family, defect_class, required_ratio_bin, gap_bin) 4 元正交签名，
    计算 Shannon 熵 H 与 Chao1 物种丰富度外推，并附分箱阈值敏感性校验；
-3. 严格按案例身份（content_hash）去重，优先保留带仿真真值（simulator_acceleration）的运行。
+3. 严格按案例身份（content_hash）去重，优先保留带仿真真值（simulator_acceleration）的运行；
+4. **统计口径隔离**：演示/回归副本目录（见 EXCLUDED_DATASET_DIRS）与无法归属场景族或
+   缺陷签名的记录，不得计入 Shannon 熵、Chao1 与互异签名数——否则 family=null 的
+   伪签名会虚增熵值并推高 singleton 计数，使 Chao1 系统性失真。这类记录单独列在
+   `unattributed` 中，不做静默丢弃。
 """
 import glob
 import json
@@ -24,6 +28,10 @@ LIMIT = PHYSICAL_LIMITS["decel_mps2"]
 GAP_BINS = (5.0, 10.0, 15.0, 20.0, 30.0)
 ALT_GAP_BINS = (4.0, 8.0, 12.0, 16.0, 24.0)
 DEFECT_CLASSES = ("decision_limited", "actuation_limited", "self_induced_unavoidable")
+
+# 演示与回归副本目录：内容与正式搜索结果重复，且部分副本缺 recipe.family 与 content_hash。
+# 混入会同时造成两件事：(a) valuable 重复计数；(b) family=null 的伪签名虚增熵与 Chao1。
+EXCLUDED_DATASET_DIRS = ("rendered_demos", "gt_check", "regression_gt", "videos")
 
 
 def bucket(value, edges):
@@ -144,9 +152,12 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
 
     candidates = set(glob.glob(str(base / "**/cases/online_case/result.json"), recursive=True))
     candidates |= set(glob.glob(str(base / "**/result.json"), recursive=True))
+    excluded_parts = set(EXCLUDED_DATASET_DIRS)
+    candidates = {item for item in candidates
+                  if not (excluded_parts & set(Path(item).parts))}
     ordered = sorted(candidates, key=lambda item: (-_has_ground_truth(item), item))
 
-    cards, records, seen_cases = [], [], set()
+    cards, records, records_unattributed, seen_cases = [], [], [], set()
     verdict_counts = Counter()
     examined = 0
 
@@ -226,7 +237,8 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
         }
         cards.append(card)
         rel_path = str(Path(path).relative_to(ROOT)) if Path(path).is_relative_to(ROOT) else str(path)
-        records.append({
+        attributed = family in ALL_FAMILIES
+        record = {
             "path": rel_path,
             "family": family,
             "opponent": opponent,
@@ -237,7 +249,8 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
             "closing_v": value.get("closing_speed_mps"),
             "a_lat": motion.get("max_lateral_accel_mps2"),
             "source": motion.get("source"),
-        })
+        }
+        (records if attributed else records_unattributed).append(record)
 
     by_class = Counter(card["defect_class"] for card in cards)
     defect_report = {
@@ -268,6 +281,13 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
         "examined_runs": examined,
         "verdict_distribution": dict(verdict_counts),
         "valuable": len(records),
+        "valuable_including_unattributed": len(cards),
+        "unattributed": {
+            "count": len(records_unattributed),
+            "note": ("演示副本或缺少 recipe.family/content_hash 的记录："
+                     "不计入签名、熵与 Chao1，避免虚增多样性"),
+            "records": records_unattributed,
+        },
         "distinct_signatures": len(signatures),
         "ontology_coverage": {
             "total_families": len(ALL_FAMILIES),
@@ -295,7 +315,8 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
     coverage_target.write_text(json.dumps(coverage_report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if verbose:
-        print(f"检查 {examined} 次运行 | valuable 独立场景: {len(cards)} | "
+        print(f"检查 {examined} 次运行 | valuable 可归属场景: {len(records)}"
+              f"（另有 {len(records_unattributed)} 条未归属，不计入多样性）| "
               f"类别分布: {dict(by_class)}")
         print(f"本体覆盖率: 场景族 {len(family_covered)}/{len(ALL_FAMILIES)} "
               f"({coverage_report['ontology_coverage']['family_coverage_ratio']*100:.1f}%), "
