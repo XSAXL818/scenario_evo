@@ -1,0 +1,46 @@
+{
+  "schema": "carla-interaction-mechanism-v1",
+  "mechanism_id": "single_npc_lead_brake_v1",
+  "family": "lead_brake",
+  "name": "前车制动纵向冲突",
+  "description": "同车道前车在自车接近后制动，形成纵向跟驰压力。",
+  "actor_pattern": [
+    "ego:lane_following",
+    "npc:lead_vehicle"
+  ],
+  "transfer_conditions": [
+    "same_direction_lane",
+    "sufficient_longitudinal_road"
+  ],
+  "non_transferable": [
+    "map_coordinates",
+    "ego_policy_failure_claim"
+  ],
+  "status": "repeated",
+  "evidence": {
+    "observation_ids": [
+      "obs_027e76212454cb0331b3",
+      "obs_2bf93db80a0770e2f0ff",
+      "obs_80409795bb99c9a4274b"
+    ],
+    "historical_observation_count": 3,
+    "observation_count": 3,
+    "outcome_counts": {
+      "failure_observed": 0,
+      "near_miss": 3,
+      "safe_observation": 0,
+      "invalid": 0
+    },
+    "policies": [
+      "BehaviorAgent"
+    ],
+    "policy_hashes": [
+      "036f83b5a3cb57bfe5a83ed92c245d61756a612fd55b402bc2ff76651d648f08"
+    ],
+    "maps": [
+      "Carla/Maps/Town10HD_Opt"
+    ],
+    "last_updated": "2026-11-20T02:20:28+00:00"
+  },
+  "reuse_rule": "作为新任务的机制先验；必须在当前地图、自车策略和 CARLA 版本下重新编译与验证。"
+}

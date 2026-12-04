@@ -1,0 +1,46 @@
+{
+  "schema": "carla-scenario-observation-v1",
+  "observation_id": "obs_80409795bb99c9a4274b",
+  "recorded_at": "2026-11-18T18:49:43+00:00",
+  "case_id": "case_000004",
+  "mechanism_id": "single_npc_lead_brake_v1",
+  "family": "lead_brake",
+  "map": "Carla/Maps/Town10HD_Opt",
+  "policy": {
+    "name": "BehaviorAgent",
+    "behavior": "normal",
+    "source_sha256": "036f83b5a3cb57bfe5a83ed92c245d61756a612fd55b402bc2ff76651d648f08",
+    "configuration": "official_defaults_normal",
+    "observation": "CARLA ground-truth actor states"
+  },
+  "simulation": {
+    "dt": 0.05,
+    "horizon": 12.0,
+    "ego_blueprint": "vehicle.tesla.model3",
+    "npc_blueprint": "vehicle.tesla.model3"
+  },
+  "parameters": {
+    "distance": 15.2,
+    "trigger_distance": 13.7,
+    "npc_speed": 9.4,
+    "brake": 0.82
+  },
+  "outcome": "near_miss",
+  "evidence": {
+    "valid": true,
+    "failure_labels": [],
+    "collision": false,
+    "min_ttc_s": 1.0136454180885313,
+    "min_clearance_proxy_m": 3.739499373197493,
+    "progress_m": 34.982983479922545,
+    "target_event_time_s": 4.0,
+    "collision_time_s": null,
+    "route_complete": false,
+    "simulated_time_s": 12.0
+  },
+  "source": {
+    "suite": "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\motor_vehicle_llm_final\\suite.json",
+    "case": "cases/case_000004",
+    "artifact_dir": "artifacts\\obs_80409795bb99c9a4274b"
+  }
+}

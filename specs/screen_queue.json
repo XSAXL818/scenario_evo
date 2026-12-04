@@ -1,0 +1,16 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "新场景族 queue_chain 的门控可达性筛选：只跑确定性规则条件，0 次模型调用。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "record": false,
+  "repeats": 1,
+  "conditions": ["rule"],
+  "cases": [
+    { "id": "queue_000001", "path": "outputs/experiment_cases_queue/cases/case_000001/scenario.json" },
+    { "id": "queue_000002", "path": "outputs/experiment_cases_queue/cases/case_000002/scenario.json" },
+    { "id": "queue_000003", "path": "outputs/experiment_cases_queue/cases/case_000003/scenario.json" }
+  ]
+}

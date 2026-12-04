@@ -1,0 +1,23 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "主实验 v2：两个独立初始条件 × 三种生成条件。payload 已去掉冗余的 cumulative 与静态判据说明，条件间完全一致。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 2,
+  "conditions": ["online_full", "online_none", "rule"],
+  "cases": [
+    {
+      "id": "case_000001",
+      "path": "outputs/experiment_cases/cases/case_000001/scenario.json"
+    },
+    {
+      "id": "case_000003",
+      "path": "outputs/experiment_cases/cases/case_000003/scenario.json"
+    }
+  ]
+}

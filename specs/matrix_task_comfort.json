@@ -1,0 +1,17 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "任务维度消融：comfort 任务下单调目标改为要求 jerk 暴露更差，其余与 1 s 安全条件一致（1 s、4 s 窗口）。",
+  "task": "comfort",
+  "interval": 1,
+  "duration": 4,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 1,
+  "conditions": ["online_monotone"],
+  "cases": [
+    { "id": "case_000002_orig", "path": "outputs/multi_vehicle_diagnostics_llm_v1/cases/case_000002/scenario.json" },
+    { "id": "case_000003", "path": "outputs/experiment_cases/cases/case_000003/scenario.json" }
+  ]
+}

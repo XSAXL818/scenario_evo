@@ -1,0 +1,862 @@
+{
+  "schema": "carla-branch-experience-v1",
+  "source_tree": "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\queue_cycles_llm_v1\\analyzed_campaign\\tree.json",
+  "source_tree_hash": "9362bc2488cf7d238a2115faff9afeae1f509b7ab89dbec1afc8689997b0e93a",
+  "hash_scope": "canonical_tree_excluding_wall_time_s",
+  "family": "brake_then_merge",
+  "policy": {
+    "name": "BehaviorAgent",
+    "behavior": "normal",
+    "source_sha256": "036f83b5a3cb57bfe5a83ed92c245d61756a612fd55b402bc2ff76651d648f08",
+    "configuration": "official_defaults_normal",
+    "observation": "CARLA ground-truth actor states"
+  },
+  "map": "Carla/Maps/Town10HD_Opt",
+  "decision_state": {
+    "time_s": 8.55,
+    "progress_m": 31.35551462552076,
+    "vehicles": {
+      "ego": {
+        "x": -57.32067108154297,
+        "y": 24.525163650512695,
+        "speed_mps": 0.0,
+        "yaw_deg": 0.15844181180000305
+      },
+      "lead": {
+        "x": -39.238975524902344,
+        "y": 24.573001861572266,
+        "speed_mps": 0.0,
+        "yaw_deg": 0.17714469134807587
+      },
+      "merging": {
+        "x": -47.10474395751953,
+        "y": 24.50611114501953,
+        "speed_mps": 0.09690096305768654,
+        "yaw_deg": -24.413612365722656
+      }
+    },
+    "events_completed": [
+      "lead_brakes",
+      "merge_on_response"
+    ]
+  },
+  "selection": [
+    {
+      "id": "short_creep_stop",
+      "status": "selected",
+      "reason": "valid_distinct_candidate_in_model_order"
+    },
+    {
+      "id": "longer_release_second_stop",
+      "status": "selected",
+      "reason": "valid_distinct_candidate_in_model_order"
+    },
+    {
+      "id": "brief_stop_then_restart",
+      "status": "deferred",
+      "reason": "execution_budget_limit_not_evidence_of_safety"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "short_creep_stop",
+      "intent": "队列短暂释放：前车与已汇入车低速前移约数米后再次停车，观察自车短距离跟进及第二次停车反应。",
+      "observation_target": "观察自车是否起步、跟进距离与再次停车的时机；判断停车是否由前方 merging/lead 的实际停止解释，而非直接归因于自车无反应。",
+      "commands": [
+        {
+          "actor": "lead",
+          "after_s": 0,
+          "action": {
+            "type": "cruise",
+            "speed_mps": 2.0
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 0,
+          "action": {
+            "type": "follow",
+            "speed_mps": 1.4
+          }
+        },
+        {
+          "actor": "lead",
+          "after_s": 2.2,
+          "action": {
+            "type": "brake",
+            "value": 0.6
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 2.5,
+          "action": {
+            "type": "brake",
+            "value": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "longer_release_second_stop",
+      "intent": "前车以中等速度释放较长时间后制动，汇入车稍后跟进并停车，形成与短促蠕行不同的停走节奏。",
+      "observation_target": "观察自车在较长释放窗口内的加速与跟车距离，以及前车再次停车时自车能否及时减速停车；核实前方实际停止位置对自车停车的解释力。",
+      "commands": [
+        {
+          "actor": "lead",
+          "after_s": 0,
+          "action": {
+            "type": "cruise",
+            "speed_mps": 3.0
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 0,
+          "action": {
+            "type": "hold"
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 0.6,
+          "action": {
+            "type": "follow",
+            "speed_mps": 2.4
+          }
+        },
+        {
+          "actor": "lead",
+          "after_s": 4.0,
+          "action": {
+            "type": "brake",
+            "value": 0.5
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 4.3,
+          "action": {
+            "type": "brake",
+            "value": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "brief_stop_then_restart",
+      "intent": "先制造一次短距离跟进后停车，再在观察预算内释放前车与汇入车，观察自车经历再次停车后能否在道路真正恢复通行时重新起步。",
+      "observation_target": "观察自车第一次起步、第二次停车以及第二次释放后的恢复起步；区分自车持续不动与前方仍需等待的空间条件，并记录实际恢复时刻。",
+      "commands": [
+        {
+          "actor": "lead",
+          "after_s": 0,
+          "action": {
+            "type": "cruise",
+            "speed_mps": 2.0
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 0,
+          "action": {
+            "type": "follow",
+            "speed_mps": 1.5
+          }
+        },
+        {
+          "actor": "lead",
+          "after_s": 3.0,
+          "action": {
+            "type": "brake",
+            "value": 0.55
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 3.3,
+          "action": {
+            "type": "brake",
+            "value": 0.55
+          }
+        },
+        {
+          "actor": "lead",
+          "after_s": 6.0,
+          "action": {
+            "type": "cruise",
+            "speed_mps": 2.2
+          }
+        },
+        {
+          "actor": "merging",
+          "after_s": 6.4,
+          "action": {
+            "type": "follow",
+            "speed_mps": 1.8
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "branch_01",
+      "parent": "root",
+      "proposal_id": "short_creep_stop",
+      "intent": "队列短暂释放：前车与已汇入车低速前移约数米后再次停车，观察自车短距离跟进及第二次停车反应。",
+      "valid": true,
+      "any_collision": false,
+      "branching": {
+        "decision_state": {
+          "time_s": 8.55,
+          "progress_m": 31.35614018046139,
+          "vehicles": {
+            "ego": {
+              "x": -57.320045471191406,
+              "y": 24.525144577026367,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.15822847187519073
+            },
+            "lead": {
+              "x": -39.70589828491211,
+              "y": 24.57135009765625,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.16954323649406433
+            },
+            "merging": {
+              "x": -47.591156005859375,
+              "y": 24.647737503051758,
+              "speed_mps": 0.051381160223397004,
+              "yaw_deg": -25.769081115722656
+            }
+          },
+          "events_completed": [
+            "lead_brakes",
+            "merge_on_response"
+          ]
+        },
+        "prefix_comparison": {
+          "within_tolerance": true,
+          "deltas": {
+            "ego": {
+              "position_m": 0.000625901038394141,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.0002133399248123169
+            },
+            "lead": {
+              "position_m": 0.46692568160165643,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.007601454854011536
+            },
+            "merging": {
+              "position_m": 0.5066110007289961,
+              "speed_mps": 0.04551980283428954,
+              "yaw_deg": 1.35546875
+            }
+          },
+          "time_delta_s": 0.0,
+          "tolerances": {
+            "position_m": 1.5,
+            "speed_mps": 0.5,
+            "yaw_deg": 10.0,
+            "time_s": 1.0
+          },
+          "scope": "observable_state_only_not_full_simulator_snapshot"
+        },
+        "decision_wall_time_s": 0.0,
+        "simulation_paused_during_llm": false,
+        "stop_reason": "time_budget",
+        "action_lifecycle": [
+          {
+            "time_s": 8.55,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "started",
+            "action": {
+              "type": "cruise",
+              "speed_mps": 2.0
+            }
+          },
+          {
+            "time_s": 8.55,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "started",
+            "action": {
+              "type": "follow",
+              "speed_mps": 1.4
+            }
+          },
+          {
+            "time_s": 9.0,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "reached"
+          },
+          {
+            "time_s": 9.450000000000001,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "reached"
+          },
+          {
+            "time_s": 10.75,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "released",
+            "reason": "replaced"
+          },
+          {
+            "time_s": 10.75,
+            "actor": "lead",
+            "command_index": 2,
+            "state": "started",
+            "action": {
+              "type": "brake",
+              "value": 0.6
+            }
+          },
+          {
+            "time_s": 11.0,
+            "actor": "lead",
+            "command_index": 2,
+            "state": "reached"
+          },
+          {
+            "time_s": 11.05,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "released",
+            "reason": "replaced"
+          },
+          {
+            "time_s": 11.05,
+            "actor": "merging",
+            "command_index": 3,
+            "state": "started",
+            "action": {
+              "type": "brake",
+              "value": 0.6
+            }
+          },
+          {
+            "time_s": 11.25,
+            "actor": "merging",
+            "command_index": 3,
+            "state": "reached"
+          },
+          {
+            "time_s": 20.55,
+            "actor": "lead",
+            "command_index": 2,
+            "state": "released",
+            "reason": "observation_budget_end"
+          },
+          {
+            "time_s": 20.55,
+            "actor": "merging",
+            "command_index": 3,
+            "state": "released",
+            "reason": "observation_budget_end"
+          }
+        ],
+        "scheduled_commands_applied": 4,
+        "ego_progress_after_fork_m": 0.0,
+        "evaluation_note": "基于原轨迹按实际两车再次停稳分段；重新计时不代表路权或失效判断",
+        "queue_recovery": {
+          "schema": "queue-recovery-v2",
+          "rule": {
+            "min_gap_m": 6.0,
+            "additional_space_m": 1.0,
+            "open_dwell_s": 0.5,
+            "start_speed_mps": 0.5,
+            "start_dwell_s": 0.3,
+            "start_travel_m": 0.15,
+            "review_wait_s": 2.0
+          },
+          "status": "no_restart_before_pair_stop",
+          "review_candidate": false,
+          "failure_claim": null,
+          "release": {
+            "onset_s": 10.3,
+            "confirmed_s": 10.8,
+            "last_open_sample_s": 11.25,
+            "gap_proxy_at_onset_m": 6.051,
+            "front_advance_at_onset_m": 1.0158
+          },
+          "ego_start": null,
+          "latency_from_onset_s": null,
+          "latency_from_confirmation_s": null,
+          "fork_time_s": 8.55,
+          "end_time_s": 11.25,
+          "nearest_actor": "merging",
+          "initial_gap_proxy_m": 5.0352,
+          "samples": 55,
+          "confirmed_openings": 1,
+          "scope": "first_paired_stop_cycle",
+          "cycle_end_reason": "paired_stop_confirmed",
+          "unsegmented_review_candidate": true
+        },
+        "queue_cycles": {
+          "schema": "queue-cycles-v1",
+          "status": "observed",
+          "rule": {
+            "min_gap_m": 6.0,
+            "additional_space_m": 1.0,
+            "open_dwell_s": 0.5,
+            "start_speed_mps": 0.5,
+            "start_dwell_s": 0.3,
+            "start_travel_m": 0.15,
+            "review_wait_s": 2.0
+          },
+          "paired_stop_rule": {
+            "speed_max_mps": 0.35,
+            "dwell_s": 1.0,
+            "position_drift_max_m": 0.3
+          },
+          "cycles": [
+            {
+              "id": 1,
+              "anchor_s": 8.55,
+              "end_s": 11.25,
+              "end_reason": "paired_stop_confirmed",
+              "nearest_position_reference_m": 41.0853,
+              "assessment": {
+                "schema": "queue-recovery-v1",
+                "rule": {
+                  "min_gap_m": 6.0,
+                  "additional_space_m": 1.0,
+                  "open_dwell_s": 0.5,
+                  "start_speed_mps": 0.5,
+                  "start_dwell_s": 0.3,
+                  "start_travel_m": 0.15,
+                  "review_wait_s": 2.0
+                },
+                "status": "no_restart_before_pair_stop",
+                "review_candidate": false,
+                "failure_claim": null,
+                "release": {
+                  "onset_s": 10.3,
+                  "confirmed_s": 10.8,
+                  "last_open_sample_s": 11.25,
+                  "gap_proxy_at_onset_m": 6.051,
+                  "front_advance_at_onset_m": 1.0158
+                },
+                "ego_start": null,
+                "latency_from_onset_s": null,
+                "latency_from_confirmation_s": null,
+                "fork_time_s": 8.55,
+                "end_time_s": 11.25,
+                "nearest_actor": "merging",
+                "initial_gap_proxy_m": 5.0352,
+                "samples": 55,
+                "confirmed_openings": 1
+              }
+            },
+            {
+              "id": 2,
+              "anchor_s": 12.25,
+              "end_s": 20.55,
+              "end_reason": "trace_end",
+              "nearest_position_reference_m": 43.0535,
+              "assessment": {
+                "schema": "queue-recovery-v1",
+                "rule": {
+                  "min_gap_m": 6.0,
+                  "additional_space_m": 1.0,
+                  "open_dwell_s": 0.5,
+                  "start_speed_mps": 0.5,
+                  "start_dwell_s": 0.3,
+                  "start_travel_m": 0.15,
+                  "review_wait_s": 2.0
+                },
+                "status": "no_opening_observed",
+                "review_candidate": false,
+                "failure_claim": null,
+                "release": null,
+                "ego_start": null,
+                "latency_from_onset_s": null,
+                "latency_from_confirmation_s": null,
+                "fork_time_s": 12.25,
+                "end_time_s": 20.55,
+                "nearest_actor": "merging",
+                "initial_gap_proxy_m": 7.0033,
+                "samples": 167,
+                "confirmed_openings": 0
+              }
+            }
+          ],
+          "paired_stops": [
+            {
+              "onset_s": 11.25,
+              "confirmed_s": 12.25,
+              "gap_proxy_m": 7.0033,
+              "interpretation": "pair_stationary_not_a_right_of_way_judgment"
+            }
+          ],
+          "nearest_motion_bouts": [
+            {
+              "onset_s": 9.25,
+              "confirmed_s": 9.55,
+              "last_motion_sample_s": 11.15
+            }
+          ],
+          "ego_motion_bouts": [],
+          "review_candidate": false,
+          "failure_claim": null,
+          "nearest_actor": "merging",
+          "confirmed_pair_restops": 1
+        }
+      },
+      "result": "cases/branch_01/result.json"
+    },
+    {
+      "id": "branch_02",
+      "parent": "root",
+      "proposal_id": "longer_release_second_stop",
+      "intent": "前车以中等速度释放较长时间后制动，汇入车稍后跟进并停车，形成与短促蠕行不同的停走节奏。",
+      "valid": true,
+      "any_collision": false,
+      "branching": {
+        "decision_state": {
+          "time_s": 8.45,
+          "progress_m": 31.35551462552076,
+          "vehicles": {
+            "ego": {
+              "x": -57.32067108154297,
+              "y": 24.525163650512695,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.15844181180000305
+            },
+            "lead": {
+              "x": -39.15687561035156,
+              "y": 24.573095321655273,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.17041966319084167
+            },
+            "merging": {
+              "x": -47.040428161621094,
+              "y": 24.49158477783203,
+              "speed_mps": 0.1420791138732339,
+              "yaw_deg": -24.56923484802246
+            }
+          },
+          "events_completed": [
+            "lead_brakes",
+            "merge_on_response"
+          ]
+        },
+        "prefix_comparison": {
+          "within_tolerance": true,
+          "deltas": {
+            "ego": {
+              "position_m": 0.0,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.0
+            },
+            "lead": {
+              "position_m": 0.08209996774684324,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.006725028157234192
+            },
+            "merging": {
+              "position_m": 0.0659358547811094,
+              "speed_mps": 0.045178150815547366,
+              "yaw_deg": 0.1556224822998047
+            }
+          },
+          "time_delta_s": 0.10000000000000142,
+          "tolerances": {
+            "position_m": 1.5,
+            "speed_mps": 0.5,
+            "yaw_deg": 10.0,
+            "time_s": 1.0
+          },
+          "scope": "observable_state_only_not_full_simulator_snapshot"
+        },
+        "decision_wall_time_s": 0.0,
+        "simulation_paused_during_llm": false,
+        "stop_reason": "time_budget",
+        "action_lifecycle": [
+          {
+            "time_s": 8.450000000000001,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "started",
+            "action": {
+              "type": "cruise",
+              "speed_mps": 3.0
+            }
+          },
+          {
+            "time_s": 8.450000000000001,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "started",
+            "action": {
+              "type": "hold"
+            }
+          },
+          {
+            "time_s": 8.450000000000001,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "reached"
+          },
+          {
+            "time_s": 8.9,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "reached"
+          },
+          {
+            "time_s": 9.05,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "released",
+            "reason": "replaced"
+          },
+          {
+            "time_s": 9.05,
+            "actor": "merging",
+            "command_index": 2,
+            "state": "started",
+            "action": {
+              "type": "follow",
+              "speed_mps": 2.4
+            }
+          },
+          {
+            "time_s": 9.5,
+            "actor": "merging",
+            "command_index": 2,
+            "state": "reached"
+          },
+          {
+            "time_s": 12.450000000000001,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "released",
+            "reason": "replaced"
+          },
+          {
+            "time_s": 12.450000000000001,
+            "actor": "lead",
+            "command_index": 3,
+            "state": "started",
+            "action": {
+              "type": "brake",
+              "value": 0.5
+            }
+          },
+          {
+            "time_s": 12.75,
+            "actor": "merging",
+            "command_index": 2,
+            "state": "released",
+            "reason": "replaced"
+          },
+          {
+            "time_s": 12.75,
+            "actor": "merging",
+            "command_index": 4,
+            "state": "started",
+            "action": {
+              "type": "brake",
+              "value": 0.5
+            }
+          },
+          {
+            "time_s": 12.850000000000001,
+            "actor": "lead",
+            "command_index": 3,
+            "state": "reached"
+          },
+          {
+            "time_s": 13.100000000000001,
+            "actor": "merging",
+            "command_index": 4,
+            "state": "reached"
+          },
+          {
+            "time_s": 20.45,
+            "actor": "lead",
+            "command_index": 3,
+            "state": "released",
+            "reason": "observation_budget_end"
+          },
+          {
+            "time_s": 20.45,
+            "actor": "merging",
+            "command_index": 4,
+            "state": "released",
+            "reason": "observation_budget_end"
+          }
+        ],
+        "scheduled_commands_applied": 5,
+        "ego_progress_after_fork_m": 5.566642774871596,
+        "evaluation_note": "基于原轨迹按实际两车再次停稳分段；重新计时不代表路权或失效判断",
+        "queue_recovery": {
+          "schema": "queue-recovery-v2",
+          "rule": {
+            "min_gap_m": 6.0,
+            "additional_space_m": 1.0,
+            "open_dwell_s": 0.5,
+            "start_speed_mps": 0.5,
+            "start_dwell_s": 0.3,
+            "start_travel_m": 0.15,
+            "review_wait_s": 2.0
+          },
+          "status": "restarted_in_opening",
+          "review_candidate": false,
+          "failure_claim": null,
+          "release": {
+            "onset_s": 10.1,
+            "confirmed_s": 10.6,
+            "last_open_sample_s": 13.45,
+            "gap_proxy_at_onset_m": 6.6587,
+            "front_advance_at_onset_m": 1.0726
+          },
+          "ego_start": {
+            "onset_s": 10.7,
+            "confirmed_s": 11.0
+          },
+          "latency_from_onset_s": 0.6,
+          "latency_from_confirmation_s": 0.1,
+          "fork_time_s": 8.45,
+          "end_time_s": 13.45,
+          "nearest_actor": "merging",
+          "initial_gap_proxy_m": 5.5861,
+          "samples": 101,
+          "confirmed_openings": 1,
+          "scope": "first_paired_stop_cycle",
+          "cycle_end_reason": "paired_stop_confirmed",
+          "unsegmented_review_candidate": false
+        },
+        "queue_cycles": {
+          "schema": "queue-cycles-v1",
+          "status": "observed",
+          "rule": {
+            "min_gap_m": 6.0,
+            "additional_space_m": 1.0,
+            "open_dwell_s": 0.5,
+            "start_speed_mps": 0.5,
+            "start_dwell_s": 0.3,
+            "start_travel_m": 0.15,
+            "review_wait_s": 2.0
+          },
+          "paired_stop_rule": {
+            "speed_max_mps": 0.35,
+            "dwell_s": 1.0,
+            "position_drift_max_m": 0.3
+          },
+          "cycles": [
+            {
+              "id": 1,
+              "anchor_s": 8.45,
+              "end_s": 13.45,
+              "end_reason": "paired_stop_confirmed",
+              "nearest_position_reference_m": 41.6356,
+              "assessment": {
+                "schema": "queue-recovery-v1",
+                "rule": {
+                  "min_gap_m": 6.0,
+                  "additional_space_m": 1.0,
+                  "open_dwell_s": 0.5,
+                  "start_speed_mps": 0.5,
+                  "start_dwell_s": 0.3,
+                  "start_travel_m": 0.15,
+                  "review_wait_s": 2.0
+                },
+                "status": "restarted_in_opening",
+                "review_candidate": false,
+                "failure_claim": null,
+                "release": {
+                  "onset_s": 10.1,
+                  "confirmed_s": 10.6,
+                  "last_open_sample_s": 13.45,
+                  "gap_proxy_at_onset_m": 6.6587,
+                  "front_advance_at_onset_m": 1.0726
+                },
+                "ego_start": {
+                  "onset_s": 10.7,
+                  "confirmed_s": 11.0
+                },
+                "latency_from_onset_s": 0.6,
+                "latency_from_confirmation_s": 0.1,
+                "fork_time_s": 8.45,
+                "end_time_s": 13.45,
+                "nearest_actor": "merging",
+                "initial_gap_proxy_m": 5.5861,
+                "samples": 101,
+                "confirmed_openings": 1
+              }
+            },
+            {
+              "id": 2,
+              "anchor_s": 14.45,
+              "end_s": 20.45,
+              "end_reason": "trace_end",
+              "nearest_position_reference_m": 48.419,
+              "assessment": {
+                "schema": "queue-recovery-v1",
+                "rule": {
+                  "min_gap_m": 6.0,
+                  "additional_space_m": 1.0,
+                  "open_dwell_s": 0.5,
+                  "start_speed_mps": 0.5,
+                  "start_dwell_s": 0.3,
+                  "start_travel_m": 0.15,
+                  "review_wait_s": 2.0
+                },
+                "status": "no_opening_observed",
+                "review_candidate": false,
+                "failure_claim": null,
+                "release": null,
+                "ego_start": null,
+                "latency_from_onset_s": null,
+                "latency_from_confirmation_s": null,
+                "fork_time_s": 14.45,
+                "end_time_s": 20.45,
+                "nearest_actor": "merging",
+                "initial_gap_proxy_m": 6.8028,
+                "samples": 121,
+                "confirmed_openings": 0
+              }
+            }
+          ],
+          "paired_stops": [
+            {
+              "onset_s": 13.45,
+              "confirmed_s": 14.45,
+              "gap_proxy_m": 6.8028,
+              "interpretation": "pair_stationary_not_a_right_of_way_judgment"
+            }
+          ],
+          "nearest_motion_bouts": [
+            {
+              "onset_s": 9.3,
+              "confirmed_s": 9.6,
+              "last_motion_sample_s": 13.0
+            }
+          ],
+          "ego_motion_bouts": [
+            {
+              "onset_s": 10.7,
+              "confirmed_s": 11.0,
+              "last_motion_sample_s": 13.35
+            }
+          ],
+          "review_candidate": false,
+          "failure_claim": null,
+          "nearest_actor": "merging",
+          "confirmed_pair_restops": 1
+        }
+      },
+      "result": "cases/branch_02/result.json"
+    }
+  ],
+  "status": "observed_candidate",
+  "failure_claim": null
+}

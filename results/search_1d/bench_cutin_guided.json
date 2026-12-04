@@ -1,0 +1,324 @@
+{
+  "schema": "generator-search-v1",
+  "criterion_version": "scenario-value-v2.0",
+  "policy_behavior": "normal",
+  "axis": "trigger_at_s",
+  "strategy": "guided",
+  "guidance_only": true,
+  "scanned": 5,
+  "total_evaluations": 8,
+  "errors": 0,
+  "error_kinds": [],
+  "conclusive": true,
+  "collisions": 3,
+  "valuable": 3,
+  "distinct_signatures": 2,
+  "defect_modes": {
+    "decision_limited": 3
+  },
+  "first_valuable_step": 4,
+  "bands": [
+    {
+      "axis": "trigger_at_s",
+      "left_fail": 6.938,
+      "left_pass": 6.75,
+      "right_fail": 7.5,
+      "right_pass": 9.0,
+      "samples": [
+        7.5
+      ]
+    }
+  ],
+  "discovery_curve": [
+    {
+      "step": 1,
+      "axis_value": 3.0,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 0,
+      "cumulative_signatures": 0
+    },
+    {
+      "step": 2,
+      "axis_value": 4.5,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 0,
+      "cumulative_signatures": 0
+    },
+    {
+      "step": 3,
+      "axis_value": 6.0,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 0,
+      "cumulative_signatures": 0
+    },
+    {
+      "step": 4,
+      "axis_value": 7.5,
+      "verdict": "valuable",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 5,
+      "axis_value": 9.0,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 6,
+      "axis_value": 6.75,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 7,
+      "axis_value": 7.125,
+      "verdict": "valuable",
+      "cumulative_valuable": 2,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 8,
+      "axis_value": 6.938,
+      "verdict": "valuable",
+      "cumulative_valuable": 3,
+      "cumulative_signatures": 2
+    }
+  ],
+  "runs": [
+    {
+      "trigger_at_s": 3.0,
+      "axis": "trigger_at_s",
+      "axis_value": 3.0,
+      "ok": true,
+      "case_id": "gen_normal_t3",
+      "content_hash": "01b4ece49a72798302eb287eba56bfa7b55d9c813c255006da5ee0e6f1f5b609",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 23.816,
+      "ego_speed_mps": 7.193,
+      "opponent_speed_mps": 1.8493678380337613,
+      "closing_speed_mps": 5.465,
+      "required_decel_mps2": 0.657,
+      "a_lat": 1.322,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 5.211,
+        "danger_score": 0.161
+      }
+    },
+    {
+      "trigger_at_s": 4.5,
+      "axis": "trigger_at_s",
+      "axis_value": 4.5,
+      "ok": true,
+      "case_id": "gen_normal_t4.5",
+      "content_hash": "0cc9c6a226b4f06624f707e1a794de187a01c2a36a73f2213ec1b2d4dcc4b088",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 15.756,
+      "ego_speed_mps": 7.153,
+      "opponent_speed_mps": 2.892536903789202,
+      "closing_speed_mps": 4.234,
+      "required_decel_mps2": 0.601,
+      "a_lat": 2.409,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 4.713,
+        "danger_score": 0.1751
+      }
+    },
+    {
+      "trigger_at_s": 6.0,
+      "axis": "trigger_at_s",
+      "axis_value": 6.0,
+      "ok": true,
+      "case_id": "gen_normal_t6",
+      "content_hash": "5e33b923fca46ed1c6f15e53d0931206300634599662cbf4a5b2617ca61cbe6e",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 9.455,
+      "ego_speed_mps": 7.392,
+      "opponent_speed_mps": 3.1865147965806115,
+      "closing_speed_mps": 4.186,
+      "required_decel_mps2": 1.016,
+      "a_lat": 1.941,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 1.505,
+        "danger_score": 0.3992
+      }
+    },
+    {
+      "trigger_at_s": 7.5,
+      "axis": "trigger_at_s",
+      "axis_value": 7.5,
+      "ok": true,
+      "case_id": "gen_normal_t7.5",
+      "content_hash": "fa1e02651ee04190fbc72ae5b38e1654d2403e3c0085b2faf9b7fffa879105c1",
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<5"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 3.143,
+      "ego_speed_mps": 7.213,
+      "opponent_speed_mps": 3.0641898195798163,
+      "closing_speed_mps": 4.25,
+      "required_decel_mps2": 3.939,
+      "a_lat": 2.089,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.174,
+        "danger_score": 0.852
+      }
+    },
+    {
+      "trigger_at_s": 9.0,
+      "axis": "trigger_at_s",
+      "axis_value": 9.0,
+      "ok": true,
+      "case_id": "gen_normal_t9",
+      "content_hash": "14509ccbf72e7851df98541e1be07a7debdae0b4fc4ebb32f85b7e42326d255f",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 1.413,
+      "ego_speed_mps": 7.333,
+      "opponent_speed_mps": 3.219406541136072,
+      "closing_speed_mps": 4.078,
+      "required_decel_mps2": 13.918,
+      "a_lat": 2.206,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.455,
+        "danger_score": 0.6875
+      }
+    },
+    {
+      "trigger_at_s": 6.75,
+      "axis": "trigger_at_s",
+      "axis_value": 6.75,
+      "ok": true,
+      "case_id": "gen_normal_t6.75",
+      "content_hash": "d89c4925c44bfe4aa9cb72db772d279f0e82f92964e99bd5318b212c0bfd5cf6",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 6.299,
+      "ego_speed_mps": 7.288,
+      "opponent_speed_mps": 3.0668556367863364,
+      "closing_speed_mps": 4.233,
+      "required_decel_mps2": 1.643,
+      "a_lat": 2.133,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.828,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "trigger_at_s": 7.125,
+      "axis": "trigger_at_s",
+      "axis_value": 7.125,
+      "ok": true,
+      "case_id": "gen_normal_t7.125",
+      "content_hash": "7e105ac247c89753d99ab763ecc0788e36f4d0ba32faecfd3cae1f23c9b86981",
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<5"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 4.612,
+      "ego_speed_mps": 7.372,
+      "opponent_speed_mps": 3.020877202393826,
+      "closing_speed_mps": 4.239,
+      "required_decel_mps2": 2.387,
+      "a_lat": 2.269,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.068,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "trigger_at_s": 6.938,
+      "axis": "trigger_at_s",
+      "axis_value": 6.938,
+      "ok": true,
+      "case_id": "gen_normal_t6.938",
+      "content_hash": "c9c181b6f32db15948d16d145bb57d94eed2337c2c4f839aa7314dbd2d0399bc",
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<10"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 5.38,
+      "ego_speed_mps": 7.33,
+      "opponent_speed_mps": 3.0704148416861448,
+      "closing_speed_mps": 4.279,
+      "required_decel_mps2": 2.023,
+      "a_lat": 2.128,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.214,
+        "danger_score": 2.0
+      }
+    }
+  ]
+}

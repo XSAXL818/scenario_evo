@@ -1,0 +1,38 @@
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# ============ 实验原始产物（约 1.1 GB）============
+# 每次 CARLA 跑出来的完整 trace / 场景 JSON / 视频目录。
+# 可复现：results/ 下保留了精简后的搜索与报告，命令见 README。
+outputs/
+
+# ============ 第三方依赖（约 105 MB）============
+# CARLA 1.0 python 客户端、scenario_runner 源码等。
+# 请按 README「环境准备」一节自行放置，不入库。
+vendor/
+
+# ============ CARLA 相机中间帧（约 500 MB）============
+# 录制视频时保留的原始 PNG 帧；已编码进 MP4、已拼成 4 阶段关键帧，属纯中间产物。
+frames/
+
+# ============ 视频 ============
+# GitHub 不支持在仓库页内联播放 MP4，评审侧无法直接观看；
+# 视频通过人工传阅，仓库只放 PNG 关键帧与诊断图（GitHub 会内联渲染）。
+*.mp4
+
+# ============ 知识库产物（scenario 副本）============
+knowledge_base/artifacts/
+
+# ============ 本地密钥（绝对禁止入库）============
+.env
+.env.local
+.env.*.local
+
+# ============ 本地临时 ============
+tmp/
+.DS_Store
+Thumbs.db

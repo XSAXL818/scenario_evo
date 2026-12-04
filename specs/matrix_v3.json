@@ -1,0 +1,19 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "把已被 matrix_v1 验证可达门控的 case_000002 在压缩 payload 下重跑，使两个案例条件一致。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 2,
+  "conditions": ["online_full", "online_none", "rule"],
+  "cases": [
+    {
+      "id": "case_000002_orig",
+      "path": "outputs/multi_vehicle_diagnostics_llm_v1/cases/case_000002/scenario.json"
+    }
+  ]
+}

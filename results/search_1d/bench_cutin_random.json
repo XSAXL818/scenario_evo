@@ -1,0 +1,322 @@
+{
+  "schema": "generator-search-v1",
+  "criterion_version": "scenario-value-v2.0",
+  "policy_behavior": "normal",
+  "axis": "trigger_at_s",
+  "strategy": "random",
+  "guidance_only": true,
+  "scanned": 8,
+  "total_evaluations": 8,
+  "errors": 0,
+  "error_kinds": [],
+  "conclusive": true,
+  "collisions": 4,
+  "valuable": 4,
+  "distinct_signatures": 3,
+  "defect_modes": {
+    "decision_limited": 3,
+    "self_induced_unavoidable": 1
+  },
+  "first_valuable_step": 1,
+  "bands": [],
+  "discovery_curve": [
+    {
+      "step": 1,
+      "axis_value": 6.837,
+      "verdict": "valuable",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 2,
+      "axis_value": 3.15,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 3,
+      "axis_value": 4.65,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 4,
+      "axis_value": 4.339,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 5,
+      "axis_value": 7.419,
+      "verdict": "valuable",
+      "cumulative_valuable": 2,
+      "cumulative_signatures": 2
+    },
+    {
+      "step": 6,
+      "axis_value": 7.06,
+      "verdict": "valuable",
+      "cumulative_valuable": 3,
+      "cumulative_signatures": 2
+    },
+    {
+      "step": 7,
+      "axis_value": 8.353,
+      "verdict": "valuable",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 8,
+      "axis_value": 3.522,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    }
+  ],
+  "runs": [
+    {
+      "trigger_at_s": 6.837,
+      "axis": "trigger_at_s",
+      "axis_value": 6.837,
+      "ok": true,
+      "case_id": "gen_normal_t6.837",
+      "content_hash": "7fa5abd88c2ea15ba3680e438fdf11bdc2aa16d25ffecad9f2b84cf5bee1f54a",
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<10"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 6.015,
+      "ego_speed_mps": 7.431,
+      "opponent_speed_mps": 3.185287482288685,
+      "closing_speed_mps": 4.281,
+      "required_decel_mps2": 1.777,
+      "a_lat": 1.939,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.637,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "trigger_at_s": 3.15,
+      "axis": "trigger_at_s",
+      "axis_value": 3.15,
+      "ok": true,
+      "case_id": "gen_normal_t3.15",
+      "content_hash": "82a5d181f7ab4541b70c19e6616db3531e69a14481c706f1ab86be8c697c7207",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 22.953,
+      "ego_speed_mps": 7.303,
+      "opponent_speed_mps": 1.3293089233646183,
+      "closing_speed_mps": 5.97,
+      "required_decel_mps2": 0.819,
+      "a_lat": 1.474,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 5.371,
+        "danger_score": 0.157
+      }
+    },
+    {
+      "trigger_at_s": 4.65,
+      "axis": "trigger_at_s",
+      "axis_value": 4.65,
+      "ok": true,
+      "case_id": "gen_normal_t4.65",
+      "content_hash": "09e0c52f77fef7e36e547f3de1d1ca536aecc64a1fbfa13131bc339bddfc9cf4",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 15.112,
+      "ego_speed_mps": 7.127,
+      "opponent_speed_mps": 3.1224417986648585,
+      "closing_speed_mps": 4.111,
+      "required_decel_mps2": 0.591,
+      "a_lat": 1.902,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 4.744,
+        "danger_score": 0.1741
+      }
+    },
+    {
+      "trigger_at_s": 4.339,
+      "axis": "trigger_at_s",
+      "axis_value": 4.339,
+      "ok": true,
+      "case_id": "gen_normal_t4.339",
+      "content_hash": "9f55791e837d8ff86f8fc5b49f6c3f8797eb444dc02471ea5a5aabd37f6c6b9d",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 16.357,
+      "ego_speed_mps": 7.374,
+      "opponent_speed_mps": 2.4088896580437233,
+      "closing_speed_mps": 4.934,
+      "required_decel_mps2": 0.792,
+      "a_lat": 1.96,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 5.141,
+        "danger_score": 0.1628
+      }
+    },
+    {
+      "trigger_at_s": 7.419,
+      "axis": "trigger_at_s",
+      "axis_value": 7.419,
+      "ok": true,
+      "case_id": "gen_normal_t7.419",
+      "content_hash": "4b8e3c931b801f348130eb066cb470fdf2bbee02d0edf570e2ff51ceb5a9e1a5",
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<5"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 3.632,
+      "ego_speed_mps": 7.423,
+      "opponent_speed_mps": 3.1067142320035748,
+      "closing_speed_mps": 4.211,
+      "required_decel_mps2": 3.177,
+      "a_lat": 2.072,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.074,
+        "danger_score": 0.9309
+      }
+    },
+    {
+      "trigger_at_s": 7.06,
+      "axis": "trigger_at_s",
+      "axis_value": 7.06,
+      "ok": true,
+      "case_id": "gen_normal_t7.06",
+      "content_hash": "9a810321b826b8faf76bf8799b0dc4838d2be94586f814b5d0799fb7ec11f279",
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<5"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 4.857,
+      "ego_speed_mps": 7.245,
+      "opponent_speed_mps": 3.013228227380975,
+      "closing_speed_mps": 4.153,
+      "required_decel_mps2": 2.141,
+      "a_lat": 2.014,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.098,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "trigger_at_s": 8.353,
+      "axis": "trigger_at_s",
+      "axis_value": 8.353,
+      "ok": true,
+      "case_id": "gen_normal_t8.353",
+      "content_hash": "14c75c72faaaa8473acc60fb565e78f83a3ee2188364675f1d2c4ca8219df5cf",
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "defect_class": "self_induced_unavoidable",
+      "signature": [
+        "cut_in",
+        "tesla",
+        "self_induced_unavoidable",
+        "100-125%",
+        "<5"
+      ],
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 1.413,
+      "ego_speed_mps": 7.304,
+      "opponent_speed_mps": 3.010114993693569,
+      "closing_speed_mps": 4.209,
+      "required_decel_mps2": 15.494,
+      "a_lat": 2.022,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.191,
+        "danger_score": 0.84
+      }
+    },
+    {
+      "trigger_at_s": 3.522,
+      "axis": "trigger_at_s",
+      "axis_value": 3.522,
+      "ok": true,
+      "case_id": "gen_normal_t3.522",
+      "content_hash": "b7b02af355f5c16765c87b295fe2523740516954cdb4a6ab88f15aa058fa0a68",
+      "verdict": "not_a_failure",
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "collision": false,
+      "reason": [],
+      "gap_m": 20.49,
+      "ego_speed_mps": 7.251,
+      "opponent_speed_mps": 1.5077408902827847,
+      "closing_speed_mps": 5.696,
+      "required_decel_mps2": 0.838,
+      "a_lat": 1.352,
+      "a_lat_source": "simulator_acceleration",
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 4.995,
+        "danger_score": 0.1668
+      }
+    }
+  ]
+}

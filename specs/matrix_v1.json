@@ -1,0 +1,19 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "主实验：同案例、同任务、同请求预算，比较确定性规则、带实测反馈的在线生成、以及无反馈消融。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 3,
+  "conditions": ["online_none", "online_full", "rule"],
+  "cases": [
+    {
+      "id": "case_000002",
+      "path": "outputs/multi_vehicle_diagnostics_llm_v1/cases/case_000002/scenario.json"
+    }
+  ]
+}

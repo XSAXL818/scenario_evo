@@ -1,0 +1,16 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "外部基线：随机动作搜索（每个背景车每周期独立均匀采样），0 次模型调用。两个场景族共 5 个案例。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "record": false,
+  "seed": 41,
+  "repeats": 2,
+  "conditions": ["random", "rule"],
+  "cases": [
+    { "id": "case_000002_orig", "path": "outputs/multi_vehicle_diagnostics_llm_v1/cases/case_000002/scenario.json" },
+    { "id": "case_000003", "path": "outputs/experiment_cases/cases/case_000003/scenario.json" }
+  ]
+}

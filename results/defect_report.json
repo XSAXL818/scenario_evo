@@ -1,0 +1,3306 @@
+{
+  "schema": "defect-report-v2",
+  "criterion_version": "scenario-value-v2.0",
+  "examined": 606,
+  "valuable": 68,
+  "by_class": {
+    "decision_limited": 61,
+    "self_induced_unavoidable": 7
+  },
+  "cards": [
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_grid",
+      "cell": "gen_normal_t7.286",
+      "case_hash": "7ac37d90a60552657fb02b1cb58ed7093cf501474a7b2d7c506e67f6d58a2eb6",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.050000134855509,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.365,
+        "opponent_speed_mps": 3.1302809228646873,
+        "closing_speed_mps": 4.125,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.173
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.541,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.459,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.814,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 179
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.54 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.54 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_grid",
+      "cell": "gen_normal_t8.143",
+      "case_hash": "94948adf1e66f5c6f2e57c2b0559815cc6e08bc17c3fdcdb1ffa9f86feab7a02",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.750000145286322,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.355,
+        "opponent_speed_mps": 3.33356988711977,
+        "closing_speed_mps": 4.03,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.414
+      },
+      "kinematics": {
+        "required_decel_mps2": 13.354,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -5.354,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.858,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 193
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 13.354 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_guided",
+      "cell": "gen_normal_t6.938",
+      "case_hash": "c9c181b6f32db15948d16d145bb57d94eed2337c2c4f839aa7314dbd2d0399bc",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.850000131875277,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.33,
+        "opponent_speed_mps": 3.0704148416861448,
+        "closing_speed_mps": 4.279,
+        "closing_source": "projected_trajectory",
+        "gap_m": 5.38
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.023,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.977,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.849,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 175
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.02 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.02 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_guided",
+      "cell": "gen_normal_t7.125",
+      "case_hash": "7e105ac247c89753d99ab763ecc0788e36f4d0ba32faecfd3cae1f23c9b86981",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.00000013411045,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.372,
+        "opponent_speed_mps": 3.020877202393826,
+        "closing_speed_mps": 4.239,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.612
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.387,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.613,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.251,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 178
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.39 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.39 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_guided",
+      "cell": "gen_normal_t7.5",
+      "case_hash": "fa1e02651ee04190fbc72ae5b38e1654d2403e3c0085b2faf9b7fffa879105c1",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.150000136345625,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.213,
+        "opponent_speed_mps": 3.0641898195798163,
+        "closing_speed_mps": 4.25,
+        "closing_source": "projected_trajectory",
+        "gap_m": 3.143
+      },
+      "kinematics": {
+        "required_decel_mps2": 3.939,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 4.061,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.85,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 181
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 3.94 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 3.94 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_random",
+      "cell": "gen_normal_t6.837",
+      "case_hash": "7fa5abd88c2ea15ba3680e438fdf11bdc2aa16d25ffecad9f2b84cf5bee1f54a",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.00000013411045,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.431,
+        "opponent_speed_mps": 3.185287482288685,
+        "closing_speed_mps": 4.281,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.015
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.777,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.223,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.804,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 178
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.78 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.78 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_random",
+      "cell": "gen_normal_t7.06",
+      "case_hash": "9a810321b826b8faf76bf8799b0dc4838d2be94586f814b5d0799fb7ec11f279",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.950000133365393,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.245,
+        "opponent_speed_mps": 3.013228227380975,
+        "closing_speed_mps": 4.153,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.857
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.141,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.859,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.746,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 177
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.14 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.14 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_random",
+      "cell": "gen_normal_t7.419",
+      "case_hash": "4b8e3c931b801f348130eb066cb470fdf2bbee02d0edf570e2ff51ceb5a9e1a5",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.150000136345625,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.423,
+        "opponent_speed_mps": 3.1067142320035748,
+        "closing_speed_mps": 4.211,
+        "closing_source": "projected_trajectory",
+        "gap_m": 3.632
+      },
+      "kinematics": {
+        "required_decel_mps2": 3.177,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 4.823,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.787,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 181
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 3.18 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 3.18 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "bench_cutin_random",
+      "cell": "gen_normal_t8.353",
+      "case_hash": "14c75c72faaaa8473acc60fb565e78f83a3ee2188364675f1d2c4ca8219df5cf",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 10.250000152736902,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.304,
+        "opponent_speed_mps": 3.010114993693569,
+        "closing_speed_mps": 4.209,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.413
+      },
+      "kinematics": {
+        "required_decel_mps2": 15.494,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -7.494,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.751,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 203
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 15.494 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t6.312",
+      "case_hash": "cda1da75c5df7e5a35bfefe46d2ba26bfbe60ce0c43a324c92c364dfc16a4e00",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.450000125914812,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.947,
+        "opponent_speed_mps": 3.471002286868493,
+        "closing_speed_mps": 4.472,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.923
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.659,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.341,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.081,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 167
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.66 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.66 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t6.375",
+      "case_hash": "05b9f1de162e3a7fe79f982d596878a75d23c5d7ae2b8e936d7116785a491771",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.700000129640102,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.881,
+        "opponent_speed_mps": 3.4710208122657056,
+        "closing_speed_mps": 4.402,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.739
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.654,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.346,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.081,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 172
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.65 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.65 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t6.5",
+      "case_hash": "78a43c3a340603c3363c538b7f01caf7752dad840f42cbea726700ad94f8f0e7",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.700000129640102,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.983,
+        "opponent_speed_mps": 3.47237158889962,
+        "closing_speed_mps": 4.478,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.908
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.667,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.333,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.083,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 172
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.67 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.67 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t7",
+      "case_hash": "091db44605436a5f64db3bb047dc5f2dea02a992a1add3ec6af4d2107643c888",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.650000128895044,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.959,
+        "opponent_speed_mps": 3.474467815403401,
+        "closing_speed_mps": 4.427,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.247
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.915,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.085,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.082,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 171
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.92 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.92 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t8.062",
+      "case_hash": "32129dfc88b86bb279d7142f19113f5ad2d396c7b4d4646db81282f7d90340e8",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.700000144541264,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.825,
+        "opponent_speed_mps": 3.4860666046011435,
+        "closing_speed_mps": 4.376,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.413
+      },
+      "kinematics": {
+        "required_decel_mps2": 17.791,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -9.791,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.088,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 192
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 17.791 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t8.093",
+      "case_hash": "daed981a4e74a31e22510274d9437acdc092c698ea15a9e775ff6921a55eb736",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.700000144541264,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.802,
+        "opponent_speed_mps": 3.485297801085568,
+        "closing_speed_mps": 4.385,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.413
+      },
+      "kinematics": {
+        "required_decel_mps2": 17.929,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -9.929,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.088,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 192
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 17.929 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_aggressive",
+      "cell": "gen_aggressive_t8",
+      "case_hash": "5925c05766683e703bb3a5a3b247dc9b9da795bf96e7c07949b4502296ef0177",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.55000014230609,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 8.009,
+        "opponent_speed_mps": 3.4853009280526805,
+        "closing_speed_mps": 4.451,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.413
+      },
+      "kinematics": {
+        "required_decel_mps2": 18.936,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -10.936,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.088,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 189
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 18.936 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_cautious",
+      "cell": "gen_cautious_t8.938",
+      "case_hash": "457c4e871489fea12af2daf57bb758b401793e2e92c8f48639a0f3f1589ec253",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 11.10000016540289,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.576,
+        "opponent_speed_mps": 3.493839697304784,
+        "closing_speed_mps": 3.029,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.587
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.152,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.848,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.095,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 220
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.15 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.15 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_cautious",
+      "cell": "gen_cautious_t9",
+      "case_hash": "4f2ee6bafb495ca65275b84cc536a407d2f6406824f993622cc25efbe943f464",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 11.150000166147947,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.33,
+        "opponent_speed_mps": 3.494425353230738,
+        "closing_speed_mps": 2.907,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.446
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.093,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.907,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.095,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 221
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.09 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.09 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_normal",
+      "cell": "gen_normal_t7.531",
+      "case_hash": "4b8e033ab3faa1a0a83aa44a6db365e0bc6a340467cce54f92eecf82e5936868",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.55000014230609,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.232,
+        "opponent_speed_mps": 3.478134972304832,
+        "closing_speed_mps": 3.825,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.419
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.002,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.998,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.085,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 189
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.00 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.00 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_normal",
+      "cell": "gen_normal_t7.562",
+      "case_hash": "22a70e04e6fb63b76c0391d8d0a4bb4fd68454abea172c573fc2197cd7919236",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.350000139325857,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.281,
+        "opponent_speed_mps": 3.4787552656437333,
+        "closing_speed_mps": 3.789,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.154
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.113,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.887,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.086,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 185
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.11 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.11 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_normal",
+      "cell": "gen_normal_t7.625",
+      "case_hash": "52ee61d9a954d35f3652912c09a47d76b86e759bfec5460982deda659a44849b",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.400000140070915,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.439,
+        "opponent_speed_mps": 3.479721470359651,
+        "closing_speed_mps": 3.924,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.075
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.34,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.66,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.086,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 186
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.34 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.34 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_normal",
+      "cell": "gen_normal_t7.75",
+      "case_hash": "551c465f272f92ec27a7ef6d9582507d3828a947eb600038cd2db442a02881ff",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.450000140815973,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.24,
+        "opponent_speed_mps": 3.4814876420971377,
+        "closing_speed_mps": 3.739,
+        "closing_source": "projected_trajectory",
+        "gap_m": 3.809
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.283,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.717,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.087,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 187
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.28 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.28 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_normal",
+      "cell": "gen_normal_t8",
+      "case_hash": "910073546485a1fae4c6c88606e6ed29640be54e5bf036cadc028aeb1700b500",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.600000143051147,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.264,
+        "opponent_speed_mps": 3.4845233628899885,
+        "closing_speed_mps": 3.782,
+        "closing_source": "projected_trajectory",
+        "gap_m": 2.781
+      },
+      "kinematics": {
+        "required_decel_mps2": 3.533,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 4.467,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.088,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 190
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 3.53 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 3.53 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "generated_normal",
+      "cell": "gen_normal_t9",
+      "case_hash": "653ab61e7ff57bd3087ac9b49ab292524dafcfe0118f82fe08fc87ad0c8b67b9",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 10.650000158697367,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.21,
+        "opponent_speed_mps": 3.4836314274046645,
+        "closing_speed_mps": 3.792,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.414
+      },
+      "kinematics": {
+        "required_decel_mps2": 10.967,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -2.967,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.38,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 211
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 10.967 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "gt_check",
+      "cell": "gt_check",
+      "case_hash": "628946904ad7469fc3dd98eabcf0b079558dcab5fc6d860c40d1930b4020d74a",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.664929636281689,
+        "closing_speed_mps": 5.406,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.675
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.261,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.739,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.926,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 156
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.26 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.26 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "regression_gt",
+      "cell": "cb_g12_v6",
+      "case_hash": "208ff0d2c5239d6bcf05ee2ceb5aaf249aa829e4e99b04964044555d6495b66f",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.6649571651353947,
+        "closing_speed_mps": 5.406,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.675
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.261,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.739,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.926,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 156
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.26 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.26 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "regression_gt",
+      "cell": "cb_g18_v6",
+      "case_hash": "43901a50c1abeb376f237c9549159c956e9d446aea65f9f49b18794ccea30cf7",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.664929636281689,
+        "closing_speed_mps": 5.406,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.675
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.261,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.739,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.926,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 156
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.26 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.26 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "regression_gt",
+      "cell": "cb_g25_v6",
+      "case_hash": "8c2f5f28de5ef9cd08b83934d3164b572043717941a93650fcee8672b4daa6b5",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.850000116974115,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.273,
+        "opponent_speed_mps": 1.6468118815601254,
+        "closing_speed_mps": 5.577,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.456
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.371,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.629,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.918,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 155
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.37 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.37 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "regression_gt",
+      "cell": "map_g4_v6",
+      "case_hash": "35dfb6419e0634d901e5e4d550605fd0f9efc329a6b26440a2f23a506b013d43",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.664929636281689,
+        "closing_speed_mps": 5.406,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.675
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.261,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.739,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.926,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 156
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.26 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.26 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "regression_gt",
+      "cell": "map_g5_v6",
+      "case_hash": "5fdbc25181cf2df52959f5ddcdae25c1728ecf02e9ee5045e26a64336df68c30",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.201,
+        "opponent_speed_mps": 1.6649368995577258,
+        "closing_speed_mps": 5.476,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.623
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.301,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.699,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.926,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 156
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.30 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.30 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "regression_gt",
+      "cell": "map_g6_v6",
+      "case_hash": "619bb1379f268b4090e8381e3c7ff32303a16189936c5fac02ca87d3607f29a5",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.66446958146209,
+        "closing_speed_mps": 5.407,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.69
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.259,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.741,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.926,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 156
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.26 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.26 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "rendered_demos",
+      "cell": "outputs",
+      "case_hash": "42225b894b1639944ca314ccaa4c671dc36be0008c8ee093be12b63baddd1195",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.350000109523535,
+      "collision_count": 1,
+      "collision_with": [
+        "walker.pedestrian.0018"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.166,
+        "opponent_speed_mps": 0.0,
+        "closing_speed_mps": 7.146,
+        "closing_source": "projected_trajectory",
+        "gap_m": 22.067
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.237,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.763,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.0,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 145
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.24 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.24 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "rep1",
+      "cell": "gen_normal_t8.5",
+      "case_hash": "1659c7be509e5287064b74d7a1c09fa0c7b73c8bd708b7a9db7030094622cca6",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 12.6
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": true,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.900000147521496,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.248,
+        "opponent_speed_mps": 3.4880346688174297,
+        "closing_speed_mps": 3.739,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.413
+      },
+      "kinematics": {
+        "required_decel_mps2": 10.5,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": -2.5,
+        "solved_by": "none"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.09,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 196
+      },
+      "defect_class": "self_induced_unavoidable",
+      "defect_reason": "实际状态所需 10.5 m/s² 超出物理极限 8.0，但合规参考状态下可解：主车因自身超速或跟车过近将自己置入不可避状态",
+      "advice": "主车在危险发生前存在超速或跟车过近，将自身置于不可避状态；应增大常规跟车时距（≥1.0 s）或严格遵守路段限速。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_pedestrian_cross",
+      "cell": "gen_normal_t4",
+      "case_hash": "048956efe0e3927abd8da0b0aee40623268fb07129026798e4be6912a9e4b0b5",
+      "family": "pedestrian_cross",
+      "parameters": {
+        "distance": 45.577,
+        "trigger_distance": 10.625,
+        "walk_speed": 1.275
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.000000104308128,
+      "collision_count": 1,
+      "collision_with": [
+        "walker.pedestrian.0018"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.163,
+        "opponent_speed_mps": 0.0,
+        "closing_speed_mps": 7.175,
+        "closing_source": "projected_trajectory",
+        "gap_m": 21.342
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.293,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.707,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.0,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 138
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.29 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.29 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_pedestrian_cross",
+      "cell": "gen_normal_t5",
+      "case_hash": "e79d9b347c0d9e0af7dbf21659b38c3b98e2152ee959877338101645d351d1db",
+      "family": "pedestrian_cross",
+      "parameters": {
+        "distance": 45.577,
+        "trigger_distance": 10.625,
+        "walk_speed": 1.275
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.1000001057982445,
+      "collision_count": 1,
+      "collision_with": [
+        "walker.pedestrian.0018"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.147,
+        "opponent_speed_mps": 0.0,
+        "closing_speed_mps": 7.081,
+        "closing_source": "projected_trajectory",
+        "gap_m": 14.092
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.978,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.022,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 0.0,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 140
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.98 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.98 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "branch_retrieval_audit_v1",
+      "cell": "knowledge_base",
+      "case_hash": "ebb5dae8a45e3a4d612a6ed6b7251426de675e6704ccd81742eb56e3287bc0ea",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 19.3,
+        "trigger_distance": 10.8,
+        "npc_speed": 12.2
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.300000078976154,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.254,
+        "opponent_speed_mps": 2.958035702756446,
+        "closing_speed_mps": 4.322,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.024
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.811,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.189,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "npc_lateral_m",
+        "max_lateral_accel_mps2": 1.946,
+        "max_lateral_accel_raw_mps2": 1.946,
+        "window_frames": 102
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.81 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.81 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "cutin_probe",
+      "cell": "cutin_g3_case_000001",
+      "case_hash": "ec463e8c538664066a32c4cd041910674892cb241da043c032d7fa82c241fc7a",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 3.0,
+        "npc_speed": 7.0
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.300000123679638,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.152,
+        "opponent_speed_mps": 1.9378488054742637,
+        "closing_speed_mps": 5.13,
+        "closing_source": "projected_trajectory",
+        "gap_m": 13.551
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.051,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.949,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "npc_lateral_m",
+        "max_lateral_accel_mps2": 1.344,
+        "max_lateral_accel_raw_mps2": 1.344,
+        "window_frames": 162
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.05 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.05 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "cutin_probe",
+      "cell": "cutin_g4_case_000001",
+      "case_hash": "35e2025f5e619c02879c40efcb7cd6f60713b9e0ad28193b33c57f9b6bd879de",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 4.0,
+        "npc_speed": 7.0
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.300000123679638,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.938390573203722,
+        "closing_speed_mps": 5.133,
+        "closing_source": "projected_trajectory",
+        "gap_m": 13.552
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.052,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.948,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "npc_lateral_m",
+        "max_lateral_accel_mps2": 1.119,
+        "max_lateral_accel_raw_mps2": 1.119,
+        "window_frames": 162
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.05 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.05 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "rendered_demos",
+      "cell": "outputs",
+      "case_hash": "c15be7486dee52103ae6c0a7a30484252d42f493b4521489855f5804739b2128",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.850000131875277,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.416,
+        "opponent_speed_mps": 5.633079160564583,
+        "closing_speed_mps": 1.668,
+        "closing_source": "projected_trajectory",
+        "gap_m": 2.542
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.63,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.37,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.75,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 175
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.63 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.63 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "rendered_demos",
+      "cell": "outputs",
+      "case_hash": "97509d4fb91df00dfde7cd42c4d96219de6002e3d7e4253144f86e613d3d88ee",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.90000007301569,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.039480701016077,
+        "closing_speed_mps": 2.207,
+        "closing_source": "projected_trajectory",
+        "gap_m": 5.548
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.477,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.523,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.302,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 96
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.48 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.48 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "rendered_demos",
+      "cell": "outputs",
+      "case_hash": "4d3d96fcace2307d9d45f0c174088e8d6eb3ac462e7b19eb3fc04ebb3cfad396",
+      "family": null,
+      "parameters": null,
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.050000075250864,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.047159356024944,
+        "closing_speed_mps": 2.197,
+        "closing_source": "projected_trajectory",
+        "gap_m": 7.551
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.339,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.661,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.674,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 99
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.34 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.34 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side10_side4.5",
+      "case_hash": "f27f70e25e4f64c04c4feae6123243063176099ab4bc6059c3b2ab9116ec9e15",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 4.5,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.400000065565109,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 3.932907147416673,
+        "closing_speed_mps": 3.177,
+        "closing_source": "projected_trajectory",
+        "gap_m": 2.394
+      },
+      "kinematics": {
+        "required_decel_mps2": 2.87,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 5.13,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.883,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 86
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 2.87 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 2.87 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side10_side6.75",
+      "case_hash": "2a0f28fb688084987a814301e7cba5309e0ab1307006f598a8bdf37fd2b8e3d0",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 6.75,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.6000000685453415,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 5.02372988060822,
+        "closing_speed_mps": 2.211,
+        "closing_source": "projected_trajectory",
+        "gap_m": 2.612
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.126,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.874,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.699,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 90
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.13 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.13 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side10_side6",
+      "case_hash": "887512175150a1ad91e562aa9616287d6653781617671016cd758a1fbe5207f1",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 6.0,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.400000065565109,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 5.023729868064602,
+        "closing_speed_mps": 2.211,
+        "closing_source": "projected_trajectory",
+        "gap_m": 2.612
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.126,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.874,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.669,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 86
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.13 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.13 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side12_side6",
+      "case_hash": "bf0ee9feaf8f1f369f10c253234e7252299481c27f14abc5eb88aa4d8d863c3f",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 6.0,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.000000074505806,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 5.028671497478719,
+        "closing_speed_mps": 2.202,
+        "closing_source": "projected_trajectory",
+        "gap_m": 4.611
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.581,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.419,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.671,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 98
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.58 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.58 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side14_side4.5",
+      "case_hash": "05d58b23e87c10d4fbcb142f68a95b3eb4e7a256fe263ab8d58ca556d81bff8d",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 4.5,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.850000072270632,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 4.059157983989727,
+        "closing_speed_mps": 3.145,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.426
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.853,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.147,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 1.983,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 95
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.85 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.85 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side14_side5.25",
+      "case_hash": "124b5eaa331bfca19f95f3b4f3b18af3af8222479485561856deafe444106f0e",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 5.25,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.000000074505806,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 4.6858307998758315,
+        "closing_speed_mps": 2.446,
+        "closing_source": "projected_trajectory",
+        "gap_m": 6.598
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.49,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.51,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.365,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 98
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.49 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.49 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_cutin_online",
+      "cell": "gen_normal_side16_side4.5",
+      "case_hash": "07b24e6bb46ce4ff5544c4528f9a03125e20e9e7f6fa09cece707e44a3a750f1",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 4.5,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.15000007674098,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.122,
+        "opponent_speed_mps": 4.195954048165989,
+        "closing_speed_mps": 3.014,
+        "closing_source": "projected_trajectory",
+        "gap_m": 8.444
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.579,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.421,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.13,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 101
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.58 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.58 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_queue_occupy",
+      "cell": "gen_normal_side11_side0.1",
+      "case_hash": "6f69ad58dd1dd9b982415a968a905394aaf88c39a066e3207a7362a2a62d5f58",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.450000066310167,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.032,
+        "opponent_speed_mps": 4.778389495855625,
+        "closing_speed_mps": 2.361,
+        "closing_source": "projected_trajectory",
+        "gap_m": 3.832
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.83,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.17,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.458,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 87
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.83 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.83 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_queue_occupy",
+      "cell": "gen_normal_side11_side0.5",
+      "case_hash": "0e53ac47c66d76d7555b805d7508ae9ee966bb52dbd33468db98528e68e7dc96",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.750000070780516,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.253,
+        "opponent_speed_mps": 5.50474101487111,
+        "closing_speed_mps": 1.81,
+        "closing_source": "projected_trajectory",
+        "gap_m": 3.033
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.613,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.387,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.678,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 93
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.61 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.61 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_queue_occupy",
+      "cell": "gen_normal_side11_side0.9",
+      "case_hash": "3cd75837c404f171c88d89dbb2d6abd132b3875124c2520753e81584d200e326",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.300000078976154,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.21,
+        "opponent_speed_mps": 5.663479887145861,
+        "closing_speed_mps": 1.577,
+        "closing_source": "projected_trajectory",
+        "gap_m": 2.341
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.614,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.386,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.971,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 104
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.61 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.61 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_queue_occupy",
+      "cell": "gen_normal_side13_side0.3",
+      "case_hash": "4c4bd7ccbc58358c2a4d59c556e93d613b9dab7c578575421738125b594c362d",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.90000007301569,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.155,
+        "opponent_speed_mps": 5.2805303308049965,
+        "closing_speed_mps": 1.884,
+        "closing_source": "projected_trajectory",
+        "gap_m": 5.419
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.352,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.648,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.712,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 96
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.35 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.35 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_queue_occupy",
+      "cell": "gen_normal_side13_side0.5",
+      "case_hash": "9cdf5f5217efe0a22572d6a7d4a12ea46940c07860fc50d4e9794b4e8522afd0",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.200000077486038,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.253,
+        "opponent_speed_mps": 5.526856771057122,
+        "closing_speed_mps": 1.799,
+        "closing_source": "projected_trajectory",
+        "gap_m": 5.041
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.346,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.654,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.691,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 102
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.35 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.35 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_2d_queue_occupy",
+      "cell": "gen_normal_side15_side0.1",
+      "case_hash": "5c769e2af8f49bf846a2bc5bb0e9ac566ec0b9241dfee34fee3cb795b03c3628",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.15000007674098,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.115,
+        "opponent_speed_mps": 4.79165895607574,
+        "closing_speed_mps": 2.314,
+        "closing_source": "projected_trajectory",
+        "gap_m": 7.848
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.363,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.637,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.468,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 101
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.36 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.36 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_brake_then_merge_delay",
+      "cell": "gen_normal_merg0.45",
+      "case_hash": "dcdecc767b3196d737c2f39de9550369b05cdb2bfd17cf8d3947bf7eb42ebd92",
+      "family": "brake_then_merge",
+      "parameters": {
+        "lead_distance": 44.0,
+        "merge_distance": 16.0,
+        "trigger_distance": 31.0,
+        "lead_speed": 5.2,
+        "merge_speed": 6.0,
+        "brake": 0.7,
+        "merge_delay": 0.45,
+        "ego_brake_threshold": 0.05,
+        "merge_trigger_distance": 15.814
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.950000133365393,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.416,
+        "opponent_speed_mps": 5.586335436227339,
+        "closing_speed_mps": 1.702,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.751
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.026,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.974,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.685,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 177
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.03 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.03 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_brake_then_merge_delay",
+      "cell": "gen_normal_merg0.7",
+      "case_hash": "ce3d1ead01aed950551c27eb647dbe7eb37f8891178642d509db662f24a78e32",
+      "family": "brake_then_merge",
+      "parameters": {
+        "lead_distance": 44.0,
+        "merge_distance": 16.0,
+        "trigger_distance": 31.0,
+        "lead_speed": 5.2,
+        "merge_speed": 6.0,
+        "brake": 0.7,
+        "merge_delay": 0.7,
+        "ego_brake_threshold": 0.05,
+        "merge_trigger_distance": 15.814
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.100000135600567,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.416,
+        "opponent_speed_mps": 5.899763737018737,
+        "closing_speed_mps": 1.48,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.73
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.763,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.237,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.888,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 180
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.76 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.76 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_brake_then_merge_delay",
+      "cell": "gen_normal_merg0.95",
+      "case_hash": "f89ed5426fbfecba611a1fdc103871920365a77012abc80b67f1b67f9cc4fd82",
+      "family": "brake_then_merge",
+      "parameters": {
+        "lead_distance": 44.0,
+        "merge_distance": 16.0,
+        "trigger_distance": 31.0,
+        "lead_speed": 5.2,
+        "merge_speed": 6.0,
+        "brake": 0.7,
+        "merge_delay": 0.95,
+        "ego_brake_threshold": 0.05,
+        "merge_trigger_distance": 15.814
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.350000139325857,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.416,
+        "opponent_speed_mps": 5.707732831385942,
+        "closing_speed_mps": 1.578,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.779
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.851,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.149,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.701,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 185
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.85 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.85 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_brake_then_merge_delay",
+      "cell": "gen_normal_merg1.2",
+      "case_hash": "fc01fab0bb784747ccaa7f58abbd8865d846a574b60b3980eacd20b69bfb9603",
+      "family": "brake_then_merge",
+      "parameters": {
+        "lead_distance": 44.0,
+        "merge_distance": 16.0,
+        "trigger_distance": 31.0,
+        "lead_speed": 5.2,
+        "merge_speed": 6.0,
+        "brake": 0.7,
+        "merge_delay": 1.2,
+        "ego_brake_threshold": 0.05,
+        "merge_trigger_distance": 15.814
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 9.400000140070915,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.416,
+        "opponent_speed_mps": 5.788865717100398,
+        "closing_speed_mps": 1.569,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.412
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.12,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.88,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.809,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 186
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.12 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.12 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_brake_then_merge_v3",
+      "cell": "gen_normal_merg16",
+      "case_hash": "1875d717d30ebdafa52b1708c07441e0128b6d55e66f2f311bfad8b4bdbe8561",
+      "family": "brake_then_merge",
+      "parameters": {
+        "lead_distance": 44.0,
+        "merge_distance": 16,
+        "trigger_distance": 31.0,
+        "lead_speed": 5.2,
+        "merge_speed": 6.0,
+        "brake": 0.7,
+        "merge_delay": 0.2,
+        "ego_brake_threshold": 0.05,
+        "merge_trigger_distance": 15.814
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 8.600000128149986,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.416,
+        "opponent_speed_mps": 5.62085993026944,
+        "closing_speed_mps": 1.756,
+        "closing_source": "projected_trajectory",
+        "gap_m": 1.693
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.149,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.851,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.976,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 170
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.15 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.15 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_cutin_online_normal",
+      "cell": "gen_normal_side12",
+      "case_hash": "fa1ce947769342cb737c70ef362a4ddf2fcf7a598b966c751e1257ecd6b680a5",
+      "family": "cutin_online",
+      "parameters": {
+        "lead_distance": 85.0,
+        "lead_trigger": 96.0,
+        "side_distance": 50.0,
+        "side_trigger": 62.0,
+        "lead_speed": 7.5,
+        "side_speed": 6.0,
+        "lead_brake": 0.7,
+        "side_brake": 0.7,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.90000007301569,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.039480701016077,
+        "closing_speed_mps": 2.207,
+        "closing_source": "projected_trajectory",
+        "gap_m": 5.548
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.477,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.523,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.671,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 96
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.48 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.48 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_queue_occupy_normal",
+      "cell": "gen_normal_side10",
+      "case_hash": "acabfdae90f36dd4ff7f637a94eeac690d8b36607641fb7d6091f2ba287e3af0",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.400000065565109,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.038223661163271,
+        "closing_speed_mps": 2.207,
+        "closing_source": "projected_trajectory",
+        "gap_m": 3.55
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.783,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.217,
+        "solved_by": "brake"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.669,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 86
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.78 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.78 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_queue_occupy_normal",
+      "cell": "gen_normal_side12",
+      "case_hash": "eccc2f3dd1de6b3851275de5f239c2aaa65b61fef2076ffd4a1a07243b2c70fb",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 4.700000070035458,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.039476886305368,
+        "closing_speed_mps": 2.207,
+        "closing_source": "projected_trajectory",
+        "gap_m": 5.548
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.477,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.523,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.671,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 92
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.48 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.48 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_queue_occupy_normal",
+      "cell": "gen_normal_side15.25",
+      "case_hash": "32a8ca920e1bb6db6bec0ed1d24fa0f10771a333f88b5fe16784a2e95819cc9f",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.4500000812113285,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.0494041415133095,
+        "closing_speed_mps": 2.195,
+        "closing_source": "projected_trajectory",
+        "gap_m": 8.553
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.297,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.703,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.674,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 107
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.30 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.30 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_queue_occupy_normal",
+      "cell": "gen_normal_side15.375",
+      "case_hash": "7e983d4a5584d3f42fabf1304d99d04a66278e608b7a1d59628482b83832860d",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.4500000812113285,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.0494041415133095,
+        "closing_speed_mps": 2.195,
+        "closing_source": "projected_trajectory",
+        "gap_m": 8.553
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.297,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.703,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.674,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 107
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.30 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.30 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_queue_occupy_normal",
+      "cell": "gen_normal_side15.438",
+      "case_hash": "307ec2211b9b8b2b5b15d352d703edbf465ea457ccbc25adfa6ccff216b2a350",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.4500000812113285,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.049404139622133,
+        "closing_speed_mps": 2.195,
+        "closing_source": "projected_trajectory",
+        "gap_m": 8.553
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.297,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.703,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.674,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 107
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.30 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.30 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "search_queue_occupy_normal",
+      "cell": "gen_normal_side15",
+      "case_hash": "767b3e6f47c974aa8eb0b69789abad96d948be75d8b14d1c4092a758ac45ec5e",
+      "family": "queue_occupy",
+      "parameters": {
+        "head_distance": 40.0,
+        "tail_distance": 22.0,
+        "side_distance": 48.0,
+        "head_trigger": 48.0,
+        "tail_trigger": 34.0,
+        "side_trigger": 60.0,
+        "head_speed": 6.5,
+        "tail_speed": 7.0,
+        "side_speed": 6.0,
+        "head_brake": 0.7,
+        "tail_brake": 0.7,
+        "side_brake": 0.7,
+        "queue_delay": 0.2,
+        "ego_brake_threshold": 0.05
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 5.4500000812113285,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 6.264,
+        "opponent_speed_mps": 4.0494041415133095,
+        "closing_speed_mps": 2.195,
+        "closing_source": "projected_trajectory",
+        "gap_m": 8.553
+      },
+      "kinematics": {
+        "required_decel_mps2": 0.297,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 7.703,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "simulator_acceleration",
+        "max_lateral_accel_mps2": 2.674,
+        "max_lateral_accel_raw_mps2": null,
+        "window_frames": 107
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 0.30 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 0.30 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "trigger_at_sweep",
+      "cell": "ta_5",
+      "case_hash": "2da86427055dea551489118671977c6ca86a3ca4468277cc834a41388d80f3eb",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 6.0
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.900000117719173,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.145,
+        "opponent_speed_mps": 1.6649696815524613,
+        "closing_speed_mps": 5.406,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.675
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.261,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.739,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "npc_lateral_m",
+        "max_lateral_accel_mps2": 0.943,
+        "max_lateral_accel_raw_mps2": 0.943,
+        "window_frames": 154
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.26 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.26 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    },
+    {
+      "schema": "defect-card-v2",
+      "criterion_version": "scenario-value-v2.0",
+      "dataset": "warmup_sweep",
+      "cell": "ws_5",
+      "case_hash": "9187c5f9fd77a12ccbd660ee9d96a5b0d4c2cc78c173a55ac20e9c275649fbeb",
+      "family": "cut_in",
+      "parameters": {
+        "distance": 40.245,
+        "trigger_distance": 8.625,
+        "npc_speed": 6.0
+      },
+      "verdict": "valuable",
+      "self_induced_unavoidable": false,
+      "failure_events": [
+        "collision"
+      ],
+      "collision_at_s": 7.9500001184642315,
+      "collision_count": 1,
+      "collision_with": [
+        "vehicle.tesla.model3"
+      ],
+      "judgement_instant": {
+        "ego_speed_mps": 7.137,
+        "opponent_speed_mps": 1.664929636281689,
+        "closing_speed_mps": 5.403,
+        "closing_source": "projected_trajectory",
+        "gap_m": 12.713
+      },
+      "kinematics": {
+        "required_decel_mps2": 1.255,
+        "physics_limit_mps2": 8.0,
+        "headroom_mps2": 6.745,
+        "solved_by": "both"
+      },
+      "physical_consistency": {
+        "consistent": true,
+        "source": "npc_lateral_m",
+        "max_lateral_accel_mps2": 0.915,
+        "max_lateral_accel_raw_mps2": 0.915,
+        "window_frames": 155
+      },
+      "defect_class": "decision_limited",
+      "defect_reason": "所需仅 1.25 m/s²，低于常规制动 4.0（极限 8.0）：主车不是刹不住，而是没及时反应或没预判",
+      "advice": "若在机动开始瞬间即以 1.25 m/s² 制动，可避免碰撞；说明主车对横向侵入的响应延迟过大或跟车距离不足。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "处理组：目标改为单调恶化（每周期必须让 min RSS 余量或 jerk 暴露更差），系统提示词与 payload 其余部分与 online_full 完全一致。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 2,
+  "conditions": ["online_monotone"],
+  "cases": [
+    {
+      "id": "case_000003",
+      "path": "outputs/experiment_cases/cases/case_000003/scenario.json"
+    },
+    {
+      "id": "case_000002_orig",
+      "path": "outputs/multi_vehicle_diagnostics_llm_v1/cases/case_000002/scenario.json"
+    }
+  ]
+}

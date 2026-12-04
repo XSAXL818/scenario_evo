@@ -1,0 +1,52 @@
+{
+  "schema": "carla-scenario-knowledge-base-v1",
+  "created_at": "2026-11-18T18:49:43+00:00",
+  "updated_at": "2026-11-20T02:20:28+00:00",
+  "observations": [
+    "obs_027e76212454cb0331b3",
+    "obs_029c1e82c7deec25cbf1",
+    "obs_07b2fee035f0ea68b739",
+    "obs_0e2913ed4c5b319add86",
+    "obs_1f6338f6aaed9529f6ae",
+    "obs_2410da94ea00d45c80a8",
+    "obs_2bf93db80a0770e2f0ff",
+    "obs_3888f43f6ffcbe5d24dd",
+    "obs_3ae5511a61aa7e96a78b",
+    "obs_3e3ce29d23f0fc7670bb",
+    "obs_40314bfb4e355bf5db30",
+    "obs_507d8cfa1949d9c98a37",
+    "obs_554dc7e2274a9314ab0f",
+    "obs_6c0d8555ac7e9813aeeb",
+    "obs_7abd69cced4f52d4b25e",
+    "obs_80409795bb99c9a4274b",
+    "obs_970a234e81101786c239",
+    "obs_ab3a582568ff291abfd9",
+    "obs_b82d319ab4f3e018bfe6",
+    "obs_b94836aa6cad92208b45",
+    "obs_bd15bbe23de0f2476097",
+    "obs_d0fca1c58dd630c3f0e7",
+    "obs_d83777dbd400c1b801ef",
+    "obs_d9e2999614b9d6599b22",
+    "obs_e356c6f6268b3c4e2b28",
+    "obs_ec5585dd51207884d855",
+    "obs_fa7a1e2a6c76f78086a9",
+    "obs_fab686f7851a27766c04"
+  ],
+  "mechanisms": [
+    "multi_npc_brake_then_merge_v1",
+    "single_npc_cut_in_v1",
+    "single_npc_lead_brake_v1",
+    "single_npc_stopped_vehicle_v1"
+  ],
+  "source_suites": [
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\motor_vehicle_llm_final\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\multi_vehicle_diagnostics_llm_v1\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\multi_vehicle_llm_v2\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\multi_vehicle_npc_safety_verified\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\multi_vehicle_smoke_v3\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\online_branch_llm_v1\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\queue_cycles_llm_v1\\analyzed_campaign\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\queue_cycles_llm_v1\\analyzed_reused_campaign\\suite.json",
+    "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\queue_recovery_v1\\controls\\suite.json"
+  ]
+}

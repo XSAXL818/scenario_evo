@@ -1,0 +1,181 @@
+{
+  "schema": "generator-search-v1",
+  "policy_behavior": "cautious",
+  "axis": "trigger_at_s",
+  "scanned": 7,
+  "collisions": 1,
+  "valuable": 1,
+  "bands": [
+    {
+      "left_fail": 8.938,
+      "left_pass": 8.907,
+      "right_fail": 9.0,
+      "right_pass": null,
+      "samples": [
+        9.0
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "trigger_at_s": 3.0,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 24.799,
+      "ego_speed_mps": 6.615,
+      "opponent_speed_mps": 1.6633568318240366,
+      "closing_speed_mps": 4.951,
+      "required_decel_mps2": 0.494,
+      "a_lat": 1.356,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 4.0,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 19.879,
+      "ego_speed_mps": 6.478,
+      "opponent_speed_mps": 1.5109268903180924,
+      "closing_speed_mps": 4.967,
+      "required_decel_mps2": 0.621,
+      "a_lat": 1.355,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 5.0,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 16.243,
+      "ego_speed_mps": 6.446,
+      "opponent_speed_mps": 3.348382935268481,
+      "closing_speed_mps": 3.098,
+      "required_decel_mps2": 0.295,
+      "a_lat": 2.256,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 6.0,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 13.318,
+      "ego_speed_mps": 6.377,
+      "opponent_speed_mps": 3.4693281402625566,
+      "closing_speed_mps": 2.907,
+      "required_decel_mps2": 0.317,
+      "a_lat": 2.279,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 7.0,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 10.369,
+      "ego_speed_mps": 6.42,
+      "opponent_speed_mps": 3.473607367907951,
+      "closing_speed_mps": 2.947,
+      "required_decel_mps2": 0.419,
+      "a_lat": 2.279,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 8.0,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 7.066,
+      "ego_speed_mps": 6.529,
+      "opponent_speed_mps": 3.399698875712966,
+      "closing_speed_mps": 3.129,
+      "required_decel_mps2": 0.693,
+      "a_lat": 2.267,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 9.0,
+      "verdict": "valuable",
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 4.446,
+      "ego_speed_mps": 6.33,
+      "opponent_speed_mps": 3.494425353230738,
+      "closing_speed_mps": 2.835,
+      "required_decel_mps2": 0.904,
+      "a_lat": 2.293,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 8.5,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 5.899,
+      "ego_speed_mps": 6.483,
+      "opponent_speed_mps": 3.4866776772790744,
+      "closing_speed_mps": 2.997,
+      "required_decel_mps2": 0.761,
+      "a_lat": 2.287,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 8.75,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 5.07,
+      "ego_speed_mps": 6.568,
+      "opponent_speed_mps": 3.4894871105101357,
+      "closing_speed_mps": 3.079,
+      "required_decel_mps2": 0.935,
+      "a_lat": 2.29,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 8.875,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 4.587,
+      "ego_speed_mps": 6.346,
+      "opponent_speed_mps": 3.491785052717452,
+      "closing_speed_mps": 2.855,
+      "required_decel_mps2": 0.888,
+      "a_lat": 2.292,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 8.938,
+      "verdict": "valuable",
+      "collision": true,
+      "reason": [
+        "collision"
+      ],
+      "gap_m": 4.587,
+      "ego_speed_mps": 6.576,
+      "opponent_speed_mps": 3.493839697304784,
+      "closing_speed_mps": 3.082,
+      "required_decel_mps2": 1.035,
+      "a_lat": 2.292,
+      "a_lat_source": "simulator_acceleration"
+    },
+    {
+      "trigger_at_s": 8.907,
+      "verdict": "not_a_failure",
+      "collision": false,
+      "reason": [],
+      "gap_m": 4.019,
+      "ego_speed_mps": 6.578,
+      "opponent_speed_mps": 3.435681432929588,
+      "closing_speed_mps": 3.142,
+      "required_decel_mps2": 1.228,
+      "a_lat": 2.268,
+      "a_lat_source": "simulator_acceleration"
+    }
+  ]
+}

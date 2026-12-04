@@ -1,0 +1,55 @@
+{
+  "schema": "carla-interaction-pattern-draft-v1",
+  "pattern_id": "queue_stop_merge_restart_seed",
+  "name": "排队停车、侧车汇入与交通恢复",
+  "knowledge_kind": "seed_prior",
+  "status": "unvalidated",
+  "provenance": {
+    "source_type": "user_confirmed_design_example",
+    "recorded_date": "2026-11-20",
+    "note": "用户认可其作为供框架参考的预置知识；并非固定执行剧本或已验证失效机制。"
+  },
+  "retrieval_tags": ["motor_vehicle", "queue", "stop_and_go", "merge", "traffic_recovery"],
+  "roles": [
+    {"id": "ego", "purpose": "固定被测策略，正常闭环驾驶"},
+    {"id": "lead", "purpose": "前方队列中的制动与恢复通行车辆"},
+    {"id": "merging", "purpose": "尝试进入队列的相邻车辆"}
+  ],
+  "applicability": [
+    "同向相邻车道与可执行汇入空间",
+    "前方存在可解释的停车或排队情境",
+    "若评价恢复起步，必须核实前方通行空间已实际恢复"
+  ],
+  "example_event_chain": [
+    {"stage": "lead_stops", "description": "前车制动并停车"},
+    {"stage": "vehicle_joins_queue", "description": "侧车切入，在前车后方排队"},
+    {"stage": "traffic_release", "description": "前车保持停车一段时间后重新起步"},
+    {"stage": "queue_follows", "description": "侧车根据前车移动与车间距恢复跟车"},
+    {"stage": "observe_ego_recovery", "description": "观察自车在道路恢复通行后是否合理起步"}
+  ],
+  "adaptable_dimensions": [
+    "可取用片段、重组事件或不采用该模式",
+    "各角色的相对位置、速度与触发时机",
+    "保持停车时长与恢复条件",
+    "依据自车实时反应选择后续动作或结束本例"
+  ],
+  "suggested_consumers": ["coverage_planner", "scenario_constructor", "online_proposer", "post_run_analyst"],
+  "decision_guidance": [
+    "示例链提供候选发展方向，不强制每次按五阶段执行",
+    "在线调度结合当前观测、剩余预算、测试目标与执行器能力选择动作",
+    "必须在确定性约束通过后才能执行，不得通过知识卡修改自车策略",
+    "前方未恢复通行时自车停车不能直接记为决策失误"
+  ],
+  "candidate_observations": [
+    "切入阶段的碰撞、间距和自车响应",
+    "背景车互撞或动作执行失败",
+    "实际道路释放时刻与自车恢复运动时刻",
+    "持续停车是否由前方阻挡、交通规则或运行器问题解释"
+  ],
+  "evidence": {"run_ids": [], "observation_ids": [], "failure_claim": null},
+  "execution_support": {
+    "currently_supported_fragments": ["lead_braking", "adjacent_vehicle_merge", "background_collision_monitoring", "stop_gate_proposals", "action_release_and_replacement", "guarded_queue_restart"],
+    "automatically_loaded_by": ["branch: queue-stop decision"],
+    "not_implemented": ["multi_depth_online_search", "generate_command_pattern_retrieval", "automatic_pattern_induction"]
+  }
+}

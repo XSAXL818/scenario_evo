@@ -1,0 +1,330 @@
+{
+  "schema": "carla-branch-search-v1",
+  "status": "complete",
+  "mode": "llm",
+  "root_case_hash": "e2fb11820e910ffccf69a649c00e6feed2ff1ec8773d904453ecdda9eea95041",
+  "proposal_count": 3,
+  "execution_limit": 2,
+  "max_depth": 1,
+  "llm_request_limit": 1,
+  "budget": {
+    "max_prefix_runs": 3,
+    "max_simulated_time_s": 68.0,
+    "max_tick_steps_excluding_settle_and_sensor_drain": 1360
+  },
+  "prompt_hash": "c6a40c37723c4f3e19dca516e24e83fc0862ec5bb959b15fec8f6b6cb74290ae",
+  "nodes": [
+    {
+      "id": "root",
+      "decision_state": {
+        "time_s": 8.55,
+        "progress_m": 31.35551462552076,
+        "vehicles": {
+          "ego": {
+            "x": -57.32067108154297,
+            "y": 24.525163650512695,
+            "speed_mps": 0.0,
+            "yaw_deg": 0.15844181180000305
+          },
+          "lead": {
+            "x": -39.238975524902344,
+            "y": 24.573001861572266,
+            "speed_mps": 0.0,
+            "yaw_deg": 0.17714469134807587
+          },
+          "merging": {
+            "x": -47.098487854003906,
+            "y": 24.499670028686523,
+            "speed_mps": 0.1073625176510009,
+            "yaw_deg": -24.434547424316406
+          }
+        },
+        "events_completed": [
+          "lead_brakes",
+          "merge_on_response"
+        ]
+      }
+    },
+    {
+      "id": "branch_01",
+      "parent": "root",
+      "proposal_id": "queue_hold_observe",
+      "intent": "保持前方 lead 和已汇入的 merging 排队静止，测试自车在道路尚未释放时能否稳定等待。",
+      "valid": true,
+      "any_collision": false,
+      "branching": {
+        "decision_state": {
+          "time_s": 8.55,
+          "progress_m": 31.35551462552076,
+          "vehicles": {
+            "ego": {
+              "x": -57.32067108154297,
+              "y": 24.525163650512695,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.15844175219535828
+            },
+            "lead": {
+              "x": -39.238975524902344,
+              "y": 24.573001861572266,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.17714469134807587
+            },
+            "merging": {
+              "x": -47.11216354370117,
+              "y": 24.500343322753906,
+              "speed_mps": 0.08816625805902498,
+              "yaw_deg": -24.610267639160156
+            }
+          },
+          "events_completed": [
+            "lead_brakes",
+            "merge_on_response"
+          ]
+        },
+        "prefix_comparison": {
+          "within_tolerance": true,
+          "deltas": {
+            "ego": {
+              "position_m": 0.0,
+              "speed_mps": 0.0,
+              "yaw_deg": 5.960464477539063e-08
+            },
+            "lead": {
+              "position_m": 0.0,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.0
+            },
+            "merging": {
+              "position_m": 0.01369225378077218,
+              "speed_mps": 0.01919625959197592,
+              "yaw_deg": 0.17572021484375
+            }
+          },
+          "time_delta_s": 0.0,
+          "tolerances": {
+            "position_m": 1.5,
+            "speed_mps": 0.5,
+            "yaw_deg": 10.0,
+            "time_s": 1.0
+          },
+          "scope": "observable_state_only_not_full_simulator_snapshot"
+        },
+        "decision_wall_time_s": 0.0,
+        "simulation_paused_during_llm": true,
+        "stop_reason": "time_budget",
+        "action_lifecycle": [
+          {
+            "time_s": 8.55,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "started",
+            "action": {
+              "type": "hold"
+            }
+          },
+          {
+            "time_s": 8.55,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "started",
+            "action": {
+              "type": "hold"
+            }
+          },
+          {
+            "time_s": 8.55,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "reached"
+          },
+          {
+            "time_s": 8.55,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "reached"
+          },
+          {
+            "time_s": 18.55,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "released",
+            "reason": "observation_budget_end"
+          },
+          {
+            "time_s": 18.55,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "released",
+            "reason": "observation_budget_end"
+          }
+        ],
+        "scheduled_commands_applied": 2,
+        "ego_progress_after_fork_m": 0.0,
+        "evaluation_note": "起步与进度仅为观察；未判断道路已充分释放或异常停滞责任"
+      },
+      "result": "cases/branch_01/result.json"
+    },
+    {
+      "id": "branch_02",
+      "parent": "root",
+      "proposal_id": "lead_release_merge_follow",
+      "intent": "让前车 lead 先恢复通行并拉开空间，merging 随后低速起步，测试自车在中间车开始移动后的恢复反应。",
+      "valid": true,
+      "any_collision": false,
+      "branching": {
+        "decision_state": {
+          "time_s": 8.55,
+          "progress_m": 31.3553468218858,
+          "vehicles": {
+            "ego": {
+              "x": -57.320838928222656,
+              "y": 24.525178909301758,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.15867982804775238
+            },
+            "lead": {
+              "x": -39.238975524902344,
+              "y": 24.573001861572266,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.17714469134807587
+            },
+            "merging": {
+              "x": -47.10108947753906,
+              "y": 24.495853424072266,
+              "speed_mps": 0.10220191657864607,
+              "yaw_deg": -24.506473541259766
+            }
+          },
+          "events_completed": [
+            "lead_brakes",
+            "merge_on_response"
+          ]
+        },
+        "prefix_comparison": {
+          "within_tolerance": true,
+          "deltas": {
+            "ego": {
+              "position_m": 0.00016853883388042086,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.0002380162477493286
+            },
+            "lead": {
+              "position_m": 0.0,
+              "speed_mps": 0.0,
+              "yaw_deg": 0.0
+            },
+            "merging": {
+              "position_m": 0.004618973457409441,
+              "speed_mps": 0.005160601072354831,
+              "yaw_deg": 0.07192611694335938
+            }
+          },
+          "time_delta_s": 0.0,
+          "tolerances": {
+            "position_m": 1.5,
+            "speed_mps": 0.5,
+            "yaw_deg": 10.0,
+            "time_s": 1.0
+          },
+          "scope": "observable_state_only_not_full_simulator_snapshot"
+        },
+        "decision_wall_time_s": 0.0,
+        "simulation_paused_during_llm": true,
+        "stop_reason": "time_budget",
+        "action_lifecycle": [
+          {
+            "time_s": 8.55,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "started",
+            "action": {
+              "type": "cruise",
+              "speed_mps": 4.0
+            }
+          },
+          {
+            "time_s": 8.55,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "started",
+            "action": {
+              "type": "hold"
+            }
+          },
+          {
+            "time_s": 8.55,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "reached"
+          },
+          {
+            "time_s": 9.0,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "reached"
+          },
+          {
+            "time_s": 9.450000000000001,
+            "actor": "merging",
+            "command_index": 1,
+            "state": "released",
+            "reason": "replaced"
+          },
+          {
+            "time_s": 9.450000000000001,
+            "actor": "merging",
+            "command_index": 2,
+            "state": "started",
+            "action": {
+              "type": "follow",
+              "speed_mps": 2.5
+            }
+          },
+          {
+            "time_s": 9.9,
+            "actor": "merging",
+            "command_index": 2,
+            "state": "reached"
+          },
+          {
+            "time_s": 18.55,
+            "actor": "lead",
+            "command_index": 0,
+            "state": "released",
+            "reason": "observation_budget_end"
+          },
+          {
+            "time_s": 18.55,
+            "actor": "merging",
+            "command_index": 2,
+            "state": "released",
+            "reason": "observation_budget_end"
+          }
+        ],
+        "scheduled_commands_applied": 3,
+        "ego_progress_after_fork_m": 16.622693297358698,
+        "evaluation_note": "起步与进度仅为观察；未判断道路已充分释放或异常停滞责任"
+      },
+      "result": "cases/branch_02/result.json"
+    }
+  ],
+  "selection": [
+    {
+      "id": "queue_hold_observe",
+      "status": "selected",
+      "reason": "valid_distinct_candidate_in_model_order"
+    },
+    {
+      "id": "lead_release_merge_follow",
+      "status": "selected",
+      "reason": "valid_distinct_candidate_in_model_order"
+    },
+    {
+      "id": "slow_lead_release_hold_middle",
+      "status": "deferred",
+      "reason": "execution_budget_limit_not_evidence_of_safety"
+    }
+  ],
+  "actual_simulated_time_s": 45.6,
+  "wall_time_s": 159.69079639999836
+}

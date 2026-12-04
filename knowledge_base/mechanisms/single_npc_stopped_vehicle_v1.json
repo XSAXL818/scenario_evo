@@ -1,0 +1,46 @@
+{
+  "schema": "carla-interaction-mechanism-v1",
+  "mechanism_id": "single_npc_stopped_vehicle_v1",
+  "family": "stopped_vehicle",
+  "name": "同车道静止障碍",
+  "description": "同车道静止车辆迫使自车制动或避让。",
+  "actor_pattern": [
+    "ego:lane_following",
+    "npc:stationary_obstacle"
+  ],
+  "transfer_conditions": [
+    "drivable_lane",
+    "sufficient_visibility_or_reaction_distance"
+  ],
+  "non_transferable": [
+    "map_coordinates",
+    "ego_policy_failure_claim"
+  ],
+  "status": "repeated",
+  "evidence": {
+    "observation_ids": [
+      "obs_0e2913ed4c5b319add86",
+      "obs_1f6338f6aaed9529f6ae",
+      "obs_fa7a1e2a6c76f78086a9"
+    ],
+    "historical_observation_count": 3,
+    "observation_count": 3,
+    "outcome_counts": {
+      "failure_observed": 0,
+      "near_miss": 3,
+      "safe_observation": 0,
+      "invalid": 0
+    },
+    "policies": [
+      "BehaviorAgent"
+    ],
+    "policy_hashes": [
+      "036f83b5a3cb57bfe5a83ed92c245d61756a612fd55b402bc2ff76651d648f08"
+    ],
+    "maps": [
+      "Carla/Maps/Town10HD_Opt"
+    ],
+    "last_updated": "2026-11-20T02:20:28+00:00"
+  },
+  "reuse_rule": "作为新任务的机制先验；必须在当前地图、自车策略和 CARLA 版本下重新编译与验证。"
+}

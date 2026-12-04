@@ -1,0 +1,17 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "决策周期消融 B：1 s 周期、4 s 在线窗口（4 请求/运行）。与 matrix_interval_0p5s 构成相同仿真时长的对比。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 4,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 1,
+  "conditions": ["online_monotone", "rule"],
+  "cases": [
+    { "id": "case_000002_orig", "path": "outputs/multi_vehicle_diagnostics_llm_v1/cases/case_000002/scenario.json" },
+    { "id": "case_000003", "path": "outputs/experiment_cases/cases/case_000003/scenario.json" }
+  ]
+}

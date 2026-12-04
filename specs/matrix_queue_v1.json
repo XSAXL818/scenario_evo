@@ -1,0 +1,18 @@
+{
+  "schema": "experiment-spec-v1",
+  "note": "第二个场景族 queue_chain：比较单调恶化目标与确定性规则基线。规则条件免费，模型条件每案例 1 次。",
+  "task": "safety",
+  "interval": 1,
+  "duration": 8,
+  "start_mode": "stopped",
+  "reasoning_effort": "auto",
+  "temperature": 1.0,
+  "record": false,
+  "repeats": 1,
+  "conditions": ["online_monotone", "rule"],
+  "cases": [
+    { "id": "queue_000001", "path": "outputs/experiment_cases_queue/cases/case_000001/scenario.json" },
+    { "id": "queue_000002", "path": "outputs/experiment_cases_queue/cases/case_000002/scenario.json" },
+    { "id": "queue_000003", "path": "outputs/experiment_cases_queue/cases/case_000003/scenario.json" }
+  ]
+}

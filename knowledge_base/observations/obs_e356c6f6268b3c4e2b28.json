@@ -1,0 +1,245 @@
+{
+  "schema": "carla-scenario-observation-v1",
+  "observation_id": "obs_e356c6f6268b3c4e2b28",
+  "recorded_at": "2026-11-19T19:38:49+00:00",
+  "case_id": "case_000002",
+  "mechanism_id": "multi_npc_brake_then_merge_v1",
+  "family": "brake_then_merge",
+  "map": "Carla/Maps/Town10HD_Opt",
+  "policy": {
+    "name": "BehaviorAgent",
+    "behavior": "normal",
+    "source_sha256": "036f83b5a3cb57bfe5a83ed92c245d61756a612fd55b402bc2ff76651d648f08",
+    "configuration": "official_defaults_normal",
+    "observation": "CARLA ground-truth actor states"
+  },
+  "simulation": {
+    "dt": 0.05,
+    "horizon": 16.0,
+    "ego_blueprint": "vehicle.tesla.model3",
+    "npc_blueprint": "vehicle.tesla.model3"
+  },
+  "parameters": {
+    "lead_distance": 36.0,
+    "merge_distance": 16.0,
+    "trigger_distance": 30.0,
+    "lead_speed": 5.2,
+    "merge_speed": 10.0,
+    "brake": 0.8,
+    "merge_delay": 0.2,
+    "ego_brake_threshold": 0.12,
+    "merge_trigger_distance": 22.0
+  },
+  "interaction": {
+    "actors": [
+      {
+        "id": "lead",
+        "role": "lead_braking_vehicle",
+        "blueprint": "vehicle.tesla.model3",
+        "spawn": {
+          "x": -52.676204681396484,
+          "y": 24.537660598754883,
+          "z": 0.5,
+          "yaw": 0.15919755399227142,
+          "pitch": 0.0,
+          "roll": 0.0
+        },
+        "cruise_speed_mps": 5.2
+      },
+      {
+        "id": "merging",
+        "role": "adjacent_merging_vehicle",
+        "blueprint": "vehicle.tesla.model3",
+        "spawn": {
+          "x": -72.68585968017578,
+          "y": 27.98207664489746,
+          "z": 0.5,
+          "yaw": 0.15919755399227142,
+          "pitch": 0.0,
+          "roll": 0.0
+        },
+        "cruise_speed_mps": 10.0
+      }
+    ],
+    "events": [
+      {
+        "id": "lead_brakes",
+        "actor": "lead",
+        "action": {
+          "type": "brake",
+          "value": 0.8
+        },
+        "trigger": {
+          "after": null,
+          "delay_s": 0,
+          "min_ego_progress_m": 5,
+          "min_ego_brake": 0,
+          "max_gap_m": 30.0
+        }
+      },
+      {
+        "id": "merge_on_response",
+        "actor": "merging",
+        "action": {
+          "type": "merge",
+          "target": "ego_route"
+        },
+        "trigger": {
+          "after": "lead_brakes",
+          "delay_s": 0.2,
+          "min_ego_progress_m": 5,
+          "min_ego_brake": 0.12,
+          "max_gap_m": 22.0
+        }
+      }
+    ],
+    "intent": "前车制动后，侧车在自车出现制动响应且位于前向邻近区间时切入",
+    "event_status": [
+      {
+        "id": "lead_brakes",
+        "actor": "lead",
+        "started_at_s": 3.45,
+        "completed_at_s": 4.0,
+        "status": "completed"
+      },
+      {
+        "id": "merge_on_response",
+        "actor": "merging",
+        "started_at_s": 3.7,
+        "completed_at_s": 5.7,
+        "status": "completed"
+      }
+    ],
+    "event_log": [
+      {
+        "event_id": "lead_brakes",
+        "actor": "lead",
+        "time_s": 3.45,
+        "state": "started",
+        "ego_progress_m": 17.96040525816245,
+        "ego_previous_brake": 0.0,
+        "actor_state": {
+          "x": -40.73120880126953,
+          "y": 24.569318771362305,
+          "speed_mps": 4.896683873133128,
+          "longitudinal_m": 29.984630296635977,
+          "lateral_m": -0.0019453469326530942,
+          "route_lateral_m": -0.0015308886086257134,
+          "clearance_proxy_m": 25.29063052933251,
+          "ttc_s": 10.709539577305389,
+          "merging": false
+        }
+      },
+      {
+        "event_id": "merge_on_response",
+        "actor": "merging",
+        "time_s": 3.7,
+        "state": "started",
+        "ego_progress_m": 19.768969450237062,
+        "ego_previous_brake": 0.30000001192092896,
+        "actor_state": {
+          "x": -57.066314697265625,
+          "y": 28.025842666625977,
+          "speed_mps": 6.411098164537496,
+          "longitudinal_m": 11.85062727704247,
+          "lateral_m": 3.499373925495573,
+          "route_lateral_m": 3.500367048349783,
+          "clearance_proxy_m": 7.156627509739003,
+          "ttc_s": null,
+          "merging": true
+        }
+      },
+      {
+        "event_id": "lead_brakes",
+        "actor": "lead",
+        "state": "completed",
+        "time_s": 4.0
+      },
+      {
+        "event_id": "merge_on_response",
+        "actor": "merging",
+        "state": "completed",
+        "time_s": 5.7
+      }
+    ],
+    "actor_metrics": {
+      "lead": {
+        "role": "lead_braking_vehicle",
+        "min_clearance_proxy_m": 13.387758911721232,
+        "min_ttc_s": 2.33513974510601,
+        "entered_ego_lane_after_trigger": false
+      },
+      "merging": {
+        "role": "adjacent_merging_vehicle",
+        "min_clearance_proxy_m": 3.613103452471803,
+        "min_ttc_s": 2.4574958433713183,
+        "entered_ego_lane_after_trigger": true
+      }
+    },
+    "npc_safety": {
+      "mode": "avoid_background_collisions",
+      "min_gap_m": 3.0,
+      "reaction_time_s": 0.6,
+      "assumed_deceleration_mps2": 4.0
+    },
+    "event_diagnostics": [
+      {
+        "event_id": "lead_brakes",
+        "status": "completed",
+        "gating_observations": {
+          "dependency_started": true,
+          "delay_satisfied": true,
+          "progress_seen": true,
+          "brake_seen": true,
+          "forward_gap_seen": true
+        },
+        "unmet_conditions": [],
+        "remaining_budget_at_start_s": 12.55,
+        "observed_until_s": 16.0
+      },
+      {
+        "event_id": "merge_on_response",
+        "status": "completed",
+        "gating_observations": {
+          "dependency_started": true,
+          "delay_satisfied": true,
+          "progress_seen": true,
+          "brake_seen": true,
+          "forward_gap_seen": true
+        },
+        "unmet_conditions": [],
+        "remaining_budget_at_start_s": 12.3,
+        "observed_until_s": 16.0
+      }
+    ]
+  },
+  "outcome": "safe_observation",
+  "evidence": {
+    "valid": true,
+    "failure_labels": [],
+    "collision": false,
+    "min_ttc_s": 2.33513974510601,
+    "min_clearance_proxy_m": 3.613103452471803,
+    "progress_m": 31.35551462552076,
+    "target_event_time_s": 3.45,
+    "collision_time_s": null,
+    "route_complete": false,
+    "simulated_time_s": 16.0,
+    "server_version": "1.0-6c726a4a3",
+    "runtime_semantics": "multi-vehicle-events-v2.2-npc-safety",
+    "collision_scope": "ego_only_legacy_field",
+    "background_pair_collision": false,
+    "background_collision_events": [],
+    "any_collision": false,
+    "invalid_reasons": []
+  },
+  "evidence_review": {
+    "generation_eligible": true,
+    "note": "旧多车记录未监测背景车碰撞，须重新验证；保留原始观察。"
+  },
+  "source": {
+    "suite": "C:\\Users\\LoongTory\\Documents\\ChatGPT\\论文\\scenario_evo_demo\\outputs\\multi_vehicle_diagnostics_llm_v1\\suite.json",
+    "case": "cases\\case_000002",
+    "artifact_dir": "artifacts\\obs_e356c6f6268b3c4e2b28"
+  }
+}

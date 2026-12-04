@@ -1,0 +1,57 @@
+{
+  "schema": "carla-interaction-mechanism-v1",
+  "mechanism_id": "multi_npc_brake_then_merge_v1",
+  "family": "brake_then_merge",
+  "name": "前车制动与状态依赖侧车切入",
+  "description": "前车接近后制动；侧车等待前车动作启动及自车制动、间距条件，再切入自车路线。",
+  "actor_pattern": [
+    "ego:fixed_policy",
+    "lead:braking",
+    "merging:state_dependent_merge"
+  ],
+  "transfer_conditions": [
+    "straight_route",
+    "same_direction_adjacent_lane",
+    "sufficient_initial_spacing"
+  ],
+  "non_transferable": [
+    "map_coordinates",
+    "ego_brake_cause",
+    "ego_policy_failure_claim"
+  ],
+  "status": "candidate",
+  "evidence": {
+    "observation_ids": [
+      "obs_029c1e82c7deec25cbf1",
+      "obs_2410da94ea00d45c80a8",
+      "obs_3ae5511a61aa7e96a78b",
+      "obs_6c0d8555ac7e9813aeeb",
+      "obs_7abd69cced4f52d4b25e",
+      "obs_970a234e81101786c239",
+      "obs_ab3a582568ff291abfd9",
+      "obs_b82d319ab4f3e018bfe6",
+      "obs_b94836aa6cad92208b45",
+      "obs_d83777dbd400c1b801ef",
+      "obs_e356c6f6268b3c4e2b28"
+    ],
+    "historical_observation_count": 19,
+    "observation_count": 11,
+    "outcome_counts": {
+      "failure_observed": 0,
+      "near_miss": 0,
+      "safe_observation": 9,
+      "invalid": 2
+    },
+    "policies": [
+      "BehaviorAgent"
+    ],
+    "policy_hashes": [
+      "036f83b5a3cb57bfe5a83ed92c245d61756a612fd55b402bc2ff76651d648f08"
+    ],
+    "maps": [
+      "Carla/Maps/Town10HD_Opt"
+    ],
+    "last_updated": "2026-11-20T02:20:28+00:00"
+  },
+  "reuse_rule": "作为新任务的机制先验；必须在当前地图、自车策略和 CARLA 版本下重新编译与验证。"
+}
