@@ -1,0 +1,105 @@
+{
+  "point": {
+    "side_spawn_distance": 10.0,
+    "side_speed": 7.5
+  },
+  "repeats_per_profile": 5,
+  "results": {
+    "cautious": [
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 2.3805803089159365
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 2.3805803089159365
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 2.3805803089159365
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 2.3805879704842257
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 2.3805803089159365
+      }
+    ],
+    "normal": [
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 1.079220833452207
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 1.0480885338611223
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 0.6439781712931865
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 1.178025463143893
+      },
+      {
+        "valid": true,
+        "collision": false,
+        "verdict": "not_a_failure",
+        "min_clr": 1.0789384074217168
+      }
+    ],
+    "aggressive": [
+      {
+        "valid": true,
+        "collision": true,
+        "verdict": "valuable",
+        "min_clr": -0.2803296844506482
+      },
+      {
+        "valid": true,
+        "collision": true,
+        "verdict": "valuable",
+        "min_clr": -0.2803296844506482
+      },
+      {
+        "valid": true,
+        "collision": true,
+        "verdict": "valuable",
+        "min_clr": -0.2803296844506482
+      },
+      {
+        "valid": true,
+        "collision": true,
+        "verdict": "valuable",
+        "min_clr": -0.2803296844506482
+      },
+      {
+        "valid": true,
+        "collision": true,
+        "verdict": "valuable",
+        "min_clr": -0.2655755250163718
+      }
+    ]
+  }
+}

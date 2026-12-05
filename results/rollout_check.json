@@ -1,0 +1,1245 @@
+{
+  "schema": "rollout-comparison-v1",
+  "runs": 137,
+  "agreement": 134,
+  "agreement_ratio": 0.9781,
+  "closed_form_solvable": 134,
+  "rollout_solvable": 137,
+  "valuable_runs": 48,
+  "valuable_also_solvable_by_rollout": 48,
+  "rows": [
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t3.857\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.92,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 16.279,
+      "ego_speed_mps": 7.287
+    },
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t3\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.661,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 20.785,
+      "ego_speed_mps": 7.193
+    },
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t4.714\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.66,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 12.616,
+      "ego_speed_mps": 7.374
+    },
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t5.571\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.887,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 8.894,
+      "ego_speed_mps": 7.306
+    },
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t6.429\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.36,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.543,
+      "ego_speed_mps": 7.325
+    },
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t7.286\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 2.541,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.229,
+      "ego_speed_mps": 7.365
+    },
+    {
+      "path": "outputs\\bench_cutin_grid\\runs\\gen_normal_t8.143\\cases\\online_case\\result.json",
+      "verdict": "invalid_unavoidable",
+      "closed_form_solvable": false,
+      "required_decel_mps2": 13.354,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.35,
+      "ego_speed_mps": 7.355
+    },
+    {
+      "path": "outputs\\bench_cutin_guided\\runs\\gen_normal_t4.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.601,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 13.848,
+      "ego_speed_mps": 7.153
+    },
+    {
+      "path": "outputs\\bench_cutin_guided\\runs\\gen_normal_t6.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.643,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.307,
+      "ego_speed_mps": 7.288
+    },
+    {
+      "path": "outputs\\bench_cutin_guided\\runs\\gen_normal_t6.938\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 2.023,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.353,
+      "ego_speed_mps": 7.33
+    },
+    {
+      "path": "outputs\\bench_cutin_guided\\runs\\gen_normal_t6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.016,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.387,
+      "ego_speed_mps": 7.392
+    },
+    {
+      "path": "outputs\\bench_cutin_guided\\runs\\gen_normal_t7.125\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 2.387,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.569,
+      "ego_speed_mps": 7.372
+    },
+    {
+      "path": "outputs\\bench_cutin_guided\\runs\\gen_normal_t7.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 3.939,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.565,
+      "ego_speed_mps": 7.213
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t3.15\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.819,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 19.719,
+      "ego_speed_mps": 7.303
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t3.522\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.838,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 17.488,
+      "ego_speed_mps": 7.251
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t4.339\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.792,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 14.163,
+      "ego_speed_mps": 7.374
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t4.65\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.591,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 13.201,
+      "ego_speed_mps": 7.127
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t6.837\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.777,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.915,
+      "ego_speed_mps": 7.431
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t7.06\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 2.141,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.894,
+      "ego_speed_mps": 7.245
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t7.419\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 3.177,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.71,
+      "ego_speed_mps": 7.423
+    },
+    {
+      "path": "outputs\\bench_cutin_random\\runs\\gen_normal_t8.353\\cases\\online_case\\result.json",
+      "verdict": "invalid_unavoidable",
+      "closed_form_solvable": false,
+      "required_decel_mps2": 15.494,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.355,
+      "ego_speed_mps": 7.304
+    },
+    {
+      "path": "outputs\\bisect_cutout\\runs\\gen_normal_los_evad27.7\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.403,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\bisect_cutout\\runs\\gen_normal_los_evad28\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.396,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side10_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 2.87,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.465,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side10_side6.75\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.126,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.11,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side10_side6\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.126,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.071,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side10_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.126,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.11,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side12_side6.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.581,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.112,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side12_side6\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.581,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.072,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side14_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.853,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.219,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side14_side5.25\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.49,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.773,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side14_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.39,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.081,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side14_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.39,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.122,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side16_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.579,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.29,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side18_side4.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.435,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.335,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side18_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.265,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 10.03,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side18_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.265,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 10.058,
+      "ego_speed_mps": 7.122
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side10_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 3.389,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.437,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side10_side6\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.584,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.861,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side10_side7.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.584,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.919,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side12_side6.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.797,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.921,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side12_side6\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.797,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.863,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side12_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.797,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.921,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side14_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.068,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.943,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side14_side5.25\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.647,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.53,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side14_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.529,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.872,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side14_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.529,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.931,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side16_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.752,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.98,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side18_side4.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.548,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.059,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side18_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.352,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.816,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side18_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.352,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.861,
+      "ego_speed_mps": 7.495
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side10_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.355,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.759,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side10_side6.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.277,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.655,
+      "ego_speed_mps": 6.232
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side10_side6\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.407,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.539,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side10_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.407,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.557,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side12_side5.25\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.298,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.332,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side12_side6.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.226,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.559,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side12_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.226,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.542,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side14_side4.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.457,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.819,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side14_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.155,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.551,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side14_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.155,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.569,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side16_side4.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.307,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.886,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side18_side4.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.243,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.893,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side18_side6\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.114,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 10.507,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side18_side7.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.114,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 10.512,
+      "ego_speed_mps": 6.445
+    },
+    {
+      "path": "outputs\\search_2d_queue_occupy\\runs\\gen_normal_side11_side0.1\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.83,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.261,
+      "ego_speed_mps": 7.032
+    },
+    {
+      "path": "outputs\\search_2d_queue_occupy\\runs\\gen_normal_side11_side0.5\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.613,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.507,
+      "ego_speed_mps": 7.253
+    },
+    {
+      "path": "outputs\\search_2d_queue_occupy\\runs\\gen_normal_side11_side0.9\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.614,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.823,
+      "ego_speed_mps": 7.21
+    },
+    {
+      "path": "outputs\\search_2d_queue_occupy\\runs\\gen_normal_side13_side0.3\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.352,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.914,
+      "ego_speed_mps": 7.155
+    },
+    {
+      "path": "outputs\\search_2d_queue_occupy\\runs\\gen_normal_side13_side0.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.346,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 4.52,
+      "ego_speed_mps": 7.253
+    },
+    {
+      "path": "outputs\\search_2d_queue_occupy\\runs\\gen_normal_side15_side0.1\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.363,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.248,
+      "ego_speed_mps": 7.115
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_delay\\runs\\gen_normal_merg0.2\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.684,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.492,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_delay\\runs\\gen_normal_merg0.45\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.026,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.401,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_delay\\runs\\gen_normal_merg0.7\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.763,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.401,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_delay\\runs\\gen_normal_merg0.95\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.851,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.401,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_delay\\runs\\gen_normal_merg1.2\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.12,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.395,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg10\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.08,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.412,
+      "ego_speed_mps": 7.243
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg13\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.504,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.395,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg14.5\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.083,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.395,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg15.25\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.799,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.401,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg16\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.799,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.401,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg22\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.986,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.414,
+      "ego_speed_mps": 7.325
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg28\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.733,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.419,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v2\\runs\\gen_normal_merg4\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.382,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.395,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v3\\runs\\gen_normal_merg16.625\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.833,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.69,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v3\\runs\\gen_normal_merg16.938\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.632,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.102,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v3\\runs\\gen_normal_merg16\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.149,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 1.395,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_brake_then_merge_v3\\runs\\gen_normal_merg17.25\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.442,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.49,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side12.562\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.397,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.019,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side12.5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.477,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.014,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side12.625\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.397,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.019,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side12.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.397,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.019,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side12\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.477,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.014,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side13\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.397,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 6.019,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side14\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.339,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.021,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side16\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.264,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.027,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side18\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.217,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 11.018,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side20\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.211,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 12.962,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side22\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.166,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 14.852,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutin_online_normal\\runs\\gen_normal_side24\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.175,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 16.824,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_cutout_legal_v5\\runs\\gen_normal_los_evad28.334\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.424,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_cutout_legal_v5\\runs\\gen_normal_los_evad30.667\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.393,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_cutout_legal_v5\\runs\\gen_normal_los_evad35.333\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.399,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_cutout_legal_v5\\runs\\gen_normal_los_evad40\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.43,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_cutout_reveal\\runs\\gen_normal_evad13\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal\\runs\\gen_normal_evad14.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal\\runs\\gen_normal_evad16.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal\\runs\\gen_normal_evad18.25\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal\\runs\\gen_normal_evad20\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los\\runs\\gen_normal_los_evad13\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los\\runs\\gen_normal_los_evad14.75\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los\\runs\\gen_normal_los_evad16.5\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los\\runs\\gen_normal_los_evad18.25\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los\\runs\\gen_normal_los_evad20\\cases\\online_case\\result.json",
+      "verdict": "not_a_failure",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los_v2\\runs\\gen_normal_los_evad13\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los_v2\\runs\\gen_normal_los_evad16.5\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los_v2\\runs\\gen_normal_los_evad18.25\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los_v2\\runs\\gen_normal_los_evad20\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.308,
+      "ego_speed_mps": 0.129
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los_v3\\runs\\gen_normal_los_evad16.5\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.399,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_cutout_reveal_los_v3\\runs\\gen_normal_los_evad18\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.0,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.419,
+      "ego_speed_mps": 0.02
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t2\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.756,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 31.082,
+      "ego_speed_mps": 7.306
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t3.5\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.136,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 20.109,
+      "ego_speed_mps": 7.356
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t3.75\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.244,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 18.227,
+      "ego_speed_mps": 7.399
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t3.812\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.258,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 17.621,
+      "ego_speed_mps": 7.29
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t3.875\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.322,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 17.119,
+      "ego_speed_mps": 7.416
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t3\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.966,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 23.864,
+      "ego_speed_mps": 7.257
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t4\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.293,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 16.703,
+      "ego_speed_mps": 7.163
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t5\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 1.978,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 9.47,
+      "ego_speed_mps": 7.147
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t6\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 4.869,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.953,
+      "ego_speed_mps": 7.33
+    },
+    {
+      "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t7\\cases\\online_case\\result.json",
+      "verdict": "invalid_unphysical",
+      "closed_form_solvable": false,
+      "required_decel_mps2": 25.172,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 2.506,
+      "ego_speed_mps": 7.405
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side10\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.783,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 3.015,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side12\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.477,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 5.014,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side14\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.339,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 7.021,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side15.25\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.297,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 8.024,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side15.375\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.297,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 8.024,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side15.438\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.297,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 8.024,
+      "ego_speed_mps": 6.264
+    },
+    {
+      "path": "outputs\\search_queue_occupy_normal\\runs\\gen_normal_side15\\cases\\online_case\\result.json",
+      "verdict": "valuable",
+      "closed_form_solvable": true,
+      "required_decel_mps2": 0.297,
+      "rollout_solvable": true,
+      "min_counterfactual_clearance_m": 8.024,
+      "ego_speed_mps": 6.264
+    }
+  ]
+}

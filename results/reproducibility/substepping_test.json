@@ -1,0 +1,88 @@
+{
+  "case_id": "gen_normal_t7.5",
+  "trigger_at_s": 7.5,
+  "plain": [
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.217687208036431,
+      "lat_final": 1.4713709217588682,
+      "lat_min": 1.4713709217588682,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2744619891820292,
+      "lat_final": 1.7595373650242159,
+      "lat_min": 1.7595373650242159,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2297223853533117,
+      "lat_final": 1.4027062963549093,
+      "lat_min": 1.4027062963549093,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.245229194031873,
+      "lat_final": 1.4684123634643957,
+      "lat_min": 1.4684123634643957,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.216311393222508,
+      "lat_final": 1.5054341291017184,
+      "lat_min": 1.5054341291017184,
+      "frames": 301
+    }
+  ],
+  "substepping": [
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2921338010620858,
+      "lat_final": 1.7584167617614086,
+      "lat_min": 1.7584167617614086,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2422251420764896,
+      "lat_final": 1.5653301257391814,
+      "lat_min": 1.5653301257391814,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2176918817899915,
+      "lat_final": 1.4715692452183615,
+      "lat_min": 1.4715692452183615,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2191609450869172,
+      "lat_final": 1.4110641558950605,
+      "lat_min": 1.4110641558950605,
+      "frames": 301
+    },
+    {
+      "valid": false,
+      "collision": false,
+      "min_clr": 1.2280697022769553,
+      "lat_final": 1.531968230995827,
+      "lat_min": 1.531968230995827,
+      "frames": 301
+    }
+  ]
+}

@@ -365,8 +365,10 @@ class SuiteRuntime:
             case["content_hash"] = interaction_hash(case)
             return validate_case(case)
         is_ped = recipe["family"] == "pedestrian_cross"
+        # cut_in 在 trigger_at_s 偏大时需要足够的触发后时间完成换道：
+        # 旧值 12 s 在 t=9 s 触发时只剩 3 s，换道未完成即截断。
         validate_case_data = {"schema": "carla-test-case-v1", "id": case_id, "seed": seed,
-            "map": self.map.name, "policy": self.policy, "dt": 0.05, "horizon": 12.0,
+            "map": self.map.name, "policy": self.policy, "dt": 0.05, "horizon": 15.0,
             "recipe": recipe, "ego_spawn": copy.deepcopy(route[0]), "route": copy.deepcopy(route),
             "traffic_lights": "fixed_green_for_isolated_interaction",
             "weather": {"cloudiness": 0.0, "precipitation": 0.0, "sun_altitude_angle": 70.0,
@@ -454,6 +456,12 @@ class SuiteRuntime:
         try:
             settings = self.world.get_settings()
             settings.synchronous_mode, settings.fixed_delta_seconds = True, case["dt"]
+            if case.get("substepping"):
+                # 复现性排查开关：锁定物理子步，减少 Chaos 求解器在多线程下的逐次漂移。
+                # 只在 case 显式声明时启用，避免改动历史实验的物理设定。
+                settings.substepping = True
+                settings.max_substep_delta_time = 0.01
+                settings.max_substeps = 10
             if periodic_v2 or periodic_v3:
                 for key,value in case['periodic']['physics'].items():setattr(settings,key,value)
             self.world.apply_settings(settings)
@@ -978,12 +986,17 @@ class SuiteRuntime:
                 else:
                     npc_wp = self.map.get_waypoint(n)
                     if triggered and not cut_in_entered_lane:
-                        target_wp = self.map.get_waypoint(ego.get_location())
+                        # 目标点必须锚定在 NPC 自己沿路线的位置上，指向自车车道中心（偏移 0）。
+                        # 旧实现把目标设为 ego 的位置：ego 更快（7.2 vs 3.5 m/s），目标随之逃离，
+                        # NPC 的转向角迅速衰减，永远进不了自车车道（实测 93/231 运行因此无效）。
+                        target = transform(straight_target_pose(
+                            case["route"], npc.get_location(), 0.0, lookahead=10.0))
+                        target_wp = SimpleNamespace(transform=target)
                     else:
                         target_wp = npc_wp
-                    next_points = target_wp.next(4.0)
-                    if next_points:
-                        target_wp = next_points[0]
+                        next_points = target_wp.next(4.0)
+                        if next_points:
+                            target_wp = next_points[0]
                     lane_change_speed = min(params["npc_speed"], 7.0) if cut_in_entered_lane else params["npc_speed"]
                     if warmup_s and t < warmup_s:
                         # Convoy warm-up: the lead tracks the ego's speed so the gap is kept and

@@ -461,6 +461,12 @@ def main(argv=None):
                             help="缺陷卡片输出 JSON 路径")
     report_cmd.add_argument("--coverage-out", type=Path, default=None,
                             help="覆盖度报告输出 JSON 路径")
+    ro_cmd = sub.add_parser("rollout-check",
+                            help="离线轨迹反事实回放，交叉验证单帧闭式判据（不连接 CARLA）")
+    ro_cmd.add_argument("--scan-root", type=Path, default=None, help="扫描根目录（默认 outputs/）")
+    ro_cmd.add_argument("--all-datasets", action="store_true",
+                        help="扫描全部目录而非仅正式实验目录")
+    ro_cmd.add_argument("--out", type=Path, default=None, help="明细输出 JSON 路径")
     vis_cmd = sub.add_parser("visualize", help="将仿真结果与二维搜索结果渲染为论文级时空诊断图、CARLA关键帧拼图和相图")
     vis_cmd.add_argument("--result", type=Path, default=None, help="单个场景的 result.json 路径")
     vis_cmd.add_argument("--case", type=Path, default=None, help="可选的 scenario.json 路径")
@@ -533,6 +539,9 @@ def main(argv=None):
         elif args.command == "visualize":
             from .visualize import run_visualize
             run_visualize(args)
+        elif args.command == "rollout-check":
+            from .rollout import run_rollout_check
+            run_rollout_check(args)
         elif args.command == "recovery-audit":
             from .queue_recovery import audit_files
             report = audit_files(args.pair, args.out)
