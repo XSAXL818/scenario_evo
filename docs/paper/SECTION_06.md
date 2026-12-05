@@ -99,7 +99,7 @@ discriminating corner points of Section 6.5.
 ## 6.4 Two-dimensional phase maps across behaviour profiles
 
 For `cutin_online` we run a 2D adaptive search over
-(side-vehicle initial gap) $	imes$ (side-vehicle speed) with an equal budget of 14 runs per
+(side-vehicle initial gap) $\times$ (side-vehicle speed) with an equal budget of 14 runs per
 profile. Because the adaptive refinement inserts midpoints where the local boundary is
 ambiguous, the three profiles do not sample identical extra points. **Counts over each
 profile's own sample set are therefore not comparable**, and we do not compare them.
@@ -156,17 +156,17 @@ isolates the `cautious`/`normal` contrast without overlapping the near-gap bound
 all three profiles fail. The choice is therefore **constrained by the nesting structure, not
 selected post hoc** — but we do not claim it is the only possible witness.
 
-These are precisely the two corner points we repeat $N=5$ in Section 6.5. The choice of corners
-is therefore **implied by the nesting structure rather than selected post hoc**: they are the
 *(Figure: `figures/main_figure_profiles_en.png`, upper row.)*
 
 ---
 
 ## 6.5 Two complementary corner points, N=5, Fisher exact test
 
-Section 6.4 leaves exactly two cells whose verdicts separate adjacent profiles; those are the
-corners repeated here. Single-shot cells are still vulnerable to near-contact fluctuation
-(Section 6.9), so we repeat each five times per profile.
+Section 6.4 identifies the witness cells of each strict inclusion. The two corners repeated here
+are $(10.0,\,7.5)$ — the unique witness of the `normal`/`aggressive` inclusion — and
+$(16.0,\,4.5)$ — one of the two witnesses of the `cautious`/`normal` inclusion. Single-shot
+cells are still vulnerable to near-contact fluctuation (Section 6.9), so we repeat each five
+times per profile.
 
 | Corner | `cautious` | `normal` | `aggressive` |
 |---|---|---|---|
@@ -182,8 +182,9 @@ Fisher exact tests (two-sided):
 | A: `cautious` vs `normal` (control) | 0/5 vs 0/5 | 1.00 |
 | B: `normal` vs `aggressive` (control) | 5/5 vs 5/5 | 1.00 |
 
-Corner A isolates the *only* defect specific to `aggressive`; corner B isolates the *only*
-advantage specific to `cautious`. Together they establish the monotone ordering
+Corner A isolates the *only* defect specific to `aggressive`; corner B is *one of the two*
+cells on which `cautious` succeeds while `normal` fails (the other is $(12.0,\,6.0)$).
+Together they establish the monotone ordering
 `cautious > normal > aggressive` on this family without relying on a single cell.
 
 The two control comparisons are reported deliberately: a test that returned a small $p$ for
@@ -361,15 +362,3 @@ This is a statement about the subject under test, not about the criterion:
 | cutout 阈值 | 27.0 非法（10.165）/ 27.7 合法（1.160） | `results/search_1d/cutout_reveal_los.json` + `outputs/bisect_cutout*` |
 | 敏感性 | 20 格中 19 格 = 48，1 格 = 50（lag 0.10, decel 9.0） | `results/sensitivity_criterion_constants.json` |
 | 复现性 | 归档 1 次碰撞 / 复跑 5 次 0 碰撞；子步锁无效 | `results/reproducibility/repeat_flip_t9.json`、`substepping_test.json` |
-
-### 需要评审定夺的 3 处
-
-1. **§6.2 的 40.3% not-executed** 是如实报告的最大风险点。是否需要补一个
-   「事件完成率」的敏感性分析（假设全部 not-executed 都变成 collision，结论是否翻转）？
-   **另需你裁决**：报表 `examined=231` 只在 valuable 之间去重，全量去重为 228。
-   要不要把 `report.py` 改成全量去重（分母变 228，需更新冻结声明），还是维持 231 并在
-   正文加脚注（现状）？
-2. **§6.9 的坦白**放在 Results 还是挪到 Limitations（第 7 节）？我倾向留在 6.9，
-   因为 6.3/6.5 的写法直接依赖它。
-3. **§6.10 的 `actuation_limited`/`self_induced` 为空**，是否需要在正文补一句
-   「该分支由 3 条单元测试覆盖，未在本数据集触发」，还是只在 Limitations 提？
