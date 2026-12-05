@@ -37,7 +37,7 @@ class Generator:
 
     def __init__(self, template, policy_behavior="normal", policy_perception="ground_truth",
                  warmup_s=4.0, target_speed_mps=7.0, axis=AXIS, out_dir=None, verbose=True,
-                 runtime=None):
+                 runtime=None, sut_name="BehaviorAgent", sut_kwargs=None):
         if isinstance(template, dict):
             self.template = json.loads(json.dumps(template))
         else:
@@ -51,12 +51,25 @@ class Generator:
         self.verbose = verbose
         self.runs = []
         self._runtime = runtime
+        # SUT 抽象层（P2-M1）：默认值与 v1 完全一致
+        self.sut_name = sut_name
+        self.sut_kwargs = dict(sut_kwargs or {})
+        self._template_policy = (self.template or {}).get("policy")
 
     def _get_runtime(self):
         if self._runtime is None:
             from .suite_runtime import SuiteRuntime
             self._runtime = SuiteRuntime()
         return self._runtime
+
+    def _sut_spec(self):
+        """按当前 SUT 配置生成溯源字典（默认等价于历史 policy_spec）。"""
+        from .sut import make_sut
+        kwargs = dict(self.sut_kwargs)
+        kwargs.setdefault("behavior", self.policy_behavior)
+        if self.sut_name != "CallableSUT":
+            kwargs.setdefault("perception", self.policy_perception)
+        return make_sut(self.sut_name, **kwargs).spec()
 
     # --- case construction -------------------------------------------------
     def build(self, value, axis=None):
@@ -186,8 +199,7 @@ class Generator:
         tag = "t" if target_axis == "trigger_at_s" else target_axis[:4]
         perc_tag = "_los" if self.policy_perception == "los_occluded" else ""
         case["id"] = f"gen_{self.policy_behavior}{perc_tag}_{tag}{val:g}"
-        from .suite_runtime import policy_spec
-        case["policy"] = policy_spec(self.policy_behavior, self.policy_perception)
+        case["policy"] = self._sut_spec()
         case.pop("content_hash", None)
         case["content_hash"] = interaction_hash(case)
         validate_case(case)
@@ -212,6 +224,7 @@ class Generator:
             parts.append(f"{tag}{v:g}")
         perc_tag = "_los" if self.policy_perception == "los_occluded" else ""
         case["id"] = f"gen_{self.policy_behavior}{perc_tag}_" + "_".join(parts)
+        case["policy"] = self._sut_spec()
         case.pop("content_hash", None)
         case["content_hash"] = interaction_hash(case)
         validate_case(case)
@@ -806,10 +819,14 @@ def run_search(args):
     out_dir = Path(args.out) if args.out else ROOT / "outputs" / default_name
     if not out_dir.is_absolute():
         out_dir = ROOT / out_dir
+    sut_name = getattr(args, "sut", None) or "BehaviorAgent"
+    sut_kwargs_raw = getattr(args, "sut_kwargs", None)
+    sut_kwargs = json.loads(sut_kwargs_raw) if sut_kwargs_raw else {}
     generator = Generator(template, policy_behavior=args.behavior,
                           policy_perception=perception,
                           warmup_s=args.warmup, target_speed_mps=args.target_speed,
-                          axis=axis, out_dir=out_dir, runtime=runtime)
+                          axis=axis, out_dir=out_dir, runtime=runtime,
+                          sut_name=sut_name, sut_kwargs=sut_kwargs)
     if family == "cut_in" and axis == "trigger_at_s" and args.hi > 5.0:
         from .suite_runtime import CUT_IN_VALID_TRIGGER_MAX_S
         print(f"警告：cut_in 的有效搜索上界是 {CUT_IN_VALID_TRIGGER_MAX_S} s"

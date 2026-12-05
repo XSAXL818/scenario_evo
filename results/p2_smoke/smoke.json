@@ -1,0 +1,24 @@
+{
+  "lat_aware": {
+    "sut_name": "LatAwareBehaviorAgent",
+    "point": {
+      "side_spawn_distance": 16.0,
+      "side_speed": 4.5
+    },
+    "valid": true,
+    "collision": false,
+    "verdict": "not_a_failure",
+    "min_clearance_m": 6.11371458098067,
+    "baseline_v1_normal": "5/5 collision, min_clr -0.476..-0.597 m"
+  },
+  "speeding": {
+    "sut_name": "SpeedingBehaviorAgent",
+    "target_speed_kph": 90.0,
+    "posted_limit_mps": 17.8816,
+    "posted_limit_kmh": 64.4,
+    "max_ego_speed_mps": 24.911,
+    "max_ego_speed_kmh": 89.7,
+    "exceeded_limit": true,
+    "valid": true
+  }
+}

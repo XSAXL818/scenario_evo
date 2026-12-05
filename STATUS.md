@@ -1,7 +1,7 @@
 # STATUS —— 当前状态快照
 
 > 每轮实验后更新。评审方请先读本文件，再读 `docs/rounds/ROUND_NN.md`。
-> 最后更新：ROUND_10（**v1 论文全稿 8 文件齐备**；B1–B4 已改，终检通过）。最新 ledger：L77.1。
+> 最后更新：ROUND_11（**P2-M1 SUT 抽象落地**；282 项单测通过；两次冒烟验证闭环修复与限速突破）。最新 ledger：L77.1。
 
 ---
 
@@ -18,7 +18,8 @@
 | ROUND_07 | 执行 5 条裁决 | 48（冻结） | 集合措辞勘误、not-executed 拆解、空类交代、图内标题同步共享格点 |
 | ROUND_08 | 落盘第 4/5/7 节 + 核对 | 48（冻结） | SECTION_04/05/07 入库、SECTION_06 四处笔误清理、26 项核对通过、4 处差异待裁决 |
 | ROUND_09 | 执行裁决 (i) | 48（冻结） | §7.3 加注 cut_in_fast 不在 v1 冻结数据 |
-| **ROUND_10** | v1 全稿收口 | 48（冻结） | B1–B4 改正文对齐实现；Abstract/S1/S2 落盘；28 处交叉引用与关键数字终检通过 |
+| ROUND_10 | v1 全稿收口 | 48（冻结） | B1–B4 改正文对齐实现；Abstract/S1/S2 落盘；28 处交叉引用与关键数字终检通过 |
+| **ROUND_11** | P2-M1 SUT 抽象 | 48（冻结） | 新增 sut.py（4 适配器）+ 25 单测；suite_runtime 4 处挂载点解耦；冒烟：LatAware 消解 Corner B 碰撞(净距+6.11m)、Speeding 实测 89.7 km/h 越限 |
 
 > 数字变小不是退步：每一次下降都对应一个被消除的假阳性或口径污染。
 > **48 是目前唯一可以逐条辩护的数字。**
@@ -144,6 +145,18 @@ ROUND_04 已排查处置：锁定物理子步（`0.01 s × 10`）后净距极差
 
 单一地图（`Town10HD_Opt`）、单一对手车型（`tesla.model3`）、单一主车架构
 （`BehaviorAgent` 三档 × 两种 perception）。跨地图/车型/ADS 泛化性未验证。
+
+---
+
+## 3.7 P2-M1 后的新能力（ROUND_11）
+
+| 能力 | 状态 |
+|---|---|
+| SUT 抽象层 `scenario_evo/sut.py` | ✅ `SUTAdapter` + 4 适配器，默认与 v1 逐字节等价 |
+| 多 SUT 运行时切换 | ✅ `campaign.py search --sut <name> --sut-kwargs '<json>'` |
+| 闭环修复层 `LatAwareBehaviorAgent` | ✅ 冒烟：Corner B 由 5/5 碰撞 → 0 碰撞、净距 +6.114 m |
+| 超限速 SUT `SpeedingBehaviorAgent` | ✅ 冒烟：实测 24.911 m/s（89.7 km/h）> 40 mph 限速 |
+| `self_induced_unavoidable` 可触发性 | ⏳ 尚未跑批量搜索验证 |
 
 ---
 

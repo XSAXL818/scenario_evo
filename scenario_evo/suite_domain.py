@@ -143,8 +143,10 @@ def validate_case(case):
     validate_recipe(case["recipe"])
     if case.get("schema") not in ("carla-test-case-v1", "carla-test-case-v2"):
         raise ValueError("不支持的场景 schema")
-    if case["policy"]["name"] != "BehaviorAgent":
-        raise ValueError("本版本只支持 BehaviorAgent 自车策略")
+    from .sut import SUT_NAMES
+    if case["policy"]["name"] not in SUT_NAMES:
+        raise ValueError(f"自车策略必须是 {sorted(SUT_NAMES)} 之一，"
+                         f"收到 {case['policy']['name']!r}")
     # The ego behaviour is an explicit experimental factor. It used to be pinned to "normal",
     # which made "does the effect depend on the ego policy?" untestable by construction.
     if case["policy"].get("behavior", "normal") not in EGO_BEHAVIORS:

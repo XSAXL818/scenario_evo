@@ -14,6 +14,9 @@ from .suite_domain import canonical_hash, validate_case, validate_recipe
 from .interaction import (EventScheduler, add_brake_merge_interaction, straight_target_pose,
                           NPC_SAFETY, background_speed_limit, event_diagnostics, recipe_preflight, interaction_hash)
 from .branching import StopGate, ActionLifecycle, compare_states
+from .sut import (SUTAdapter, CallableSUT, CarlaBehaviorSUT, LatAwareBehaviorSUT,
+                  SpeedingBehaviorSUT, detect_lateral_intrusion, filter_occluded_vehicles,
+                  make_sut, policy_spec, sut_from_policy)
 
 
 # 遮挡车闪避（evade）的横向过渡时长。余弦 S 型斜坡在两端的速度与加速度都为 0，
@@ -42,78 +45,8 @@ def transform(data):
                            carla.Rotation(yaw=data["yaw"], pitch=data.get("pitch", 0), roll=data.get("roll", 0)))
 
 
-def policy_spec(behavior="normal", perception="ground_truth"):
-    """Describe the ego policy that actually ran.
-
-    `behavior` used to be hardcoded to "normal" here, so a run with any other behaviour would have
-    recorded a policy that never ran. Provenance has to follow the argument, not the default.
-    When `perception="los_occluded"`, the spec records the Line-of-Sight ray-occlusion observation
-    mode while keeping full backward compatibility when `perception="ground_truth"`.
-    """
-    folder = ROOT / "vendor/carla_python/agents"
-    digest = hashlib.sha256()
-    for p in sorted(folder.rglob("*.py")):
-        digest.update(str(p.relative_to(folder)).encode())
-        digest.update(p.read_bytes())
-    if perception == "los_occluded":
-        digest.update(b"::los_occluded_perception_v1")
-        return {
-            "name": "BehaviorAgent",
-            "behavior": behavior,
-            "perception": "los_occluded",
-            "source_sha256": digest.hexdigest(),
-            "configuration": f"official_defaults_{behavior}_los_occluded",
-            "observation": "Line-of-Sight ray-occlusion filtered actor states",
-        }
-    return {"name": "BehaviorAgent", "behavior": behavior,
-            "source_sha256": digest.hexdigest(),
-            "configuration": f"official_defaults_{behavior}",
-            "observation": "CARLA ground-truth actor states"}
-
-
-def filter_occluded_vehicles(ego_loc, ego_forward, vehicles):
-    """2D geometric Line-of-Sight occlusion filter from the ego's sensor origin.
-
-    Given `ego_loc` (with `.x`, `.y`), unit forward vector `ego_forward` (`(fx, fy)`), and a list
-    of candidate `vehicles`, removes any target vehicle `T` whose line of sight from `ego_loc` is
-    blocked by a closer vehicle `B` (`0 < s_B < s_T - 2.0`), where `B`'s lateral distance to the
-    sight ray `ego_loc -> T` is within `B`'s effective half-width (`max(extent.y, 0.95) + 0.35`).
-    """
-    fx, fy = float(ego_forward[0]), float(ego_forward[1])
-    items = []
-    for v in vehicles:
-        loc = v.get_location()
-        dx = float(loc.x) - float(ego_loc.x)
-        dy = float(loc.y) - float(ego_loc.y)
-        dist = math.hypot(dx, dy)
-        s = dx * fx + dy * fy
-        ext_y = getattr(getattr(v, "bounding_box", None), "extent", None)
-        half_w = max(float(getattr(ext_y, "y", 0.95)), 0.95) + 0.35
-        items.append((v, dx, dy, dist, s, half_w))
-
-    visible = []
-    for target, t_dx, t_dy, t_dist, t_s, _ in items:
-        if t_dist < 1e-3 or t_s <= 0:
-            visible.append(target)
-            continue
-        ray_x, ray_y = t_dx / t_dist, t_dy / t_dist
-        occluded = False
-        for blocker, b_dx, b_dy, b_dist, b_s, b_half_w in items:
-            if blocker.id == target.id:
-                continue
-            if b_s <= 0.5 or b_dist >= t_dist - 2.0:
-                continue
-            proj = b_dx * ray_x + b_dy * ray_y
-            if proj <= 0 or proj >= t_dist:
-                continue
-            perp = abs(-b_dx * ray_y + b_dy * ray_x)
-            if perp <= b_half_w:
-                occluded = True
-                break
-        if not occluded:
-            visible.append(target)
-    return visible
-
+# `policy_spec` 与 `filter_occluded_vehicles` 已迁往 `scenario_evo/sut.py`，
+# 此处通过模块级导入继续对外提供（保持历史导入路径与返回值不变）。
 
 
 CLEANUP_FAILURES = []
@@ -425,11 +358,10 @@ class SuiteRuntime:
         validate_case_data["content_hash"] = canonical_hash({"map": self.map.name, "recipe": recipe, "route": route})
         return validate_case(validate_case_data)
 
-    def run(self, case, recording_dir=None, decision_hook=None, periodic_hook=None, periodic_checkpoint=None, periodic_failure=None, keep_frames=False):
+    def run(self, case, recording_dir=None, decision_hook=None, periodic_hook=None, periodic_checkpoint=None, periodic_failure=None, keep_frames=False, sut=None):
         import carla
         import numpy as np
         from PIL import Image, ImageDraw, ImageFont
-        from agents.navigation.behavior_agent import BehaviorAgent
         from agents.navigation.local_planner import RoadOption
         validate_case(case)
         periodic_v2=case.get('periodic',{}).get('schema')=='carla-periodic-control-v2'
@@ -443,7 +375,10 @@ class SuiteRuntime:
         # is rejected against the constructor's default instead of its own declared policy.
         behavior = (case.get("policy") or {}).get("behavior", "normal")
         perception = (case.get("policy") or {}).get("perception", "ground_truth")
-        self.policy = policy_spec(behavior, perception)
+        # SUT 抽象层：未显式传入时按 case 记录的 policy 重建适配器，
+        # 再以 sut.spec() 作为唯一权威指纹做一致性校验。
+        sut = sut if sut is not None else sut_from_policy(case.get("policy"))
+        self.policy = sut.spec()
         if case["policy"] != self.policy:
             raise ValueError("策略源码指纹或配置不匹配，拒绝用不同策略重放")
         if case["map"] != self.map.name:
@@ -586,21 +521,8 @@ class SuiteRuntime:
                     attach_to=ego)
                 camera.listen(camera_queue.put)
                 sensors.append(camera)
-            agent = BehaviorAgent(ego, behavior=behavior, opt_dict={}, map_inst=self.map)
-            if perception == "los_occluded":
-                orig_detect = agent._vehicle_obstacle_detected
-
-                def _los_filtered_detect(vehicle_list=None, *d_args, **d_kwargs):
-                    if vehicle_list is not None:
-                        e_tf = ego.get_transform()
-                        e_fwd = e_tf.get_forward_vector()
-                        vehicle_list = filter_occluded_vehicles(
-                            e_tf.location, (e_fwd.x, e_fwd.y), list(vehicle_list))
-                    return orig_detect(vehicle_list, *d_args, **d_kwargs)
-
-                agent._vehicle_obstacle_detected = _los_filtered_detect
             plan = [(self.map.get_waypoint(transform(p).location), RoadOption.LANEFOLLOW) for p in case["route"]]
-            agent.set_global_plan(plan)
+            sut.reset(ego, self.world, self.map, plan, case)
             controllers = {}
             merge_ids = ({e["actor"] for e in case["events"] if e["action"]["type"] == "merge"}
                          if multi else ({"npc"} if case["recipe"]["family"] == "cut_in" else set()))
@@ -873,7 +795,7 @@ class SuiteRuntime:
                                 'passage':passage_report(rows,fork_state['time_s'],
                                     periodic_config.get('rss'))},stamp)
                             if periodic_checkpoint:periodic_checkpoint(record)
-                ego_control = agent.run_step()
+                ego_control = sut.step(t, ego, self.world, by_id)
                 ego.apply_control(ego_control)
                 last_ego_brake = ego_control.brake
                 if multi:
@@ -1050,8 +972,8 @@ class SuiteRuntime:
                         'previous_control':{'throttle':previous_ego_control.throttle,'brake':previous_ego_control.brake,'steer':previous_ego_control.steer}}
                     row['ego_next_control']={'throttle':ego_control.throttle,'brake':ego_control.brake,'steer':ego_control.steer}
                     row['npc_execution']=npc_execution
-                if collision_events or (periodic_config and background_events) or agent.done() or t >= deadline - 1e-9:
-                    stop_reason = "ego_collision" if collision_events else 'background_collision' if periodic_config and background_events else "route_complete" if agent.done() else "time_budget"
+                if collision_events or (periodic_config and background_events) or sut.done() or t >= deadline - 1e-9:
+                    stop_reason = "ego_collision" if collision_events else 'background_collision' if periodic_config and background_events else "route_complete" if sut.done() else "time_budget"
                     break
                 current_frame = self.world.tick()
             final_frame = current_frame
@@ -1132,7 +1054,7 @@ class SuiteRuntime:
                 "collision_time_s": events[0]["timestamp_since_scenario_start_s"] if events else None,
                 "min_clearance_proxy_m": min_clearance, "min_ttc_s": min_ttc,
                 "time_base": "relative_to_scenario_first_frame",
-                "progress_m": rows[-1]["progress_m"], "route_complete": agent.done(),
+                "progress_m": rows[-1]["progress_m"], "route_complete": sut.done(),
                 "low_progress_observation": rows[-1]["progress_m"] < 10,
                 "simulated_time_s": (final_frame - start_frame) * case["dt"], "wall_time_s": time.perf_counter() - start,
                 "server_version": self.client.get_server_version(), "trace": rows,
@@ -1232,7 +1154,7 @@ class SuiteRuntime:
                         'frames_in_warmup':sum(1 for row in rows if (row.get('time_s') or 0)<warmup_s)}
                 result['termination']={'schema':'termination-v1','stop_reason':stop_reason,
                     'rows':len(rows),'t_final_s':round(t,4),'deadline_s':deadline,
-                    'agent_done':bool(agent.done()),'collision_events':len(collision_events),
+                    'agent_done':bool(sut.done()),'collision_events':len(collision_events),
                     'background_events':len(background_events),
                     'note':'why the simulation loop exited; agent_done means the planner reported route exhaustion'}
                 from .value import evaluate_result

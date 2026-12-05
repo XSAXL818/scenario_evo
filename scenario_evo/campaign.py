@@ -423,6 +423,11 @@ def main(argv=None):
     search.add_argument("--behavior", default="normal",
                         choices=["normal", "cautious", "aggressive"],
                         help="主车策略档位；不同档位的失败区间不同")
+    search.add_argument("--sut", default="BehaviorAgent",
+                        help="被测主车适配器（BehaviorAgent / SpeedingBehaviorAgent / "
+                             "LatAwareBehaviorAgent）")
+    search.add_argument("--sut-kwargs", default=None,
+                        help="SUT 构造参数 JSON，例如 '{\"brake_level\": 0.9}'")
     search.add_argument("--perception", default="ground_truth",
                         choices=["ground_truth", "los_occluded"],
                         help="主车感知模式：ground_truth(上帝视角全局真值) / los_occluded(几何视线射线遮挡过滤)")
