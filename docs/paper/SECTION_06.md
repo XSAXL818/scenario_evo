@@ -52,6 +52,17 @@ de-duplication by content hash (see the caveat below) gives 92 such runs, of whi
 contributor is the family whose scripted actor is *slower* than the ego, so a late trigger
 leaves the actor unable to reach the ego lane before the horizon ends.
 
+> **Decomposing the 40.3%.** The not-executed share is not a single phenomenon. In `cut_in`
+> it had a fixable component: the scripted vehicle's target waypoint was anchored at the ego,
+> which accelerates away, so the merging vehicle lost its steering authority and never entered
+> the lane. After re-anchoring that target at the vehicle's own route position, probe runs with
+> trigger times ≤ 4.5 s all complete (valid = True) while trigger times ≥ 6.0 s remain invalid —
+> the latter because this family's scripted vehicle travels at 3.5 m/s against an ego at
+> 7.2 m/s, so a late trigger leaves it geometrically unable to arrive. The historical `cut_in`
+> runs in the frozen scan predate that fix, so 48 should be read as an **upper bound** on the
+> fixable share, not as a residual bug count. The remaining not-executed runs belong to
+> `cutout_reveal` (20), `queue_occupy` (13) and `brake_then_merge` (11).
+
 > **Counting caveat (flagged for resolution).** The frozen report de-duplicates by content
 > hash **only among valuable runs**, so its `examined = 231` still contains three duplicate
 > non-valuable runs; full de-duplication gives 228 with the same 48 valuable. All percentages
@@ -125,17 +136,28 @@ $$
 No cell exists where a more cautious profile fails and a less cautious one passes. The
 ordering is thus not a count artefact: it is set inclusion on a common grid.
 
-There are exactly **two** witness cells for the two strict inclusions:
+The two strict inclusions have **three** witness cells in total:
 
-- $(16.0,\,4.5) \in F_{\text{normal}} \setminus F_{\text{cautious}}$ — the only cell where
-  `cautious` succeeds and `normal` fails;
-- $(10.0,\,7.5) \in F_{\text{aggressive}} \setminus F_{\text{normal}}$ — the only cell where
-  `normal` succeeds and `aggressive` fails.
+$$
+F_{\text{normal}} \setminus F_{\text{cautious}} = \{(12.0,\,6.0),\;(16.0,\,4.5)\},
+\qquad
+F_{\text{aggressive}} \setminus F_{\text{normal}} = \{(10.0,\,7.5)\} .
+$$
+
+- $(10.0,\,7.5)$ is the **unique** witness of
+  $F_{\text{aggressive}} \setminus F_{\text{normal}}$ — the only cell where `normal`
+  succeeds and `aggressive` fails;
+- $(16.0,\,4.5)$ is **one of two** witnesses of
+  $F_{\text{normal}} \setminus F_{\text{cautious}}$; the other is $(12.0,\,6.0)$,
+  which lies on the same far-gap slow-merge boundary.
+
+We repeat the witness that sits on the far-gap boundary, $(16.0,\,4.5)$, because that cell
+isolates the `cautious`/`normal` contrast without overlapping the near-gap boundary on which
+all three profiles fail. The choice is therefore **constrained by the nesting structure, not
+selected post hoc** — but we do not claim it is the only possible witness.
 
 These are precisely the two corner points we repeat $N=5$ in Section 6.5. The choice of corners
 is therefore **implied by the nesting structure rather than selected post hoc**: they are the
-unique witnesses of each inclusion, so there was nothing to cherry-pick.
-
 *(Figure: `figures/main_figure_profiles_en.png`, upper row.)*
 
 ---
@@ -306,8 +328,10 @@ They are not presented as a coverage guarantee, and the binning sensitivity is r
 (11 vs 14) precisely because the value is binning-dependent.
 
 A structural result deserves emphasis: **all 48 valuable scenarios are `decision_limited`**;
-`actuation_limited` is empty and `self_induced_unavoidable` is empty in the frozen data. This is
-a statement about the subject under test, not about the criterion:
+`actuation_limited` is empty and `self_induced_unavoidable` is empty in the frozen data.
+Both branches are exercised by regression unit tests, so the emptiness is a property of this
+dataset rather than of untested code; the detailed consequences are discussed in Section 7.
+This is a statement about the subject under test, not about the criterion:
 
 - the ego cruises at ≈7.4 m/s against a measured posted limit of 17.88 m/s, so a speeding-based
   self-induced attribution cannot fire — the branch is exercised by unit tests, not by this

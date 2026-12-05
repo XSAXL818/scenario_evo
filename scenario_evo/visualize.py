@@ -370,7 +370,8 @@ _FIG_TEXT = {
     "zh": {
         "safe": "安全", "valuable": "有价值缺陷", "unphysical": "物理非法", "other": "其他",
         "level1": "低/中/高巡航档", "xlabel": "侧车初始纵向距离 (m)",
-        "ylabel": "侧车速度 (m/s)", "sub": "valuable {k}/{n}",
+        "ylabel": "侧车速度 (m/s)",
+        "sub": "{sk}/{sn} 共享格失败（共 {k}/{n}）",
         "suptitle": "跨 ADS 策略的安全边界偏移：三档 2D 相图 + 两个互补判别格点的 N=5 统计",
         "rate_title": "碰撞率与 Fisher 精确检验（相邻单调对比）",
         "rate_ylabel": "碰撞率 p_fail", "rate_xlabel": "判别格点",
@@ -383,7 +384,8 @@ _FIG_TEXT = {
         "safe": "Safe", "valuable": "Valuable defect", "unphysical": "Kinematic violation",
         "other": "Other",
         "level1": "ADS behaviour profile", "xlabel": "Side vehicle initial longitudinal gap (m)",
-        "ylabel": "Side vehicle speed (m/s)", "sub": "valuable {k}/{n}",
+        "ylabel": "Side vehicle speed (m/s)",
+        "sub": "{sk}/{sn} shared ({k}/{n} total)",
         "suptitle": ("Safety-boundary shift across ADS behaviour profiles: three 2D phase "
                      "maps and N=5 statistics at two complementary corner points"),
         "rate_title": "Collision rate and Fisher exact tests (adjacent monotone pairs)",
@@ -414,13 +416,24 @@ def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None, lang="
     fig = plt.figure(figsize=(17.5, 10.2))
     gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 0.86], hspace=0.42, wspace=0.52)
 
+    # 先全部载入，才能求出三档共享格点（子图标题需与 §6.4 的共享格点口径一致）
+    phase_data = {}
+    for prof in profiles:
+        pth = phase_jsons.get(prof)
+        if pth and _Path(pth).is_file():
+            phase_data[prof] = _json.loads(_Path(pth).read_text(encoding="utf-8"))
+    shared_cells = None
+    if len(phase_data) == len(profiles):
+        cell_sets = [{(r["x"], r["y"]) for r in d.get("runs", []) if r.get("ok")}
+                     for d in phase_data.values()]
+        shared_cells = set.intersection(*cell_sets)
+
     # ---------- 上排：三档 2D 相图 ----------
     for col, prof in enumerate(profiles):
         ax = fig.add_subplot(gs[0, col * 2: col * 2 + 2])
-        path = phase_jsons.get(prof)
-        if not path or not _Path(path).is_file():
+        d = phase_data.get(prof)
+        if d is None:
             ax.set_axis_off(); ax.set_title(prof + ": missing", fontsize=10); continue
-        d = _json.loads(_Path(path).read_text(encoding="utf-8"))
         runs = [r for r in d.get("runs", []) if r.get("ok")]
         for verdict, colour, marker, label in (
                 ("not_a_failure", "#2ca02c", "o", t["safe"]),
@@ -453,8 +466,16 @@ def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None, lang="
             ax.set_xlim(min(xs) - 0.7, max(xs) + 0.7)
 
         n_val = sum(1 for r in runs if r.get("verdict") == "valuable")
-        ax.set_title(f"{prof} — " + t["sub"].format(k=n_val, n=len(runs)),
-                     fontsize=11, fontweight="bold", color=colors[prof], pad=9)
+        if shared_cells:
+            n_shared = len(shared_cells)
+            n_val_shared = sum(1 for r in runs
+                               if (r["x"], r["y"]) in shared_cells
+                               and r.get("verdict") == "valuable")
+        else:
+            n_shared, n_val_shared = len(runs), n_val
+        ax.set_title(f"{prof} — " + t["sub"].format(
+                        sk=n_val_shared, sn=n_shared, k=n_val, n=len(runs)),
+                     fontsize=10.5, fontweight="bold", color=colors[prof], pad=9)
         ax.set_xlabel(t["xlabel"], fontsize=9.5)
         ax.set_ylabel(t["ylabel"], fontsize=9.5)
         ax.tick_params(labelsize=9)
