@@ -1,23 +1,22 @@
 {
   "schema": "coverage-report-v2",
   "criterion_version": "scenario-value-v2.0",
-  "examined_runs": 593,
+  "examined_runs": 231,
   "verdict_distribution": {
-    "not_a_failure": 373,
-    "valuable": 69,
-    "invalid_unavoidable": 8,
-    "invalid_unphysical": 81,
-    "unknown_no_onset": 57,
-    "invalid_unreached_speed": 5
+    "not_a_failure": 64,
+    "valuable": 48,
+    "invalid_unavoidable": 2,
+    "invalid_run_not_executed": 93,
+    "invalid_unphysical": 24
   },
-  "valuable": 60,
-  "valuable_including_unattributed": 60,
+  "valuable": 48,
+  "valuable_including_unattributed": 48,
   "unattributed": {
     "count": 0,
     "note": "演示副本或缺少 recipe.family/content_hash 的记录：不计入签名、熵与 Chao1，避免虚增多样性",
     "records": []
   },
-  "distinct_signatures": 13,
+  "distinct_signatures": 11,
   "ontology_coverage": {
     "total_families": 10,
     "covered_families": 5,
@@ -56,33 +55,33 @@
     ]
   },
   "diversity_metrics": {
-    "shannon_entropy_nats": 2.282,
-    "chao1_estimated_richness": 15.25,
+    "shannon_entropy_nats": 2.1172,
+    "chao1_estimated_richness": 13.25,
     "binning_sensitivity": {
-      "default_bins_signatures": 13,
-      "alt_bins_signatures": 15
+      "default_bins_signatures": 11,
+      "alt_bins_signatures": 14
     }
   },
   "signatures": [
     {
       "signature": [
-        "cut_in",
-        "tesla",
-        "decision_limited",
-        "25-50%",
-        "<5"
-      ],
-      "count": 11
-    },
-    {
-      "signature": [
-        "cut_in",
+        "cutin_online",
         "tesla",
         "decision_limited",
         "0-25%",
-        "<15"
+        "<5"
       ],
-      "count": 11
+      "count": 9
+    },
+    {
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<10"
+      ],
+      "count": 9
     },
     {
       "signature": [
@@ -109,30 +108,10 @@
         "cut_in",
         "tesla",
         "decision_limited",
-        "0-25%",
-        "<10"
-      ],
-      "count": 5
-    },
-    {
-      "signature": [
-        "cutin_online",
-        "tesla",
-        "decision_limited",
-        "0-25%",
-        "<10"
-      ],
-      "count": 5
-    },
-    {
-      "signature": [
-        "cutin_online",
-        "tesla",
-        "decision_limited",
-        "0-25%",
+        "25-50%",
         "<5"
       ],
-      "count": 3
+      "count": 5
     },
     {
       "signature": [
@@ -146,21 +125,21 @@
     },
     {
       "signature": [
-        "cut_in",
-        "tesla",
-        "decision_limited",
-        "0-25%",
-        "<5"
-      ],
-      "count": 2
-    },
-    {
-      "signature": [
         "pedestrian_cross",
         "tesla",
         "decision_limited",
         "0-25%",
         "<30"
+      ],
+      "count": 2
+    },
+    {
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<5"
       ],
       "count": 2
     },
@@ -176,21 +155,21 @@
     },
     {
       "signature": [
-        "pedestrian_cross",
+        "cut_in",
         "tesla",
         "decision_limited",
         "0-25%",
-        "<15"
+        "<10"
       ],
       "count": 1
     },
     {
       "signature": [
-        "cutin_online",
+        "pedestrian_cross",
         "tesla",
         "decision_limited",
-        "25-50%",
-        "<5"
+        "0-25%",
+        "<15"
       ],
       "count": 1
     }
@@ -281,138 +260,6 @@
       "source": "simulator_acceleration"
     },
     {
-      "path": "outputs\\generated_aggressive\\runs\\gen_aggressive_t6.312\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.659,
-      "gap": 6.923,
-      "ego_v": 7.947,
-      "closing_v": 4.472,
-      "a_lat": 2.081,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_aggressive\\runs\\gen_aggressive_t6.375\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.654,
-      "gap": 6.739,
-      "ego_v": 7.881,
-      "closing_v": 4.402,
-      "a_lat": 2.081,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_aggressive\\runs\\gen_aggressive_t6.5\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.667,
-      "gap": 6.908,
-      "ego_v": 7.983,
-      "closing_v": 4.478,
-      "a_lat": 2.083,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_aggressive\\runs\\gen_aggressive_t7\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 2.915,
-      "gap": 4.247,
-      "ego_v": 7.959,
-      "closing_v": 4.427,
-      "a_lat": 2.082,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_cautious\\runs\\gen_cautious_t8.938\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.152,
-      "gap": 4.587,
-      "ego_v": 6.576,
-      "closing_v": 3.029,
-      "a_lat": 2.095,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_cautious\\runs\\gen_cautious_t9\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.093,
-      "gap": 4.446,
-      "ego_v": 6.33,
-      "closing_v": 2.907,
-      "a_lat": 2.095,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_normal\\runs\\gen_normal_t7.531\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 2.002,
-      "gap": 4.419,
-      "ego_v": 7.232,
-      "closing_v": 3.825,
-      "a_lat": 2.085,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_normal\\runs\\gen_normal_t7.562\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 2.113,
-      "gap": 4.154,
-      "ego_v": 7.281,
-      "closing_v": 3.789,
-      "a_lat": 2.086,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_normal\\runs\\gen_normal_t7.625\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 2.34,
-      "gap": 4.075,
-      "ego_v": 7.439,
-      "closing_v": 3.924,
-      "a_lat": 2.086,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_normal\\runs\\gen_normal_t7.75\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 2.283,
-      "gap": 3.809,
-      "ego_v": 7.24,
-      "closing_v": 3.739,
-      "a_lat": 2.087,
-      "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\generated_normal\\runs\\gen_normal_t8\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 3.533,
-      "gap": 2.781,
-      "ego_v": 7.264,
-      "closing_v": 3.782,
-      "a_lat": 2.088,
-      "source": "simulator_acceleration"
-    },
-    {
       "path": "outputs\\search_pedestrian_cross\\runs\\gen_normal_t3.875\\cases\\online_case\\result.json",
       "family": "pedestrian_cross",
       "opponent": "tesla",
@@ -447,126 +294,6 @@
       "closing_v": 7.081,
       "a_lat": 0.0,
       "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\branch_retrieval_audit_v1\\knowledge_base\\artifacts\\obs_40314bfb4e355bf5db30\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.811,
-      "gap": 6.024,
-      "ego_v": 7.254,
-      "closing_v": 4.322,
-      "a_lat": 1.946,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_brake\\runs\\cb_g12_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.282,
-      "gap": 12.631,
-      "ego_v": 7.168,
-      "closing_v": 5.441,
-      "a_lat": 0.911,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_brake\\runs\\cb_g18_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.317,
-      "gap": 12.699,
-      "ego_v": 7.28,
-      "closing_v": 5.525,
-      "a_lat": 0.915,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_brake\\runs\\cb_g25_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.261,
-      "gap": 12.675,
-      "ego_v": 7.145,
-      "closing_v": 5.406,
-      "a_lat": 0.942,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_map\\runs\\map_g3_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.261,
-      "gap": 12.675,
-      "ego_v": 7.145,
-      "closing_v": 5.406,
-      "a_lat": 0.942,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_map\\runs\\map_g4_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.261,
-      "gap": 12.67,
-      "ego_v": 7.145,
-      "closing_v": 5.407,
-      "a_lat": 0.942,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_map\\runs\\map_g5_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.296,
-      "gap": 12.618,
-      "ego_v": 7.188,
-      "closing_v": 5.466,
-      "a_lat": 0.92,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_map\\runs\\map_g6_v6\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.192,
-      "gap": 12.682,
-      "ego_v": 6.95,
-      "closing_v": 5.266,
-      "a_lat": 0.92,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_probe\\runs\\cutin_g3_case_000001\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.051,
-      "gap": 13.551,
-      "ego_v": 7.152,
-      "closing_v": 5.13,
-      "a_lat": 1.344,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\cutin_probe\\runs\\cutin_g4_case_000001\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.052,
-      "gap": 13.552,
-      "ego_v": 7.145,
-      "closing_v": 5.133,
-      "a_lat": 1.119,
-      "source": "npc_lateral_m"
     },
     {
       "path": "outputs\\search_2d_cutin_online\\runs\\gen_normal_side10_side4.5\\cases\\online_case\\result.json",
@@ -650,6 +377,138 @@
       "ego_v": 7.122,
       "closing_v": 3.014,
       "a_lat": 2.13,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side10_side4.5\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 3.389,
+      "gap": 2.372,
+      "ego_v": 7.495,
+      "closing_v": 3.388,
+      "a_lat": 2.037,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side10_side6\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 1.584,
+      "gap": 2.561,
+      "ego_v": 7.495,
+      "closing_v": 2.549,
+      "a_lat": 2.669,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side10_side7.5\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 1.584,
+      "gap": 2.561,
+      "ego_v": 7.495,
+      "closing_v": 2.549,
+      "a_lat": 2.699,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side12_side6\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 0.797,
+      "gap": 4.56,
+      "ego_v": 7.495,
+      "closing_v": 2.541,
+      "a_lat": 2.671,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side14_side4.5\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 1.068,
+      "gap": 6.375,
+      "ego_v": 7.495,
+      "closing_v": 3.483,
+      "a_lat": 1.983,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side14_side5.25\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 0.647,
+      "gap": 6.547,
+      "ego_v": 7.495,
+      "closing_v": 2.785,
+      "a_lat": 2.365,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_aggressive\\runs\\gen_aggressive_side16_side4.5\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 0.752,
+      "gap": 8.393,
+      "ego_v": 7.495,
+      "closing_v": 3.405,
+      "a_lat": 2.037,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side10_side4.5\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 1.355,
+      "gap": 2.622,
+      "ego_v": 6.445,
+      "closing_v": 2.408,
+      "a_lat": 1.883,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side10_side6\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 0.407,
+      "gap": 2.839,
+      "ego_v": 6.445,
+      "closing_v": 1.442,
+      "a_lat": 2.669,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side12_side5.25\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 0.298,
+      "gap": 4.818,
+      "ego_v": 6.445,
+      "closing_v": 1.637,
+      "a_lat": 2.285,
+      "source": "simulator_acceleration"
+    },
+    {
+      "path": "outputs\\search_2d_cutin_online_cautious\\runs\\gen_cautious_side14_side4.5\\cases\\online_case\\result.json",
+      "family": "cutin_online",
+      "opponent": "tesla",
+      "defect_class": "decision_limited",
+      "required": 0.457,
+      "gap": 6.653,
+      "ego_v": 6.445,
+      "closing_v": 2.376,
+      "a_lat": 1.983,
       "source": "simulator_acceleration"
     },
     {
@@ -891,30 +750,6 @@
       "closing_v": 2.195,
       "a_lat": 2.674,
       "source": "simulator_acceleration"
-    },
-    {
-      "path": "outputs\\trigger_at_sweep\\runs\\ta_5\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.261,
-      "gap": 12.675,
-      "ego_v": 7.145,
-      "closing_v": 5.406,
-      "a_lat": 0.943,
-      "source": "npc_lateral_m"
-    },
-    {
-      "path": "outputs\\warmup_sweep\\runs\\ws_5\\cases\\online_case\\result.json",
-      "family": "cut_in",
-      "opponent": "tesla",
-      "defect_class": "decision_limited",
-      "required": 1.255,
-      "gap": 12.713,
-      "ego_v": 7.137,
-      "closing_v": 5.403,
-      "a_lat": 0.915,
-      "source": "npc_lateral_m"
     }
   ]
 }

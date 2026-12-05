@@ -816,18 +816,29 @@ def admissible_solvability(ego_speed_mps, gap_m, opponent_speed_mps=None, limits
                     else limit.get("admissible_speed_limit_mps", 7.5))
     t_min = float(limit.get("admissible_min_headway_s", 1.0))
 
+    # 车道归属必须在放大间距之前判定：邻道车辆不享有同车道跟车时距，
+    # 若先无条件抬高 g_adm，就等于把本不该拥有的跟车间距送给了邻道反事实。
+    lane_ok = opponent_in_ego_lane is True
+
     v_adm = min(float(ego_speed_mps), v_limit)
-    g_adm = max(float(gap_m), v_adm * t_min)
+    g_adm = max(float(gap_m), v_adm * t_min) if lane_ok else float(gap_m)
+
+    # 合规分支的接近速度必须按「速度已降到 v_adm」重算。
+    # required_decel_to_avoid 在 closing_override 非空时会完全忽略传入的 ego 速度，
+    # 因此直接沿用实际接近速度会让 adm_req ≡ actual_req，"纯超速"永远无法触发自致归因。
+    # 按纵向线性关系扣掉速度差（假设对手纵向速度不变）。
+    speed_cut = max(0.0, float(ego_speed_mps) - v_adm)
+    adm_closing = (max(0.0, float(closing_override) - speed_cut)
+                   if closing_override is not None else None)
 
     adm_solvable, adm_req, decel_limit = reference_solvable(
-        v_adm, g_adm, limit, opponent_speed_mps, closing_override=closing_override)
+        v_adm, g_adm, limit, opponent_speed_mps, closing_override=adm_closing)
     if actual_solvable is None:
         actual_solvable, _, _ = reference_solvable(
             ego_speed_mps, gap_m, limit, opponent_speed_mps,
             closing_override=closing_override)
 
     speeding = float(ego_speed_mps) > v_limit + 0.2
-    lane_ok = opponent_in_ego_lane is True
     tailgating = lane_ok and float(gap_m) < v_adm * t_min - 0.2
     self_induced = (not actual_solvable) and bool(adm_solvable) and (speeding or tailgating)
     causes = []
@@ -844,8 +855,10 @@ def admissible_solvability(ego_speed_mps, gap_m, opponent_speed_mps=None, limits
         "admissible_gap_m": round(g_adm, 3),
         "admissible_required_decel_mps2": None if math.isinf(adm_req) else round(adm_req, 3),
         "admissible_speed_limit_mps": round(v_limit, 3),
-        "closing_source_admissible": ("projected_trajectory" if closing_override is not None
+        "closing_source_admissible": ("projected_trajectory" if adm_closing is not None
                                       else "speed_magnitude"),
+        "admissible_closing_speed_mps": (None if adm_closing is None
+                                         else round(float(adm_closing), 3)),
         "opponent_in_ego_lane": opponent_in_ego_lane,
         "speeding": speeding,
         "tailgating": tailgating,

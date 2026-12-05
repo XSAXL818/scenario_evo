@@ -16,6 +16,14 @@ from .interaction import (EventScheduler, add_brake_merge_interaction, straight_
 from .branching import StopGate, ActionLifecycle, compare_states
 
 
+# 遮挡车闪避（evade）的横向过渡时长。余弦 S 型斜坡在两端的速度与加速度都为 0，
+# 峰值横向加速度为 pi^2 * dy / (2 * T^2)：dy=3.5 m、T=2.8 s 时约 2.20 m/s²，
+# 为 CARLA 悬架与 PID 超调留出约 30% 余量，确保落在 3.0 m/s² 包络内。
+EVADE_RAMP_DURATION_S = 2.8
+# 闪避转向限幅：抑制 PID 在斜坡起点/终点的瞬态尖峰。
+EVADE_STEER_LIMIT = 0.35
+
+
 def serialize_transform(t):
     return {"x": t.location.x, "y": t.location.y, "z": t.location.z,
             "yaw": t.rotation.yaw, "pitch": t.rotation.pitch, "roll": t.rotation.roll}
@@ -875,13 +883,22 @@ class SuiteRuntime:
                             online_merge = bool(periodic_session and replacement
                                                 and replacement.get("type") == "merge")
                             is_evade = bool(action and action.get("type") == "evade")
-                            offset = (float(action.get("offset_m", 3.5)) if is_evade
-                                      else (0.0 if action else lane_offsets[aid]))
+                            if is_evade:
+                                # 单帧把目标偏移从 0 阶跃到 3.5 m 会让 PID 在 7.3 m/s 下
+                                # 产生 3.19–10.14 m/s² 的横向尖峰（实测），全部超出 3.0 包络。
+                                # 改为余弦 S 型：两端横向速度与加速度均为 0，峰值可控。
+                                target_offset = float(action.get("offset_m", 3.5))
+                                t_evade0 = scheduler.started.get(event["id"], t) if event else t
+                                tau = min(1.0, max(0.0, (t - t_evade0) / EVADE_RAMP_DURATION_S))
+                                offset = 0.5 * target_offset * (1.0 - math.cos(math.pi * tau))
+                            else:
+                                offset = 0.0 if action else lane_offsets[aid]
                             # A merging car needs a smooth 10 m lookahead: aiming 1.5 m ahead
                             # from a 3.5 m lateral offset demands a ~67 deg heading, and even
                             # 9 m at 6 m/s can peak around 3.1 m/s^2. A 10 m lookahead keeps peak
                             # lateral acceleration inside the 3.0 m/s^2 physical envelope.
-                            lookahead = 10.0 if (is_evade or (action and action["type"] == "merge")) else 6.0
+                            lookahead = (14.0 if is_evade
+                                         else (10.0 if (action and action["type"] == "merge") else 6.0))
                             target = transform(straight_target_pose(case["route"], npc.get_location(), offset,
                                 lookahead=lookahead))
                             target_wp = SimpleNamespace(transform=target)
@@ -910,6 +927,9 @@ class SuiteRuntime:
                             elif blocker and state["speed_mps"] > limited_speed + 0.1:
                                 control.throttle = 0.0
                                 control.brake = max(control.brake, 0.85)
+                            if is_evade:
+                                control.steer = max(-EVADE_STEER_LIMIT,
+                                                    min(EVADE_STEER_LIMIT, control.steer))
                             npc.apply_control(control)
                             if blocker:
                                 guard_log.append({"time_s": t, "actor": aid, "blocker": blocker,

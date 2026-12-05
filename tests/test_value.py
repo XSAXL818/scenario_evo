@@ -436,6 +436,32 @@ class AdmissibleSolvabilityTests(unittest.TestCase):
         self.assertLess(projected["admissible_required_decel_mps2"],
                         scalar["admissible_required_decel_mps2"])
 
+    def test_adjacent_lane_does_not_inflate_the_admissible_gap(self):
+        # Previously g_adm was raised to v_adm*t_min before lane_ok was known, handing a
+        # same-lane following cushion to a counterfactual that never owed one.
+        # 7.5 m/s on a 17.88 m/s road: not speeding, opponent beside the ego.
+        adm = admissible_solvability(7.5, 3.0, opponent_speed_mps=0.0,
+                                     opponent_in_ego_lane=False)
+        self.assertEqual(adm["admissible_gap_m"], 3.0)
+        # Same call in-lane: the counterfactual is allowed to use the 1.0 s headway.
+        in_lane = admissible_solvability(7.5, 3.0, opponent_speed_mps=0.0,
+                                         opponent_in_ego_lane=True)
+        self.assertEqual(in_lane["admissible_gap_m"], 7.5)
+
+    def test_pure_speeding_triggers_self_induced_with_projected_closing(self):
+        # actual: closing 20 m/s, gap 25 m -> a_req = 400/(2*(25-4)) = 9.52 > 8 (unavoidable)
+        # admissible at v_adm=17.88: closing 20-2.12 = 17.88, g_adm=25
+        #   -> a_req = 319.7/(2*(25-3.58)) = 7.46 <= 8 (solvable)
+        # Before the speed-cut fix both branches produced a_req = 9.52, so this never fired.
+        adm = admissible_solvability(20.0, 25.0, opponent_speed_mps=0.0,
+                                     closing_override=20.0, opponent_in_ego_lane=True,
+                                     speed_limit_mps=17.8816)
+        self.assertTrue(adm["speeding"])
+        self.assertFalse(adm["tailgating"])
+        self.assertAlmostEqual(adm["admissible_closing_speed_mps"], 17.8816, places=3)
+        self.assertTrue(adm["admissible_solvable"])
+        self.assertTrue(adm["self_induced_unavoidable"])
+
     def test_road_speed_limit_overrides_the_hardcoded_admissible_limit(self):
         # Speeding must be judged against the road limit carried by the case, not a constant.
         # 7.8 m/s exceeds a 7.5 m/s limit by more than the 0.2 m/s tolerance,

@@ -1,0 +1,504 @@
+{
+  "schema": "scenario-search-2d-v1",
+  "criterion_version": "scenario-value-v2.0",
+  "family": "cutin_online",
+  "policy_behavior": "aggressive",
+  "policy_perception": "ground_truth",
+  "axis_x": "side_spawn_distance",
+  "axis_y": "side_speed",
+  "coarse_grid": [
+    3,
+    3
+  ],
+  "total_evaluations": 14,
+  "conclusive": true,
+  "collisions": 7,
+  "valuable_count": 7,
+  "verdicts": {
+    "valuable": 7,
+    "not_a_failure": 7
+  },
+  "defect_classes": {
+    "decision_limited": 7
+  },
+  "discovery_curve": [
+    {
+      "step": 1,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 1,
+      "cumulative_signatures": 1
+    },
+    {
+      "step": 2,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 2,
+      "cumulative_signatures": 2
+    },
+    {
+      "step": 3,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 3,
+      "cumulative_signatures": 2
+    },
+    {
+      "step": 4,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 5,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 6,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 7,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 8,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 9,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 4,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 10,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 5,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 11,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 5,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 12,
+      "axis_value": null,
+      "verdict": "not_a_failure",
+      "cumulative_valuable": 5,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 13,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 6,
+      "cumulative_signatures": 3
+    },
+    {
+      "step": 14,
+      "axis_value": null,
+      "verdict": "valuable",
+      "cumulative_valuable": 7,
+      "cumulative_signatures": 3
+    }
+  ],
+  "runs": [
+    {
+      "point": {
+        "side_spawn_distance": 10.0,
+        "side_speed": 4.5
+      },
+      "x": 10.0,
+      "y": 4.5,
+      "case_id": "gen_aggressive_side10_side4.5",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 2.372,
+      "closing_speed_mps": 3.388,
+      "required_decel_mps2": 3.389,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "25-50%",
+        "<5"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.078,
+        "danger_score": 0.9276
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 10.0,
+        "side_speed": 6.0
+      },
+      "x": 10.0,
+      "y": 6.0,
+      "case_id": "gen_aggressive_side10_side6",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 2.561,
+      "closing_speed_mps": 2.549,
+      "required_decel_mps2": 1.584,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<5"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.279,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 10.0,
+        "side_speed": 7.5
+      },
+      "x": 10.0,
+      "y": 7.5,
+      "case_id": "gen_aggressive_side10_side7.5",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 2.561,
+      "closing_speed_mps": 2.549,
+      "required_decel_mps2": 1.584,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<5"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.263,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 14.0,
+        "side_speed": 4.5
+      },
+      "x": 14.0,
+      "y": 4.5,
+      "case_id": "gen_aggressive_side14_side4.5",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 6.375,
+      "closing_speed_mps": 3.483,
+      "required_decel_mps2": 1.068,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<10"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.126,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 14.0,
+        "side_speed": 6.0
+      },
+      "x": 14.0,
+      "y": 6.0,
+      "case_id": "gen_aggressive_side14_side6",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 6.568,
+      "closing_speed_mps": 2.533,
+      "required_decel_mps2": 0.529,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.697,
+        "danger_score": 0.5893
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 14.0,
+        "side_speed": 7.5
+      },
+      "x": 14.0,
+      "y": 7.5,
+      "case_id": "gen_aggressive_side14_side7.5",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 6.568,
+      "closing_speed_mps": 2.533,
+      "required_decel_mps2": 0.529,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 4.047,
+        "danger_score": 0.1982
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 18.0,
+        "side_speed": 4.5
+      },
+      "x": 18.0,
+      "y": 4.5,
+      "case_id": "gen_aggressive_side18_side4.5",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 10.409,
+      "closing_speed_mps": 3.269,
+      "required_decel_mps2": 0.548,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.704,
+        "danger_score": 0.5868
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 18.0,
+        "side_speed": 6.0
+      },
+      "x": 18.0,
+      "y": 6.0,
+      "case_id": "gen_aggressive_side18_side6",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 10.558,
+      "closing_speed_mps": 2.658,
+      "required_decel_mps2": 0.352,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 5.526,
+        "danger_score": 0.1532
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 18.0,
+        "side_speed": 7.5
+      },
+      "x": 18.0,
+      "y": 7.5,
+      "case_id": "gen_aggressive_side18_side7.5",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 10.558,
+      "closing_speed_mps": 2.658,
+      "required_decel_mps2": 0.352,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 6.05,
+        "danger_score": 0.1418
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 12.0,
+        "side_speed": 6.0
+      },
+      "x": 12.0,
+      "y": 6.0,
+      "case_id": "gen_aggressive_side12_side6",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 4.56,
+      "closing_speed_mps": 2.541,
+      "required_decel_mps2": 0.797,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<5"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.534,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 12.0,
+        "side_speed": 6.75
+      },
+      "x": 12.0,
+      "y": 6.75,
+      "case_id": "gen_aggressive_side12_side6.75",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 4.56,
+      "closing_speed_mps": 2.541,
+      "required_decel_mps2": 0.797,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 0.036,
+        "danger_score": 0.9654
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 12.0,
+        "side_speed": 7.5
+      },
+      "x": 12.0,
+      "y": 7.5,
+      "case_id": "gen_aggressive_side12_side7.5",
+      "ok": true,
+      "collision": false,
+      "verdict": "not_a_failure",
+      "gap_m": 4.56,
+      "closing_speed_mps": 2.541,
+      "required_decel_mps2": 0.797,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": null,
+      "signature": null,
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": 1.654,
+        "danger_score": 0.3768
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 16.0,
+        "side_speed": 4.5
+      },
+      "x": 16.0,
+      "y": 4.5,
+      "case_id": "gen_aggressive_side16_side4.5",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 8.393,
+      "closing_speed_mps": 3.405,
+      "required_decel_mps2": 0.752,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<10"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.339,
+        "danger_score": 2.0
+      }
+    },
+    {
+      "point": {
+        "side_spawn_distance": 14.0,
+        "side_speed": 5.25
+      },
+      "x": 14.0,
+      "y": 5.25,
+      "case_id": "gen_aggressive_side14_side5.25",
+      "ok": true,
+      "collision": true,
+      "verdict": "valuable",
+      "gap_m": 6.547,
+      "closing_speed_mps": 2.785,
+      "required_decel_mps2": 0.647,
+      "solved_by": null,
+      "self_induced_unavoidable": false,
+      "defect_class": "decision_limited",
+      "signature": [
+        "cutin_online",
+        "tesla",
+        "decision_limited",
+        "0-25%",
+        "<10"
+      ],
+      "guidance": {
+        "guidance_only": true,
+        "min_clearance_m": -0.476,
+        "danger_score": 2.0
+      }
+    }
+  ]
+}

@@ -31,7 +31,14 @@ DEFECT_CLASSES = ("decision_limited", "actuation_limited", "self_induced_unavoid
 
 # 演示与回归副本目录：内容与正式搜索结果重复，且部分副本缺 recipe.family 与 content_hash。
 # 混入会同时造成两件事：(a) valuable 重复计数；(b) family=null 的伪签名虚增熵与 Chao1。
-EXCLUDED_DATASET_DIRS = ("rendered_demos", "gt_check", "regression_gt", "videos")
+EXCLUDED_DATASET_DIRS = ("rendered_demos", "gt_check", "regression_gt", "videos",
+                         "knowledge_base")
+
+# 正式实验数据集前缀：只有这些目录的结果进入论文统计。
+# 历史探索目录（branch_*、periodic_*、cutin_map/probe/brake、repeat_* 等）的事件语义与
+# 有效性判据随批次漂移（实测 178/619 次运行的 valid=False），混入会让分母口径不一致。
+# 传 formal_only=False 可扫描全量，用于对照。
+FORMAL_DATASET_PREFIXES = ("bench_cutin", "generated_", "search_", "bisect_cutout")
 
 
 def bucket(value, edges):
@@ -138,7 +145,8 @@ def _chao1_richness(counts):
     return round(est, 2)
 
 
-def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose=True):
+def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose=True,
+                     formal_only=True):
     """Scan `scan_root` (defaults to outputs/) and write both defect and coverage reports."""
     base = Path(scan_root) if scan_root else (ROOT / "outputs")
     if not base.is_absolute():
@@ -155,6 +163,14 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
     excluded_parts = set(EXCLUDED_DATASET_DIRS)
     candidates = {item for item in candidates
                   if not (excluded_parts & set(Path(item).parts))}
+
+    def dataset_name(item):
+        parts = Path(item).parts
+        return parts[parts.index("outputs") + 1] if "outputs" in parts and len(parts) > parts.index("outputs") + 1 else ""
+
+    if formal_only:
+        candidates = {item for item in candidates
+                      if dataset_name(item).startswith(FORMAL_DATASET_PREFIXES)}
     ordered = sorted(candidates, key=lambda item: (-_has_ground_truth(item), item))
 
     cards, records, records_unattributed, seen_cases = [], [], [], set()
@@ -172,6 +188,12 @@ def generate_reports(scan_root=None, defect_out=None, coverage_out=None, verbose
         case = _resolve_case(path, data)
         value = evaluate_result(data, case)
         verdict = value.get("verdict") or "unknown"
+        # 运行器自己判定「没有按设计执行完」的案例不是有效测试：
+        # 例如 cut_in 的切入车根本没进入自车车道，此时的碰撞与切入机制无关。
+        # 把这类运行计入 valuable 会把"场景没跑成"当成"被测算法有缺陷"。
+        if data.get("valid") is False:
+            verdict_counts["invalid_run_not_executed"] += 1
+            continue
         verdict_counts[verdict] += 1
         if verdict != "valuable":
             continue

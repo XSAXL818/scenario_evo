@@ -1,0 +1,58 @@
+{
+  "schema": "reproducibility-check-v1",
+  "case": "outputs/generated_normal/cases/gen_normal_t9.json",
+  "archived_outcome": {
+    "collision": true,
+    "min_clearance_m": 0.193,
+    "npc_lateral_final_m": 2.281,
+    "note": "归档结果由旧版运行器产生（validity 含 no_test_pressure 字段）"
+  },
+  "repeats": [
+    {
+      "run": "run_01",
+      "valid": false,
+      "collision": false,
+      "target_event_executed": false,
+      "min_clearance_m": 0.6273101606938756,
+      "npc_lateral_final_m": 1.879596397812071,
+      "frames": 241
+    },
+    {
+      "run": "run_02",
+      "valid": false,
+      "collision": false,
+      "target_event_executed": false,
+      "min_clearance_m": 0.43698597921680227,
+      "npc_lateral_final_m": 1.6894743992945922,
+      "frames": 241
+    },
+    {
+      "run": "run_03",
+      "valid": false,
+      "collision": false,
+      "target_event_executed": false,
+      "min_clearance_m": 0.6262466330090639,
+      "npc_lateral_final_m": 1.8747407297234355,
+      "frames": 241
+    },
+    {
+      "run": "run_04",
+      "valid": false,
+      "collision": false,
+      "target_event_executed": false,
+      "min_clearance_m": 0.5841799333384263,
+      "npc_lateral_final_m": 1.8555348297641272,
+      "frames": 241
+    },
+    {
+      "run": "run_05",
+      "valid": false,
+      "collision": false,
+      "target_event_executed": false,
+      "min_clearance_m": 0.46564143884162856,
+      "npc_lateral_final_m": 1.6987548075027035,
+      "frames": 241
+    }
+  ],
+  "finding": "同一 case、同一配方与出生点：归档 1 次碰撞（净距 0.193 m），复跑 5/5 无碰撞（净距 0.44–0.63 m），NPC 横移终值 2.281 vs 1.88–1.88 m。判为运行间非确定性，临界点附近结果会翻转。"
+}

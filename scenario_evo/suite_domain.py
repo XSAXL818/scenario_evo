@@ -75,7 +75,7 @@ MULTI_FAMILIES = {
     # close to the obstacle, suddenly exposing the stationary hazard to the following ego.
     "cutout_reveal": {
         "obstacle_distance": (34, 52), "occluder_distance": (8, 24),
-        "evade_trigger_gap": (6, 20), "occluder_speed": (5, 9),
+        "evade_trigger_gap": (12, 40), "occluder_speed": (5, 9),
     },
 }
 ALL_FAMILIES = {**FAMILIES, **MULTI_FAMILIES}

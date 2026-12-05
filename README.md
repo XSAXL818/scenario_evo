@@ -12,19 +12,19 @@
 
 | 指标 | 数值 |
 |---|---|
-| 判据版本 | `scenario-value-v2.0`（ROUND_02 修订） |
-| 已仿真运行 | 593 次（剔除演示副本） |
-| 去重后有价值场景 | **60** 个（`decision_limited` 60 / `actuation_limited` 0 / `self_induced_unavoidable` 0） |
+| 判据版本 | `scenario-value-v2.0`（ROUND_03 修订） |
+| 扫描运行数（正式目录） | 231 |
+| 去重后有价值场景 | **48**（全部 `decision_limited`） |
 | 覆盖场景族 | **5 / 10**（`cut_in`、`pedestrian_cross`、`brake_then_merge`、`cutin_online`、`queue_occupy`） |
 | 机制槽位 | 5 / 30 |
-| 互异缺陷签名 | 13（备选分箱 15） |
-| 多样性 | Shannon 熵 2.282 nats，Chao1 丰富度 15.25 |
-| 判据常数敏感性 | `decel` ±50% 内 valuable 恒为 60（不漂移） |
-| 单元测试 | 255 项通过 |
+| 互异缺陷签名 | 11（备选分箱 14） |
+| 多样性 | Shannon 熵 2.1172 nats，Chao1 丰富度 13.25 |
+| 判据常数敏感性 | `decel` ±50% 内 valuable 不漂移 |
+| 单元测试 | 257 项通过 |
 
-> ROUND_02 修正了四处判据口径缺陷（邻道误判、接近速度口径、硬编码限速、报表污染），
-> 详见 [STATUS.md](STATUS.md) §0。修正后 `self_induced_unavoidable` 归零——
-> 原来 7 例均是把"邻道并排"当成"跟车过近"的伪归因。
+> 三轮修正使有价值的数字从 68 收紧到 48，每一次下降都对应一个被消除的假阳性或口径污染。
+> 详见 [STATUS.md](STATUS.md) §0。**注意：仿真存在运行间非确定性（§3.2），
+> 边界精度宣称已撤回，改报稳定区间与翻转率。**
 
 > 完整快照与待办见 [STATUS.md](STATUS.md)。每轮与外部评审的往返记录见 [docs/rounds/](docs/rounds/)。
 
