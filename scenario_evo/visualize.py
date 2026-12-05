@@ -348,6 +348,173 @@ def plot_2d_phase_diagram(phase_json_path, out_path=None):
     return out_path
 
 
+def _fisher_two_sided(a, b, c, d):
+    """Two-sided Fisher exact test for a 2x2 table [[a,b],[c,d]]."""
+    from math import comb
+    n = a + b + c + d
+    row1, col1 = a + b, a + c
+    def prob(x):
+        return comb(row1, x) * comb(n - row1, col1 - x) / comb(n, col1)
+    observed = prob(a)
+    total = 0.0
+    lo = max(0, col1 - (n - row1))
+    hi = min(row1, col1)
+    for x in range(lo, hi + 1):
+        pr = prob(x)
+        if pr <= observed + 1e-12:
+            total += pr
+    return round(min(1.0, total), 6)
+
+
+def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None):
+    """论文主图：三档 2D 相图 + 两个互补格点的 N=5 统计 + Fisher 检验。
+
+    phase_jsons:  {"cautious"|"normal"|"aggressive": path}  三档 2D 搜索结果
+    corner_jsons: [{"label":.., "path":..}, ...]            N=5 重复实验
+    """
+    import json as _json
+    from pathlib import Path as _Path
+
+    profiles = ("cautious", "normal", "aggressive")
+    colors = {"cautious": "#2ca02c", "normal": "#1f77b4", "aggressive": "#d62728"}
+
+    fig = plt.figure(figsize=(17, 9.2))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1, 1, 1, 1.45],
+                          height_ratios=[1.15, 1.0], hspace=0.34, wspace=0.30)
+
+    # --- 上排：三档 2D 相图 ---
+    for col, prof in enumerate(profiles):
+        ax = fig.add_subplot(gs[0, col])
+        path = phase_jsons.get(prof)
+        if not path or not _Path(path).is_file():
+            ax.set_axis_off(); ax.set_title(f"{prof}: 缺失", fontsize=10); continue
+        d = _json.loads(_Path(path).read_text(encoding="utf-8"))
+        runs = [r for r in d.get("runs", []) if r.get("ok")]
+        for verdict, colour, marker, label in (
+                ("not_a_failure", "#2ca02c", "o", "安全"),
+                ("valuable", "#d62728", "s", "有价值缺陷"),
+                ("invalid_unphysical", "#bcbd22", "v", "物理非法")):
+            pts = [r for r in runs if r.get("verdict") == verdict]
+            if pts:
+                ax.scatter([r["x"] for r in pts], [r["y"] for r in pts], c=colour,
+                           marker=marker, s=95, edgecolors="black", linewidths=0.6,
+                           label=label, zorder=3)
+        other = [r for r in runs if r.get("verdict") not in
+                 ("not_a_failure", "valuable", "invalid_unphysical")]
+        if other:
+            ax.scatter([r["x"] for r in other], [r["y"] for r in other], c="#7f7f7f",
+                       marker="P", s=70, label="其他", zorder=2)
+        # 标出两个主图格点
+        for cx, cy, name in ((10.0, 7.5, "A"), (16.0, 4.5, "B")):
+            ax.scatter([cx], [cy], s=290, facecolors="none", edgecolors="black",
+                       linewidths=1.8, zorder=4)
+            ax.annotate(name, (cx, cy), textcoords="offset points", xytext=(9, 9),
+                        fontsize=11, fontweight="bold")
+        n_val = sum(1 for r in runs if r.get("verdict") == "valuable")
+        ax.set_title(f"{prof} —— valuable {n_val}/{len(runs)}", fontsize=10.5,
+                     fontweight="bold", color=colors[prof])
+        ax.set_xlabel("侧车初始纵向距离 (m)", fontsize=9)
+        ax.set_ylabel("侧车速度 (m/s)", fontsize=9)
+        ax.tick_params(labelsize=8.5)
+        ax.grid(alpha=0.25)
+        if col == 0:
+            ax.legend(fontsize=7.5, frameon=True, loc="upper right")
+
+    # --- 右下：最小净距均值±标准差 ---
+    ax_clr = fig.add_subplot(gs[1, 0:3])
+    corners = [(c["label"], _json.loads(_Path(c["path"]).read_text(encoding="utf-8")))
+               for c in corner_jsons if _Path(c["path"]).is_file()]
+    xs = []
+    for ci, (label, data) in enumerate(corners):
+        for pi, prof in enumerate(profiles):
+            rows = data["results"].get(prof) or []
+            clrs = [r["min_clr"] for r in rows if r.get("min_clr") is not None]
+            if not clrs:
+                continue
+            mean = sum(clrs) / len(clrs)
+            sd = (sum((v - mean) ** 2 for v in clrs) / max(1, len(clrs) - 1)) ** 0.5
+            x = ci * 4 + pi
+            xs.append(x)
+            ax_clr.errorbar(x, mean, yerr=sd, fmt="o", markersize=9,
+                            color=colors[prof], capsize=5, linewidth=1.6,
+                            markeredgecolor="black", markeredgewidth=0.6)
+            ax_clr.scatter([x] * len(clrs), clrs, s=26, color=colors[prof], alpha=0.45,
+                           zorder=1)
+    ax_clr.axhline(0.0, color="black", linewidth=1.1)
+    ax_clr.set_xticks(xs)
+    labels = ["%s\n%s" % (corners[x // 4][0], profiles[x % 4]) for x in xs]
+    ax_clr.set_xticklabels(labels, fontsize=7.8)
+    ax_clr.set_ylabel("最小净距 (m)", fontsize=9)
+    ax_clr.set_title("两个互补格点的最小净距（N=5，点=单次，误差棒=均值±标准差）",
+                     fontsize=10.5, fontweight="bold")
+    ax_clr.grid(alpha=0.25, axis="y")
+    ax_clr.tick_params(labelsize=8.5)
+
+    # --- 右上：碰撞率与 Fisher 检验 ---
+    ax_rate = fig.add_subplot(gs[0, 3])
+    width = 0.26
+    for ci, (label, data) in enumerate(corners):
+        for pi, prof in enumerate(profiles):
+            rows = data["results"].get(prof) or []
+            n = len(rows)
+            k = sum(1 for r in rows if r.get("collision"))
+            ax_rate.bar(ci + (pi - 1) * width, k / max(1, n), width * 0.92,
+                        color=colors[prof], edgecolor="black", linewidth=0.6)
+            ax_rate.text(ci + (pi - 1) * width, k / max(1, n) + 0.035, f"{k}/{n}",
+                         ha="center", fontsize=8.5, fontweight="bold")
+    ax_rate.set_ylim(0, 1.32)
+    ax_rate.set_xticks(range(len(corners)))
+    ax_rate.set_xticklabels([c[0] for c in corners], fontsize=8.5)
+    ax_rate.set_ylabel("碰撞率 p_fail", fontsize=9)
+    ax_rate.set_title("碰撞率与 Fisher 精确检验", fontsize=10.5, fontweight="bold")
+    ax_rate.grid(alpha=0.25, axis="y")
+    ax_rate.tick_params(labelsize=8.5)
+
+    lines = []
+    for label, data in corners:
+        rows_c = data["results"].get("cautious") or []
+        rows_a = data["results"].get("aggressive") or []
+        kc = sum(1 for r in rows_c if r.get("collision"))
+        ka = sum(1 for r in rows_a if r.get("collision"))
+        nc, na = len(rows_c), len(rows_a)
+        pval = _fisher_two_sided(kc, nc - kc, ka, na - ka)
+        lines.append(f"{label}: cautious {kc}/{nc} vs aggressive {ka}/{na}, p={pval:.4f}")
+    ax_rate.text(0.02, 0.97, "\n".join(lines), transform=ax_rate.transAxes,
+                 fontsize=7.6, va="top", ha="left",
+                 bbox=dict(boxstyle="round,pad=0.4", facecolor="#fffdf5",
+                           edgecolor="#ccaa44", alpha=0.95))
+
+    fig.suptitle("跨 ADS 策略的安全边界偏移：三档 2D 相图 + 两个互补判别格点的 N=5 统计",
+                 fontsize=13, fontweight="bold", y=0.985)
+    if out_path is None:
+        out_path = ROOT / "outputs" / "figures" / "main_figure_profiles.png"
+    out_path = _Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=170, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
+def run_profile_figure(args):
+    """CLI: 生成论文主图（三档相图 + 互补格点统计）。"""
+    import json as _json
+    from pathlib import Path as _Path
+    out = _Path(getattr(args, "out", None) or (ROOT / "outputs" / "figures" / "main_figure_profiles.png"))
+    phase_jsons = {
+        "normal": ROOT / "results/search_2d/cutin_online_phase.json",
+        "cautious": ROOT / "results/search_2d/cutin_online_cautious_phase.json",
+        "aggressive": ROOT / "results/search_2d/cutin_online_aggressive_phase.json",
+    }
+    corner_jsons = [
+        {"label": "A (10.0, 7.5)", "path": ROOT / "results/reproducibility/corner_probe_10_7.5.json"},
+        {"label": "B (16.0, 4.5)", "path": ROOT / "results/reproducibility/corner_probe_16_4.5.json"},
+    ]
+    path = plot_profile_discrimination({k: str(v) for k, v in phase_jsons.items()},
+                                       corner_jsons, out_path=out)
+    print(_json.dumps({"figure": str(path)}, ensure_ascii=False, indent=2))
+    return path
+
+
 def run_visualize(args):
     out_dir = Path(args.out or (ROOT / "outputs" / "figures"))
     out_dir.mkdir(parents=True, exist_ok=True)

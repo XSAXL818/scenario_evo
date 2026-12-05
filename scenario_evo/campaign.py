@@ -461,6 +461,9 @@ def main(argv=None):
                             help="缺陷卡片输出 JSON 路径")
     report_cmd.add_argument("--coverage-out", type=Path, default=None,
                             help="覆盖度报告输出 JSON 路径")
+    pf_cmd = sub.add_parser("profile-figure",
+                            help="生成论文主图：三档 2D 相图 + 两个互补格点的 N=5 统计（不连接 CARLA）")
+    pf_cmd.add_argument("--out", type=Path, default=None, help="PNG 输出路径")
     ro_cmd = sub.add_parser("rollout-check",
                             help="离线轨迹反事实回放，交叉验证单帧闭式判据（不连接 CARLA）")
     ro_cmd.add_argument("--scan-root", type=Path, default=None, help="扫描根目录（默认 outputs/）")
@@ -539,6 +542,9 @@ def main(argv=None):
         elif args.command == "visualize":
             from .visualize import run_visualize
             run_visualize(args)
+        elif args.command == "profile-figure":
+            from .visualize import run_profile_figure
+            run_profile_figure(args)
         elif args.command == "rollout-check":
             from .rollout import run_rollout_check
             run_rollout_check(args)

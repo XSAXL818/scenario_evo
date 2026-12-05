@@ -810,6 +810,11 @@ def run_search(args):
                           policy_perception=perception,
                           warmup_s=args.warmup, target_speed_mps=args.target_speed,
                           axis=axis, out_dir=out_dir, runtime=runtime)
+    if family == "cut_in" and axis == "trigger_at_s" and args.hi > 5.0:
+        from .suite_runtime import CUT_IN_VALID_TRIGGER_MAX_S
+        print(f"警告：cut_in 的有效搜索上界是 {CUT_IN_VALID_TRIGGER_MAX_S} s"
+              f"（NPC 实际仅 3.5 m/s，晚触发时事件无法完成），"
+              f"本次 --hi={args.hi} 会产出大量 valid=False 的运行", flush=True)
     axis_y = getattr(args, "axis_y", None)
     if axis_y:
         lo_y = float(getattr(args, "lo_y", 0.0))

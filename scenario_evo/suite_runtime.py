@@ -19,6 +19,13 @@ from .branching import StopGate, ActionLifecycle, compare_states
 # 遮挡车闪避（evade）的横向过渡时长。余弦 S 型斜坡在两端的速度与加速度都为 0，
 # 峰值横向加速度为 pi^2 * dy / (2 * T^2)：dy=3.5 m、T=2.8 s 时约 2.20 m/s²，
 # 为 CARLA 悬架与 PID 超调留出约 30% 余量，确保落在 3.0 m/s² 包络内。
+# cut_in 族的有效搜索上界（秒）。
+# 该族沿用 v1 遗留的速度单位语义：recipe 里的 npc_speed 被**直接**送进以 km/h 为单位的
+# PID 控制器，因此 npc_speed = 12.6 的实际含义是 12.6 km/h = 3.5 m/s，
+# 而主车巡航约 7.2 m/s。NPC 只有主车一半速度，触发偏晚时主车已甩开 20+ m，
+# 事件无法完成（实测 trigger_at_s >= 6.0 时 valid=False）。故有效区间收口到 5.0 s。
+CUT_IN_VALID_TRIGGER_MAX_S = 5.0
+
 EVADE_RAMP_DURATION_S = 2.8
 # 闪避转向限幅：抑制 PID 在斜坡起点/终点的瞬态尖峰。
 EVADE_STEER_LIMIT = 0.35
@@ -997,6 +1004,10 @@ class SuiteRuntime:
                         next_points = target_wp.next(4.0)
                         if next_points:
                             target_wp = next_points[0]
+                    # 单位说明：params["npc_speed"] 沿 v1 遗留语义直接作为 PID 的目标速度
+                    # 传入（控制器按 km/h 解释），故 12.6 表示 12.6 km/h = 3.5 m/s，
+                    # 不是 12.6 m/s。v2 多车路径已经改成 limited_speed * 3.6，此处保持
+                    # v1 语义以便历史案例可重放（改变它会改变全部既有 cut_in 样本）。
                     lane_change_speed = min(params["npc_speed"], 7.0) if cut_in_entered_lane else params["npc_speed"]
                     if warmup_s and t < warmup_s:
                         # Convoy warm-up: the lead tracks the ego's speed so the gap is kept and

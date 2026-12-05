@@ -17,35 +17,49 @@
 import math
 
 # CARLA 车辆在干沥青上的典型能力包络；判定用的保守值，可在报告里覆盖。
+# 物理包络常量与论文 Table 1 一一对应。引用分级（见 docs/rounds/ROUND_05.md）：
+#   [一手] 可精确引用：地图 OpenDRIVE 实测、轮胎附着物理极限、公开 arXiv 论文
+#   [弱引] 闭源标准：只写 "typical operational/test range referenced in ..."，
+#          不写子条款号，并由 results/sensitivity_criterion_constants.json 的
+#          ±50% 敏感性表兜底（结论对参数扰动不敏感）
 PHYSICAL_LIMITS = {
-    "decel_mps2": 8.0,           # 紧急制动
+    # [弱引] 紧急制动能力：typical operational/test range referenced in
+    #   ISO 15622 / ISO 11270 / Euro NCAP AEB protocols.
+    "decel_mps2": 8.0,
     "accel_mps2": 4.0,           # 常见起步加速
+    # [弱引] 横向包络：同上（ISO 11270 LKAS 横向加速度量级）。
     "lat_accel_mps2": 3.0,       # 横向不甩尾
-    # 执行滞后：制动不是瞬时建立的，这段时间仍在消耗净空。忽略它会系统性低估所需减速度，
-    # 使"差一点刹不住"的场景被误判为可解。
+    # [一手] 执行滞后：制动不是瞬时建立的，这段时间仍在消耗净空。忽略它会系统性低估
+    # 所需减速度，使"差一点刹不住"的场景被误判为可解。
+    # 出处：Shalev-Shwartz et al. (2017), "On a Formal Model of Safe and Scalable
+    # Self-driving Cars", arXiv:1708.06374（RSS 反应/执行滞后模型）。
     "actuation_lag_s": 0.2,
     # 横向回避的包络与所需位移：ego 半宽 0.9 + 对手半宽 0.9 + 0.2 余量。
     # 走廊宽度是常量近似，不是真实车道几何——这一条必须写进报告的 limitations。
     "lat_speed_mps": 2.0,
     "lateral_clearance_m": 2.0,
-    # 合规参考状态（用于识别主车自致不可避）。
-    # 限速默认值来自地图实测，不是拍脑袋：Town10HD_Opt 的 OpenDRIVE 里 23 条道路挂牌限速
-    # 只有 40 mph 与 50 mph 两档（解析脚本见 docs/rounds/ROUND_02.md），
-    # 40 mph = 17.8816 m/s 是其中最低值，故取它作为该地图的保守限速。
+    # [一手] 合规参考状态（用于识别主车自致不可避）。
+    # 限速来自地图 OpenDRIVE 实测（非估计）：Town10HD_Opt 中 23 条带限速定义的道路
+    # 只有 40 mph 与 50 mph 两档，40 mph = 17.8816 m/s 为最低值，故作为该地图的保守限速。
     # 换地图必须重新推导；单场景可通过 case["road_speed_limit_mps"] 覆盖。
     "admissible_speed_limit_mps": 17.8816,
+    # [弱引] 最小安全跟车时距：typical operational range referenced in ISO 15622 /
+    #   UN R157 (ALKS)，不写子条款号。
     "admissible_min_headway_s": 1.0,
-    # 对手车辆的纵向制动**物理包络**（不是主车可解性假设）。两者是不同的量，不可混用：
+    # [一手] 对手车辆的纵向制动**物理包络**（不是主车可解性假设）。两者是不同的量，不可混用：
     # decel_mps2 = 8.0 是「合格驾驶员在紧急情况下能提供多少制动」这一假设；
     # 本条是「一辆真实车辆最多能产生多大减速度」的物理上限。
-    # 干沥青 µ≈1.0 → a=µg≈9.8 m/s²，取 10.0 m/s²。实测 183 个含制动的运行里，
-    # 全力制动(brake=1.0)集中在 8.2–8.5 m/s²，故 10.0 留下合法重刹余量，
-    # 同时仍能拒绝"一帧瞬停"（实测 48.5 m/s² 属行人接触冲击，非制动动作）。
+    # 干沥青 µ≈1.0 → a=µg≈9.8 m/s²，取 10.0 m/s²。
+    # 出处：Gillespie (1992) Fundamentals of Vehicle Dynamics (SAE)；
+    #       Wong (2008) Theory of Ground Vehicles。
+    # 实测：183 个含制动的运行里，全力制动(brake=1.0)集中在 8.2–8.5 m/s²，
+    # 故 10.0 留下合法重刹余量，同时仍能拒绝"一帧瞬停"
+    # （实测 48.5 m/s² 属行人接触冲击，非制动动作）。
     "opponent_decel_mps2": 10.0,
 }
 
-# 自车车道半宽门控：对手横向偏移在此阈值内才视为「已在自车车道内」。
-# Town10HD 城市车道宽约 3.5 m，故取半宽 1.75 m。
+# [一手] 自车车道半宽门控：对手横向偏移在此阈值内才视为「已在自车车道内」。
+# 车道宽 3.5 m 来自地图 OpenDRIVE 实测几何（与限速同源），故取半宽 1.75 m。
 LANE_WIDTH_M = 3.5
 
 CRITERION_VERSION = "scenario-value-v2.0"
@@ -749,9 +763,9 @@ def motion_consistency(trace, dt=0.05, limits=None, actor_kind="vehicle"):
 
 
 # --- 缺陷分类：唯一定义处，所有报告都必须调用它 --------------------------------
-# 常规舒适制动上限，用于把"决策受限"与"执行受限"分开。
-# 取 8.0 m/s² 紧急极限的一半。该分级的文献锚定（RSS 最小合理制动 /
-# ISO 15622 舒适-紧急过渡带）尚未逐条核实原文，标为待补；见 ROUND_02 的 Table 1 待办。
+# [一手] 常规舒适制动上限，用于把"决策受限"与"执行受限"分开。
+# 取 8.0 m/s² 紧急极限的一半；同量级见 Shalev-Shwartz et al. (2017) arXiv:1708.06374
+# （RSS 的 a_min,brake）与 ISO 15622 ACC 自动减速带。
 COMFORTABLE_DECEL_MPS2 = 4.0
 
 

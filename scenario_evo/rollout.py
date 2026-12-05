@@ -19,6 +19,10 @@ from .value import PHYSICAL_LIMITS, _select_multi_onset_and_actor
 
 SCHEMA = "rollout-solvability-v1"
 
+# 术语约定（论文与代码保持一致）：本模块是 **1D longitudinal counterfactual braking
+# rollout**，只沿路线纵向重放主车制动轨迹并复用记录到的净距序列；
+# 它不是完整的 2D 包围盒回放，任何表述都不得夸大。
+
 
 def _ego_travel(v0, t, lag_s, decel_mps2):
     """Distance the ego travels when it brakes after `lag_s` at `decel_mps2`."""
@@ -28,16 +32,32 @@ def _ego_travel(v0, t, lag_s, decel_mps2):
     return v0 * lag_s + v0 * tb - 0.5 * decel_mps2 * tb * tb
 
 
-def rollout_min_clearance(trace, onset_index, ego_speed, lag_s, decel_mps2):
+def _hazard_gap(row, hazard):
+    """Per-frame clearance to the hazard actor, falling back to the global minimum.
+
+    `clearance_proxy_m` on a row is `min()` over all background actors. In multi-actor
+    families (brake_then_merge, queue_occupy) that can belong to an actor that never
+    makes contact, which would contaminate the counterfactual clearance series.
+    """
+    if hazard:
+        actor = (row.get("actors") or {}).get(hazard) or {}
+        gap = actor.get("clearance_proxy_m")
+        if isinstance(gap, (int, float)):
+            return gap
+    return row.get("clearance_proxy_m")
+
+
+def rollout_min_clearance(trace, onset_index, ego_speed, lag_s, decel_mps2, hazard=None):
     """Minimum counterfactual clearance (m) over the recorded horizon.
 
-    Keeps the recorded clearance series and adds the distance the ego would have saved
-    by braking from the onset instant instead of driving its actual profile.
+    A 1D longitudinal counterfactual: keep the recorded clearance series and add the
+    distance the ego would have saved by braking from the onset instant instead of
+    driving its actual profile. It is not a full 2D bounding-box replay.
     """
     t0 = float(trace[onset_index].get("time_s") or 0.0)
     best = None
     for row in trace[onset_index:]:
-        gap = row.get("clearance_proxy_m")
+        gap = _hazard_gap(row, hazard)
         if not isinstance(gap, (int, float)):
             continue
         t = float(row.get("time_s") or 0.0) - t0
@@ -61,7 +81,7 @@ def evaluate_rollout(result, case=None, limits=None):
     if onset_index is None or len(trace) <= onset_index + 1:
         return {"schema": SCHEMA, "available": False, "why": "无可用危险起始帧"}
     ego_speed = float(trace[onset_index].get("ego_speed_mps") or 0.0)
-    min_clr = rollout_min_clearance(trace, onset_index, ego_speed, lag_s, decel)
+    min_clr = rollout_min_clearance(trace, onset_index, ego_speed, lag_s, decel, hazard=hazard)
     if min_clr is None:
         return {"schema": SCHEMA, "available": False, "why": "trace 缺 clearance_proxy_m"}
     return {
