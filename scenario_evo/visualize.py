@@ -366,65 +366,157 @@ def _fisher_two_sided(a, b, c, d):
     return round(min(1.0, total), 6)
 
 
-def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None):
-    """论文主图：三档 2D 相图 + 两个互补格点的 N=5 统计 + Fisher 检验。
+_FIG_TEXT = {
+    "zh": {
+        "safe": "安全", "valuable": "有价值缺陷", "unphysical": "物理非法", "other": "其他",
+        "level1": "低/中/高巡航档", "xlabel": "侧车初始纵向距离 (m)",
+        "ylabel": "侧车速度 (m/s)", "sub": "valuable {k}/{n}",
+        "suptitle": "跨 ADS 策略的安全边界偏移：三档 2D 相图 + 两个互补判别格点的 N=5 统计",
+        "rate_title": "碰撞率与 Fisher 精确检验（相邻单调对比）",
+        "rate_ylabel": "碰撞率 p_fail", "rate_xlabel": "判别格点",
+        "profiles_legend": "主车策略档位",
+        "clr_title": "最小净距（N=5；点=单次，误差棒=均值±标准差）",
+        "clr_ylabel": "最小净距 (m)", "collision_zone": "碰撞区 (净距 < 0)",
+        "corner_col": "{lab}\n{prof}",
+    },
+    "en": {
+        "safe": "Safe", "valuable": "Valuable defect", "unphysical": "Kinematic violation",
+        "other": "Other",
+        "level1": "ADS behaviour profile", "xlabel": "Side vehicle initial longitudinal gap (m)",
+        "ylabel": "Side vehicle speed (m/s)", "sub": "valuable {k}/{n}",
+        "suptitle": ("Safety-boundary shift across ADS behaviour profiles: three 2D phase "
+                     "maps and N=5 statistics at two complementary corner points"),
+        "rate_title": "Collision rate and Fisher exact tests (adjacent monotone pairs)",
+        "rate_ylabel": "Collision rate p_fail", "rate_xlabel": "Corner point",
+        "profiles_legend": "ADS behaviour profile",
+        "clr_title": ("Minimum clearance (N=5; dots = single runs, bars = mean ± sd)"),
+        "clr_ylabel": "Minimum clearance (m)", "collision_zone": "Collision zone (clearance < 0)",
+        "corner_col": "{lab}\n{prof}",
+    },
+}
 
-    phase_jsons:  {"cautious"|"normal"|"aggressive": path}  三档 2D 搜索结果
-    corner_jsons: [{"label":.., "path":..}, ...]            N=5 重复实验
+
+def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None, lang="zh"):
+    """论文主图：上排三档 2D 相图（3 等宽），下排碰撞率与最小净距（2 等宽）。
+
+    phase_jsons:  {"cautious"|"normal"|"aggressive": path}
+    corner_jsons: [{"label":.., "path":..}, ...]
+    lang:         "zh" 或 "en"（英文投稿图）
     """
     import json as _json
     from pathlib import Path as _Path
 
+    t = _FIG_TEXT.get(lang) or _FIG_TEXT["zh"]
     profiles = ("cautious", "normal", "aggressive")
     colors = {"cautious": "#2ca02c", "normal": "#1f77b4", "aggressive": "#d62728"}
 
-    fig = plt.figure(figsize=(17, 9.2))
-    gs = fig.add_gridspec(2, 4, width_ratios=[1, 1, 1, 1.45],
-                          height_ratios=[1.15, 1.0], hspace=0.34, wspace=0.30)
+    # 严格对齐的双行满铺：6 列网格，上排 3 张各占 2 列，下排 2 张各占 3 列。
+    fig = plt.figure(figsize=(17.5, 10.2))
+    gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 0.86], hspace=0.42, wspace=0.52)
 
-    # --- 上排：三档 2D 相图 ---
+    # ---------- 上排：三档 2D 相图 ----------
     for col, prof in enumerate(profiles):
-        ax = fig.add_subplot(gs[0, col])
+        ax = fig.add_subplot(gs[0, col * 2: col * 2 + 2])
         path = phase_jsons.get(prof)
         if not path or not _Path(path).is_file():
-            ax.set_axis_off(); ax.set_title(f"{prof}: 缺失", fontsize=10); continue
+            ax.set_axis_off(); ax.set_title(prof + ": missing", fontsize=10); continue
         d = _json.loads(_Path(path).read_text(encoding="utf-8"))
         runs = [r for r in d.get("runs", []) if r.get("ok")]
         for verdict, colour, marker, label in (
-                ("not_a_failure", "#2ca02c", "o", "安全"),
-                ("valuable", "#d62728", "s", "有价值缺陷"),
-                ("invalid_unphysical", "#bcbd22", "v", "物理非法")):
+                ("not_a_failure", "#2ca02c", "o", t["safe"]),
+                ("valuable", "#d62728", "s", t["valuable"]),
+                ("invalid_unphysical", "#bcbd22", "v", t["unphysical"])):
             pts = [r for r in runs if r.get("verdict") == verdict]
             if pts:
                 ax.scatter([r["x"] for r in pts], [r["y"] for r in pts], c=colour,
-                           marker=marker, s=95, edgecolors="black", linewidths=0.6,
+                           marker=marker, s=100, edgecolors="black", linewidths=0.6,
                            label=label, zorder=3)
         other = [r for r in runs if r.get("verdict") not in
                  ("not_a_failure", "valuable", "invalid_unphysical")]
         if other:
             ax.scatter([r["x"] for r in other], [r["y"] for r in other], c="#7f7f7f",
-                       marker="P", s=70, label="其他", zorder=2)
-        # 标出两个主图格点
+                       marker="P", s=70, label=t["other"], zorder=2)
+
+        # 两个主图格点：空心圈 + 标注挪到右下方，避免压住标题首字母
         for cx, cy, name in ((10.0, 7.5, "A"), (16.0, 4.5, "B")):
-            ax.scatter([cx], [cy], s=290, facecolors="none", edgecolors="black",
-                       linewidths=1.8, zorder=4)
-            ax.annotate(name, (cx, cy), textcoords="offset points", xytext=(9, 9),
-                        fontsize=11, fontweight="bold")
+            ax.scatter([cx], [cy], s=300, facecolors="none", edgecolors="black",
+                       linewidths=1.9, zorder=4)
+            ax.annotate(name, (cx, cy), textcoords="offset points", xytext=(9, -15),
+                        fontsize=11.5, fontweight="bold", zorder=5,
+                        annotation_clip=False)
+
+        # 留出标注与圈的空间
+        ys = [r["y"] for r in runs]
+        xs = [r["x"] for r in runs]
+        if ys and xs:
+            ax.set_ylim(min(ys) - 0.55, max(ys) + 0.30)
+            ax.set_xlim(min(xs) - 0.7, max(xs) + 0.7)
+
         n_val = sum(1 for r in runs if r.get("verdict") == "valuable")
-        ax.set_title(f"{prof} —— valuable {n_val}/{len(runs)}", fontsize=10.5,
-                     fontweight="bold", color=colors[prof])
-        ax.set_xlabel("侧车初始纵向距离 (m)", fontsize=9)
-        ax.set_ylabel("侧车速度 (m/s)", fontsize=9)
-        ax.tick_params(labelsize=8.5)
+        ax.set_title(f"{prof} — " + t["sub"].format(k=n_val, n=len(runs)),
+                     fontsize=11, fontweight="bold", color=colors[prof], pad=9)
+        ax.set_xlabel(t["xlabel"], fontsize=9.5)
+        ax.set_ylabel(t["ylabel"], fontsize=9.5)
+        ax.tick_params(labelsize=9)
         ax.grid(alpha=0.25)
         if col == 0:
-            ax.legend(fontsize=7.5, frameon=True, loc="upper right")
+            shared_handles, shared_labels = ax.get_legend_handles_labels()
 
-    # --- 右下：最小净距均值±标准差 ---
-    ax_clr = fig.add_subplot(gs[1, 0:3])
+    # 整图共享图例：放在总标题下方，三张相图都不再各自放图例，避免遮挡数据点
+    if shared_handles:
+        fig.legend(shared_handles, shared_labels, loc="upper center", ncol=len(shared_labels),
+                   fontsize=9, frameon=True, bbox_to_anchor=(0.5, 0.943))
+
     corners = [(c["label"], _json.loads(_Path(c["path"]).read_text(encoding="utf-8")))
                for c in corner_jsons if _Path(c["path"]).is_file()]
-    xs = []
+
+    # ---------- 下排左：碰撞率 + 相邻单调对比的 Fisher 检验 ----------
+    ax_rate = fig.add_subplot(gs[1, 0:3])
+    width = 0.26
+    for ci, (label, data) in enumerate(corners):
+        for pi, prof in enumerate(profiles):
+            rows = data["results"].get(prof) or []
+            n = len(rows)
+            k = sum(1 for r in rows if r.get("collision"))
+            ax_rate.bar(ci + (pi - 1) * width, k / max(1, n), width * 0.9,
+                        color=colors[prof], edgecolor="black", linewidth=0.6,
+                        label=prof if ci == 0 else None)
+            ax_rate.text(ci + (pi - 1) * width, k / max(1, n) + 0.04, "%d/%d" % (k, n),
+                         ha="center", fontsize=9, fontweight="bold")
+    ax_rate.set_ylim(0, 1.68)
+    ax_rate.set_xticks(range(len(corners)))
+    ax_rate.set_xticklabels([c[0] for c in corners], fontsize=9.5)
+    ax_rate.set_xlabel(t["rate_xlabel"], fontsize=9.5)
+    ax_rate.set_ylabel(t["rate_ylabel"], fontsize=9.5)
+    ax_rate.set_title(t["rate_title"], fontsize=11, fontweight="bold", pad=9)
+    ax_rate.grid(alpha=0.25, axis="y")
+    ax_rate.tick_params(labelsize=9)
+    ax_rate.legend(title=t["profiles_legend"], fontsize=8.5, title_fontsize=8.5,
+                   frameon=True, loc="upper right", ncol=1)
+
+    # 相邻单调对比：A 用 normal vs aggressive，B 用 cautious vs normal
+    pairs = {
+        0: ("normal", "aggressive"),   # A 点
+        1: ("cautious", "normal"),     # B 点
+    }
+    lines = []
+    for ci, (label, data) in enumerate(corners):
+        pa, pb = pairs.get(ci, ("cautious", "aggressive"))
+        ra, rb = data["results"].get(pa) or [], data["results"].get(pb) or []
+        ka = sum(1 for r in ra if r.get("collision"))
+        kb = sum(1 for r in rb if r.get("collision"))
+        na, nb = len(ra), len(rb)
+        pval = _fisher_two_sided(ka, na - ka, kb, nb - kb)
+        lines.append("%s: %s %d/%d vs %s %d/%d  (p=%.4f)"
+                     % (label, pa, ka, na, pb, kb, nb, pval))
+    ax_rate.text(0.02, 0.985, "\n".join(lines), transform=ax_rate.transAxes,
+                 fontsize=8.4, va="top", ha="left",
+                 bbox=dict(boxstyle="round,pad=0.42", facecolor="#fffdf5",
+                           edgecolor="#ccaa44", alpha=0.96))
+
+    # ---------- 下排右：最小净距（含分组分隔与碰撞区底纹）----------
+    ax_clr = fig.add_subplot(gs[1, 3:6])
+    xs, labels = [], []
     for ci, (label, data) in enumerate(corners):
         for pi, prof in enumerate(profiles):
             rows = data["results"].get(prof) or []
@@ -434,58 +526,29 @@ def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None):
             mean = sum(clrs) / len(clrs)
             sd = (sum((v - mean) ** 2 for v in clrs) / max(1, len(clrs) - 1)) ** 0.5
             x = ci * 4 + pi
-            xs.append(x)
-            ax_clr.errorbar(x, mean, yerr=sd, fmt="o", markersize=9,
-                            color=colors[prof], capsize=5, linewidth=1.6,
-                            markeredgecolor="black", markeredgewidth=0.6)
-            ax_clr.scatter([x] * len(clrs), clrs, s=26, color=colors[prof], alpha=0.45,
-                           zorder=1)
-    ax_clr.axhline(0.0, color="black", linewidth=1.1)
+            xs.append(x); labels.append(t["corner_col"].format(lab=label, prof=prof))
+            ax_clr.errorbar(x, mean, yerr=sd, fmt="o", markersize=10,
+                            color=colors[prof], capsize=5, linewidth=1.7,
+                            markeredgecolor="black", markeredgewidth=0.6, zorder=3)
+            ax_clr.scatter([x] * len(clrs), clrs, s=28, color=colors[prof],
+                           alpha=0.45, zorder=2)
+    if len(corners) > 1:
+        ax_clr.axvline(3.0, color="#999999", linestyle="--", linewidth=1.2, zorder=1)
+    lo = ax_clr.get_ylim()[0]
+    ax_clr.axhspan(-10, 0.0, color="#ffd9d9", alpha=0.38, zorder=0)
+    ax_clr.axhline(0.0, color="black", linewidth=1.2, zorder=4)
+    ax_clr.set_xlim(min(xs) - 0.7, max(xs) + 0.7)
+    ax_clr.set_ylim(min(lo, -0.8), ax_clr.get_ylim()[1])
+    ax_clr.text(0.015, 0.06, t["collision_zone"], transform=ax_clr.transAxes,
+                fontsize=8.5, color="#a33", ha="left")
     ax_clr.set_xticks(xs)
-    labels = ["%s\n%s" % (corners[x // 4][0], profiles[x % 4]) for x in xs]
-    ax_clr.set_xticklabels(labels, fontsize=7.8)
-    ax_clr.set_ylabel("最小净距 (m)", fontsize=9)
-    ax_clr.set_title("两个互补格点的最小净距（N=5，点=单次，误差棒=均值±标准差）",
-                     fontsize=10.5, fontweight="bold")
+    ax_clr.set_xticklabels(labels, fontsize=8.2)
+    ax_clr.set_ylabel(t["clr_ylabel"], fontsize=9.5)
+    ax_clr.set_title(t["clr_title"], fontsize=11, fontweight="bold", pad=9)
     ax_clr.grid(alpha=0.25, axis="y")
-    ax_clr.tick_params(labelsize=8.5)
+    ax_clr.tick_params(labelsize=9)
 
-    # --- 右上：碰撞率与 Fisher 检验 ---
-    ax_rate = fig.add_subplot(gs[0, 3])
-    width = 0.26
-    for ci, (label, data) in enumerate(corners):
-        for pi, prof in enumerate(profiles):
-            rows = data["results"].get(prof) or []
-            n = len(rows)
-            k = sum(1 for r in rows if r.get("collision"))
-            ax_rate.bar(ci + (pi - 1) * width, k / max(1, n), width * 0.92,
-                        color=colors[prof], edgecolor="black", linewidth=0.6)
-            ax_rate.text(ci + (pi - 1) * width, k / max(1, n) + 0.035, f"{k}/{n}",
-                         ha="center", fontsize=8.5, fontweight="bold")
-    ax_rate.set_ylim(0, 1.32)
-    ax_rate.set_xticks(range(len(corners)))
-    ax_rate.set_xticklabels([c[0] for c in corners], fontsize=8.5)
-    ax_rate.set_ylabel("碰撞率 p_fail", fontsize=9)
-    ax_rate.set_title("碰撞率与 Fisher 精确检验", fontsize=10.5, fontweight="bold")
-    ax_rate.grid(alpha=0.25, axis="y")
-    ax_rate.tick_params(labelsize=8.5)
-
-    lines = []
-    for label, data in corners:
-        rows_c = data["results"].get("cautious") or []
-        rows_a = data["results"].get("aggressive") or []
-        kc = sum(1 for r in rows_c if r.get("collision"))
-        ka = sum(1 for r in rows_a if r.get("collision"))
-        nc, na = len(rows_c), len(rows_a)
-        pval = _fisher_two_sided(kc, nc - kc, ka, na - ka)
-        lines.append(f"{label}: cautious {kc}/{nc} vs aggressive {ka}/{na}, p={pval:.4f}")
-    ax_rate.text(0.02, 0.97, "\n".join(lines), transform=ax_rate.transAxes,
-                 fontsize=7.6, va="top", ha="left",
-                 bbox=dict(boxstyle="round,pad=0.4", facecolor="#fffdf5",
-                           edgecolor="#ccaa44", alpha=0.95))
-
-    fig.suptitle("跨 ADS 策略的安全边界偏移：三档 2D 相图 + 两个互补判别格点的 N=5 统计",
-                 fontsize=13, fontweight="bold", y=0.985)
+    fig.suptitle(t["suptitle"], fontsize=13.5, fontweight="bold", y=0.975)
     if out_path is None:
         out_path = ROOT / "outputs" / "figures" / "main_figure_profiles.png"
     out_path = _Path(out_path)
@@ -496,10 +559,12 @@ def plot_profile_discrimination(phase_jsons, corner_jsons, out_path=None):
 
 
 def run_profile_figure(args):
-    """CLI: 生成论文主图（三档相图 + 互补格点统计）。"""
+    """CLI: 生成论文主图（上 3 相图 + 下 2 统计）。"""
     import json as _json
     from pathlib import Path as _Path
-    out = _Path(getattr(args, "out", None) or (ROOT / "outputs" / "figures" / "main_figure_profiles.png"))
+    lang = getattr(args, "lang", None) or "zh"
+    default = ("main_figure_profiles_en.png" if lang == "en" else "main_figure_profiles.png")
+    out = _Path(getattr(args, "out", None) or (ROOT / "outputs" / "figures" / default))
     phase_jsons = {
         "normal": ROOT / "results/search_2d/cutin_online_phase.json",
         "cautious": ROOT / "results/search_2d/cutin_online_cautious_phase.json",
@@ -510,40 +575,6 @@ def run_profile_figure(args):
         {"label": "B (16.0, 4.5)", "path": ROOT / "results/reproducibility/corner_probe_16_4.5.json"},
     ]
     path = plot_profile_discrimination({k: str(v) for k, v in phase_jsons.items()},
-                                       corner_jsons, out_path=out)
-    print(_json.dumps({"figure": str(path)}, ensure_ascii=False, indent=2))
+                                       corner_jsons, out_path=out, lang=lang)
+    print(_json.dumps({"figure": str(path), "lang": lang}, ensure_ascii=False, indent=2))
     return path
-
-
-def run_visualize(args):
-    out_dir = Path(args.out or (ROOT / "outputs" / "figures"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    generated = []
-    if getattr(args, "result", None):
-        data = json.loads(Path(args.result).read_text(encoding="utf-8"))
-        case = (json.loads(Path(args.case).read_text(encoding="utf-8"))
-                if getattr(args, "case", None) and Path(args.case).is_file()
-                else _resolve_case(args.result, data))
-        family = (case.get("recipe") or {}).get("family") or (data.get("recipe") or {}).get("family") or "unknown"
-        case_id = data.get("case_id") or case.get("id") or "case"
-        diag_path = plot_scenario_diagnostics(
-            args.result,
-            out_path=out_dir / f"diag_{family}_{case_id}.png",
-            case_path=getattr(args, "case", None),
-        )
-        generated.append(str(diag_path))
-        frames_dir = Path(args.result).parent / "frames"
-        if frames_dir.is_dir():
-            strip_path = build_carla_keyframe_strip(
-                frames_dir, data.get("trace") or [], family, case_id,
-                out_dir / f"carla_strip_{family}_{case_id}.png",
-                collision_time_s=data.get("collision_time_s")
-            )
-            if strip_path:
-                generated.append(str(strip_path))
-    if getattr(args, "phase_json", None):
-        phase_fig = plot_2d_phase_diagram(args.phase_json, out_path=out_dir / f"phase2d_{Path(args.phase_json).parent.name}.png")
-        generated.append(str(phase_fig))
-    summary = {"generated_figures": generated, "count": len(generated)}
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return summary

@@ -464,6 +464,8 @@ def main(argv=None):
     pf_cmd = sub.add_parser("profile-figure",
                             help="生成论文主图：三档 2D 相图 + 两个互补格点的 N=5 统计（不连接 CARLA）")
     pf_cmd.add_argument("--out", type=Path, default=None, help="PNG 输出路径")
+    pf_cmd.add_argument("--lang", choices=["zh", "en"], default="zh",
+                        help="图中文字语言（英文投稿用 en）")
     ro_cmd = sub.add_parser("rollout-check",
                             help="离线轨迹反事实回放，交叉验证单帧闭式判据（不连接 CARLA）")
     ro_cmd.add_argument("--scan-root", type=Path, default=None, help="扫描根目录（默认 outputs/）")
